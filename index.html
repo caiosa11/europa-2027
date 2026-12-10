@@ -299,10 +299,6 @@ nav.tabbar a[aria-current="page"] { color: #fff; background: #34312d; }
 .gate-pick { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 18px; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.12); color: #fff; font: inherit; font-size: 16px; font-weight: 600; text-align: left; cursor: pointer; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); min-height: 64px; }
 .gate-pick:hover, .gate-pick:focus-visible { background: rgba(255,255,255,.24); outline: none; }
 .gate-pick .av { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: #1a1a1a; font-size: 15px; font-weight: 700; }
-.gate-other { margin-top: 14px; display: flex; gap: 8px; }
-.gate-other input { flex: 1; min-width: 0; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.1); color: #fff; font: inherit; font-size: 16px; }
-.gate-other input::placeholder { color: rgba(255,255,255,.6); }
-.gate-other button { padding: 0 16px; border-radius: 14px; border: 0; background: #fff; color: #1a1a1a; font: inherit; font-weight: 600; cursor: pointer; }
 .gate-foot { margin-top: 16px; font-size: 12.5px; opacity: .65; }
 .sheet-bg { position: fixed; inset: 0; z-index: 70; background: rgba(10,8,6,.5); display: flex; align-items: flex-end; justify-content: center; }
 .sheet { background: var(--card); color: var(--ink); border-radius: 26px 26px 0 0; width: min(560px, 100%); max-height: 88vh; overflow-y: auto; padding: 0 0 calc(20px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; }
@@ -699,11 +695,9 @@ function sheet(html) {
 function askName(then) {
   const { bg, close } = sheet(`<div class="grab"></div><form class="bd" style="padding-bottom:4px"><h2>Quem é você?</h2><p class="muted" style="margin:0">Seu nome aparece nos votos e em quem marcou cada reserva.</p>
     <div class="row">${FAMILY.map((n) => `<button type="button" class="chip" data-pick="${n}" style="cursor:pointer;font-size:14px;padding:7px 14px">${n}</button>`).join("")}</div>
-    <input class="in" id="nameIn" maxlength="30" placeholder="Ou escreva seu nome" autocomplete="given-name">
-    <div class="row" style="justify-content:flex-end"><button type="button" class="btn" data-close>Cancelar</button><button class="btn dark">Salvar</button></div></form>`);
-  const inp = $("#nameIn", bg); inp.value = me;
-  bg.querySelectorAll("[data-pick]").forEach((b) => (b.onclick = () => { inp.value = b.dataset.pick; $("form", bg).requestSubmit(); }));
-  $("form", bg).onsubmit = (e) => { e.preventDefault(); const v = inp.value.trim(); if (!v) return; me = v; store.set("eu-nome", v); close(); render(true); then && then(); };
+    <div class="row" style="justify-content:flex-end"><button type="button" class="btn" data-close>Cancelar</button></div></form>`);
+  bg.querySelectorAll("[data-pick]").forEach((b) => (b.onclick = () => { me = b.dataset.pick; store.set("eu-nome", me); close(); render(true); then && then(); }));
+  $("form", bg).onsubmit = (e) => e.preventDefault();
 }
 function needName(fn) { if (me) fn(); else askName(fn); }
 function whoBtn(glass) { return `<button class="who ${glass ? "glass" : ""}" type="button" data-action="who" title="${S.status === "ok" ? "Sincronizado com a família" : "Conectando aos dados da família…"}"><span class="dot ${S.status === "ok" ? "ok" : ""}"></span>${esc(me || "Quem é você?")}</button>`; }
@@ -1370,11 +1364,9 @@ function showGate() {
     <h2 id="gate-q">Qual integrante da família Araújo você é?</h2>
     <p>Seu nome aparece nos seus votos e nas reservas que você marcar. Não precisa de senha nem de cadastro.</p>
     <div class="gate-grid">${FAMILY.map((n) => `<button type="button" class="gate-pick" data-n="${esc(n)}"><span class="av">${esc(n.split(" ").map((p) => p[0]).join("").slice(0, 2))}</span>${esc(n)}</button>`).join("")}</div>
-    <form class="gate-other"><input maxlength="30" placeholder="Outra pessoa? Escreva seu nome" aria-label="Seu nome" autocomplete="given-name"><button>Entrar</button></form>
     <div class="gate-foot">Dá para trocar depois tocando no seu nome no topo da tela.</div></div>`;
   const done = (v) => { v = String(v || "").trim(); if (!v) return; me = v; store.set("eu-nome", v); g.remove(); document.documentElement.style.overflow = ""; render(true); toast("Oi, " + v.split(" ")[0] + "! Bem-vindo ao roteiro."); };
   g.querySelectorAll(".gate-pick").forEach((b) => (b.onclick = () => done(b.dataset.n)));
-  g.querySelector("form").onsubmit = (e) => { e.preventDefault(); done(g.querySelector("input").value); };
   document.documentElement.style.overflow = "hidden";
   document.body.appendChild(g);
 }
