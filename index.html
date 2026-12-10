@@ -305,6 +305,21 @@ nav.tabbar a[aria-current="page"] { color: #fff; background: #34312d; }
 .citymap-msg { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--muted); }
 .mk-dot { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font: 700 13px/1 var(--f-body); font-style: normal; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
 .mk-dot.mk-hotel { width: 30px; height: 30px; background: #1a1a1a; }
+.citymap.short { height: min(38vh, 340px); }
+.pp { padding: 0 16px 4px; border-top: 1px solid var(--line); }
+.pp-h { display: flex; align-items: center; gap: 10px; }
+.pp-h .mk-dot { flex: none; box-shadow: none; }
+.pp-ph { position: relative; margin: 0 -16px 12px; height: 170px; overflow: hidden; background: var(--soft); }
+.pp-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pp-cr { position: absolute; right: 6px; bottom: 6px; max-width: calc(100% - 12px); font-size: 10.5px; color: #fff; background: rgba(0,0,0,.5); padding: 2px 7px; border-radius: 99px; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pp-t { font-size: 17px; }
+.pp-star { color: #b7791f; font-weight: 700; }
+.pp-hr { display: flex; gap: 8px; margin-top: 8px; font-size: 13.5px; line-height: 1.45; }
+.r-star { font-size: 12.5px; font-weight: 600; color: #b7791f; margin-left: 2px; }
+.pp-g { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--soft); height: 260px; }
+.pp-g iframe { width: 100%; height: 100%; border: 0; display: block; }
+.mk-dot.on { transform: scale(1.25); background: var(--ink); outline: 3px solid var(--gold); }
+.mk-dot.mk-hotel.on { background: #1a1a1a; }
 .mk-leg { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; }
 .mk-leg .mk-dot { width: 18px; height: 18px; font-size: 10px; border-width: 1px; box-shadow: none; display: inline-grid; }
 .leaflet-popup-content { font-family: var(--f-body); font-size: 13.5px; line-height: 1.4; color: #1a1a1a; }
@@ -839,6 +854,9 @@ function allOnMap(f) {
 }
 const PLACE_LL = {"Da Enzo al 29": [41.888086, 12.477807], "Armando al Pantheon": [41.89906, 12.476199], "Roscioli Salumeria": [41.89422, 12.47426], "Pizzeria da Baffetto": [41.898305, 12.470351], "Giolitti (sorvete)": [41.901057, 12.477248], "Trattoria Mario": [43.776567, 11.254545], "Mercato Centrale (1º andar)": [43.776585, 11.253209], "All'Antico Vinaio": [43.768407, 11.257396], "Trattoria Za Za": [43.776527, 11.254514], "Luini": [45.465785, 9.191548], "Trattoria Milanese": [45.46293, 9.183676], "Ratanà": [45.485353, 9.192909], "Spontini": [45.465694, 9.191145], "Zeughauskeller": [47.370373, 8.539923], "Hiltl": [47.373211, 8.536573], "Swiss Chuchi": [47.373152, 8.543642], "Confiserie Sprüngli": [47.369481, 8.53914], "Restaurant Taverne": [46.688507, 7.863353], "Restaurant Laterne": [46.683655, 7.87048], "Restaurant Stadthaus": [46.686883, 7.849626], "Restaurante do Harder Kulm": [46.697534, 7.851876], "Zum Braunen Mutz": [47.554345, 7.588727], "Schlüsselzunft": [47.557171, 7.58926], "Gifthüttli": [47.558158, 7.586852], "Läckerli Huus": [47.555648, 7.58883], "Bouillon Chartier": [48.871936, 2.343014], "Le Relais de l'Entrecôte": [48.854643, 2.332772], "Bouillon Pigalle": [48.882619, 2.337414], "Angelina": [48.865078, 2.32841]};
 const HOTEL_LL = {"basel": [47.559684, 7.584712], "florenca": [43.777097, 11.245715], "interlaken": [46.68501, 7.855488], "milao": [45.463078, 9.1866], "paris": [48.850448, 2.292695], "roma": [41.897208, 12.486819], "zurique": [47.379622, 8.54343]};
+const PRICE_TXT = (p) => ({ 1: "€ · barato", 2: "€€ · médio", 3: "€€€ · mais caro" })[p] || "";
+const GINFO = {"Da Enzo al 29": {"r": "4,3", "n": "10.502", "cat": "Restaurante romano", "p": "€ 20–€ 30", "h": "Seg–Sáb 12h–15h, 18h30–22h30 · Dom fechado"}, "Armando al Pantheon": {"r": "4,3", "n": "2.248", "cat": "Restaurante romano", "p": "€ 20–€ 60", "h": "Seg–Sex 12h30–15h, 18h–23h · Sáb 12h30–15h · Dom fechado"}, "Roscioli Salumeria": {"r": "4,3", "n": "6.796", "cat": "Restaurante italiano", "p": "€ 20–€ 70", "h": "Todos os dias 9h–23h30"}, "Pizzeria da Baffetto": {"r": "4,1", "n": "11.184", "cat": "Pizzaria", "p": "€ 10–€ 20", "h": "Seg 12h–15h30, 18h–0h · Ter fechado · Qua–Dom 12h–15h30, 18h–0h"}, "Giolitti (sorvete)": {"r": "4,4", "n": "30.172", "cat": "Sorveteria", "h": "Todos os dias 7h30–0h", "img": "img/lugares/l4.jpg", "cr": "Chino at en.wikipedia · Public domain", "src": "https://commons.wikimedia.org/wiki/File:GiolittiCafeRoma.jpg"}, "Trattoria Mario": {"r": "4,6", "n": "4.726", "cat": "Cozinha toscana", "p": "€ 20–€ 40", "h": "Seg–Qui 12h–15h · Sex 12h–15h, 19h30–21h · Sáb 12h–15h · Dom fechado"}, "Mercato Centrale (1º andar)": {"r": "4,4", "n": "59.670", "cat": "Mercado", "h": "Todos os dias 9h–23h", "img": "img/lugares/l6.jpg", "cr": "Sailko · CC BY 3.0", "src": "https://commons.wikimedia.org/wiki/File:Mercato_centrale_di_san_lorenzo_02.jpg"}, "All'Antico Vinaio": {"r": "4,5", "n": "48.353", "cat": "Sanduicheria", "p": "€ 10–€ 20", "h": "Todos os dias 9h30–22h", "img": "img/lugares/l7.jpg", "cr": "CC BY 4.0", "src": "https://commons.wikimedia.org/wiki/File:Antico_Vinaio_sede_storica_2025.jpg"}, "Trattoria Za Za": {"r": "4,5", "n": "35.806", "cat": "Restaurante italiano", "p": "€ 20–€ 40", "h": "Todos os dias 11h–23h"}, "Luini": {"r": "4,5", "n": "17.402", "cat": "Padaria", "p": "€ 1–€ 10", "h": "Seg fechado · Ter–Sáb 10h–20h · Dom 11h–20h", "img": "img/lugares/l9.jpg", "cr": "CC BY-SA 3.0", "src": "https://commons.wikimedia.org/wiki/File:Panzerotti_Luini_Milano,_Italy_-_Shop_sign.jpg"}, "Trattoria Milanese": {"r": "4,2", "n": "2.826", "cat": "Cozinha lombarda", "p": "€ 30–€ 60", "h": "Seg–Sáb 12h–14h30, 19h–22h30 · Dom fechado"}, "Ratanà": {"r": "4,4", "n": "4.075", "cat": "Restaurante italiano", "p": "€ 40–€ 100", "h": "Todos os dias 12h–16h, 18h–23h30"}, "Spontini": {"r": "4,2", "n": "11.771", "cat": "Pizzaria", "p": "€ 10–€ 20", "h": "Todos os dias 11h–23h", "img": "img/lugares/l12.jpg", "cr": "Saggittarius A · CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Spontini_Duomo_1.jpg"}, "Zeughauskeller": {"r": "4,5", "n": "15.082", "cat": "Restaurante suíço", "h": "Todos os dias 11h30–23h", "img": "img/lugares/l13.jpg", "cr": "Paebi · CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Z%C3%BCrich_Zeughauskeller.jpg"}, "Hiltl": {"r": "4,6", "n": "10.386", "cat": "Restaurante vegetariano", "h": "Seg–Qua 7h–22h · Qui–Sex 7h–23h · Sáb 8h–23h · Dom 10h–22h", "img": "img/lugares/l14.jpg", "cr": "Adrian Michael · CC BY-SA 3.0", "src": "https://commons.wikimedia.org/wiki/File:Hiltl_Z%C3%BCrich.jpg"}, "Swiss Chuchi": {"r": "4,3", "n": "8.464", "cat": "Restaurante suíço", "h": "Seg–Sex 11h30–23h15 · Sáb–Dom 12h–23h15"}, "Confiserie Sprüngli": {"r": "4,4", "n": "4.997", "cat": "Confeitaria", "h": "Seg–Sex 7h30–18h30 · Sáb 8h30–18h · Dom fechado"}, "Restaurant Taverne": {"r": "4,5", "n": "1.359", "cat": "Restaurante suíço", "h": "Seg 7h–11h, 14h–23h · Ter 7h–11h, 16h–23h · Qua–Dom 7h–11h, 14h–23h"}, "Restaurant Laterne": {"r": "4,3", "n": "1.012", "cat": "Restaurante", "h": "Seg–Sex 7h30–23h · Sáb 8h–14h · Dom fechado"}, "Restaurant Stadthaus": {"r": "4,3", "n": "1.390", "cat": "Restaurante suíço", "h": "Todos os dias 11h–22h"}, "Restaurante do Harder Kulm": {"r": "4,6", "n": "8.783", "cat": "Restaurante", "img": "img/lugares/l20.jpg", "cr": "Валерий Д · CC BY 3.0", "src": "https://commons.wikimedia.org/wiki/File:Harder_Kulm_Restaurant_-_panoramio.jpg", "h": "Segue o horário do funicular (abril a novembro)"}, "Zum Braunen Mutz": {"r": "4,1", "n": "2.549", "cat": "Restaurante suíço", "h": "Seg–Qua 11h–23h · Qui–Sáb 11h–0h · Dom 11h–22h30"}, "Schlüsselzunft": {"r": "4,6", "n": "976", "cat": "Restaurante suíço", "h": "Seg–Qui 10h–22h · Sex–Sáb 10h–23h · Dom fechado", "img": "img/lugares/l22.jpg", "cr": "User:Mattes · CC BY 2.0 de", "src": "https://commons.wikimedia.org/wiki/File:Basel_Schluesselzunft.jpg"}, "Gifthüttli": {"r": "4,4", "n": "2.350", "cat": "Restaurante suíço", "h": "Todos os dias 9h30–23h"}, "Läckerli Huus": {"r": "4,6", "n": "280", "cat": "Doceria", "h": "Seg–Qua 9h–18h30 · Qui 9h–20h · Sex 9h–18h30 · Sáb 9h–18h · Dom 13h–18h"}, "Bouillon Chartier": {"r": "4,1", "n": "34.449", "cat": "Restaurante francês", "p": "€ 10–€ 20", "h": "Todos os dias 11h30–0h", "img": "img/lugares/l25.jpg", "cr": "Benoît Prieur · CC0", "src": "https://commons.wikimedia.org/wiki/File:Restaurant_Bouillon_Chartier_Grands_Boulevards_ao%C3%BBt_2023.JPG"}, "Le Relais de l'Entrecôte": {"r": "4,2", "n": "8.742", "cat": "Restaurante francês", "p": "€ 30–€ 40", "h": "Seg–Sex 12h–14h30, 18h30–23h · Sáb–Dom 12h–15h, 18h30–23h"}, "Bouillon Pigalle": {"r": "4,6", "n": "57.412", "cat": "Restaurante francês", "p": "€ 20–€ 30", "h": "Todos os dias 12h–0h", "img": "img/lugares/l27.jpg", "cr": "Thomon · CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Bouillon_Pigalle.jpg"}, "Angelina": {"r": "4,3", "n": "18.992", "cat": "Restaurante francês", "p": "€ 10–€ 20", "h": "Seg–Qui 8h–19h30 · Sex–Dom 8h–20h", "img": "img/lugares/l28.jpg", "cr": "Robert Schediwy · CC BY-SA 3.0", "src": "https://commons.wikimedia.org/wiki/File:AngelinaParis.JPG"}, "H:basel": {"r": "4,6", "n": "654"}, "H:florenca": {"r": "4,0", "n": "2.431"}, "H:interlaken": {"r": "4,0", "n": "893"}, "H:milao": {"r": "4,3", "n": "266"}, "H:paris": {"r": "4,2", "n": "1.151"}, "H:roma": {"r": "4,5", "n": "1.523"}, "H:zurique": {"r": "4,1", "n": "1.272"}};
+const GINFO_DATE = "dez/2026";
 let leafletP = null;
 function loadLeaflet() {
   if (window.L) return Promise.resolve(window.L);
@@ -854,7 +872,7 @@ async function openMap(cid) {
   const f = FOOD.find((x) => x.city === cid), c = cityOf(cid), hv = S.hotels[cid] || {};
   const { bg, close } = sheet(`<div class="grab"></div><div class="bd" style="padding-bottom:8px"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Onde comer em ${esc(c.name)}</h2><button type="button" class="btn sm" data-close>Fechar</button></div>
     <div class="small muted">Toque num ponto para ver o nome e abrir a rota. <span class="mk-leg"><i class="mk-dot">1</i> restaurante</span> <span class="mk-leg"><i class="mk-dot mk-hotel">H</i> hotel</span></div></div>
-    <div id="cityMap" class="citymap"><div class="citymap-msg">Carregando o mapa…</div></div>`);
+    <div id="cityMap" class="citymap"><div class="citymap-msg">Carregando o mapa…</div></div><div id="placePanel" class="pp" hidden></div>`);
   bg.querySelector(".sheet").classList.add("sheet-map");
   let L;
   try { L = await loadLeaflet(); } catch { const m = $("#cityMap", bg); if (m) m.innerHTML = `<div class="citymap-msg">O mapa precisa de internet. Sem sinal, use a lista de restaurantes.</div>`; return; }
@@ -864,13 +882,33 @@ async function openMap(cid) {
   const pts = [];
   (f ? f.list : []).forEach(([name, desc, price, q], i) => {
     const ll = PLACE_LL[name]; if (!ll) return; pts.push(ll);
-    L.marker(ll, { icon: L.divIcon({ className: "", html: `<i class="mk-dot">${i + 1}</i>`, iconSize: [28, 28], iconAnchor: [14, 14] }) }).addTo(map)
-      .bindPopup(`<b>${esc(name)}</b> <span class="muted">${"€".repeat(price || 1)}</span><div style="margin:4px 0 8px">${esc(desc)}</div><a class="btn sm dark" target="_blank" rel="noopener" href="${mapsQ(q)}">Abrir no Google Maps</a>`, { maxWidth: 260 });
+    const m = L.marker(ll, { icon: L.divIcon({ className: "", html: `<i class="mk-dot">${i + 1}</i>`, iconSize: [28, 28], iconAnchor: [14, 14] }) }).addTo(map);
+    m.on("click", () => showPlace(m, { n: i + 1, name, meta: PRICE_TXT(price), desc, q, g: GINFO[name] }));
   });
   if (HOTEL_LL[cid]) {
     const ll = HOTEL_LL[cid]; pts.push(ll);
-    L.marker(ll, { zIndexOffset: 500, icon: L.divIcon({ className: "", html: `<i class="mk-dot mk-hotel">H</i>`, iconSize: [30, 30], iconAnchor: [15, 15] }) }).addTo(map)
-      .bindPopup(`<b>${esc(hv.name || "Hotel")}</b><div style="margin:4px 0 8px">${esc(hv.addr || "")}</div><a class="btn sm dark" target="_blank" rel="noopener" href="${mapsQ((hv.name || "") + " " + (hv.addr || ""))}">Abrir no Google Maps</a>`, { maxWidth: 260 });
+    const m = L.marker(ll, { zIndexOffset: 500, icon: L.divIcon({ className: "", html: `<i class="mk-dot mk-hotel">H</i>`, iconSize: [30, 30], iconAnchor: [15, 15] }) }).addTo(map);
+    m.on("click", () => showPlace(m, { n: "H", name: hv.name || "Hotel", meta: "Nosso hotel", desc: hv.addr || "", q: (hv.name || "") + ", " + (hv.addr || c.name), g: GINFO["H:" + cid] }));
+  }
+  let active = null;
+  function showPlace(m, p) {
+    if (active) active.getElement()?.querySelector(".mk-dot")?.classList.remove("on");
+    active = m; m.getElement()?.querySelector(".mk-dot")?.classList.add("on");
+    const pp = $("#placePanel", bg); if (!pp) return;
+    pp.hidden = false; el.classList.add("short");
+    const g = p.g || {};
+    const stars = g.r ? `<span class="pp-star">★ ${esc(g.r)}</span> <span class="muted">(${esc(g.n)} avaliações)</span>` : "";
+    const line2 = [g.cat, g.p ? g.p + " por pessoa" : p.meta].filter(Boolean).map(esc).join(" · ");
+    pp.innerHTML = `${g.img ? `<div class="pp-ph"><img src="${g.img}" alt="${esc(p.name)}" loading="lazy"><a class="pp-cr" href="${esc(g.src)}" target="_blank" rel="noopener">Foto: ${esc(g.cr)} · Wikimedia Commons</a></div>` : ""}
+      <div class="pp-h"><i class="mk-dot ${p.n === "H" ? "mk-hotel" : ""}">${p.n}</i><div style="min-width:0;flex:1"><b class="pp-t">${esc(p.name)}</b><div class="small">${stars}</div></div><button type="button" class="btn sm" data-pp-close aria-label="Fechar resumo">✕</button></div>
+      <div class="small muted" style="margin-top:6px">${line2}</div>
+      ${g.h ? `<div class="pp-hr"><span>🕒</span><span>${esc(g.h)}</span></div>` : ""}
+      ${p.desc ? `<div class="small" style="margin:8px 0 0">${esc(p.desc)}</div>` : ""}
+      <div class="row" style="margin-top:12px"><a class="btn sm dark" target="_blank" rel="noopener" href="${mapsQ(p.q)}">${g.img ? "Abrir no Google Maps" : "Ver fotos no Google"}</a><a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${encodeURIComponent(p.q)}">Rota a pé</a></div>
+      <div class="edited" style="margin:10px 0 4px">Nota e horários do Google Maps em ${GINFO_DATE}. Confiram antes de ir.</div>`;
+    pp.querySelector("[data-pp-close]").onclick = () => { pp.hidden = true; el.classList.remove("short"); m.getElement()?.querySelector(".mk-dot")?.classList.remove("on"); active = null; map.invalidateSize(); };
+    map.invalidateSize(); map.panTo(m.getLatLng(), { animate: true });
+    setTimeout(() => pp.scrollIntoView({ block: "nearest", behavior: "smooth" }), 50);
   }
   const fit = () => { map.invalidateSize(); if (pts.length) map.fitBounds(pts, { padding: [36, 36], maxZoom: 16 }); else map.setView([c.lat, c.lng], 14); };
   fit(); setTimeout(fit, 250);
@@ -878,7 +916,7 @@ async function openMap(cid) {
 function restRows(f) {
   const pid = "r-" + f.city;
   return f.list.map((r, i) => `<div class="rest"><div class="tile" style="background:${TILE[i % TILE.length]}">${esc(r[0][0])}</div><div style="min-width:0">
-    <b>${esc(r[0])}</b> <span class="chip">${PRICE[r[2]]}</span><div class="d">${esc(r[1])}</div>
+    <b>${esc(r[0])}</b> <span class="chip">${PRICE[r[2]]}</span>${GINFO[r[0]]?.r ? `<span class="r-star">★ ${esc(GINFO[r[0]].r)}</span>` : ""}<div class="d">${esc(r[1])}</div>
     <div class="act"><a class="btn sm" target="_blank" rel="noopener" href="${mapsQ(r[3])}">${IC.pin} Maps</a>${voteBtn(pid, i, true)}</div></div></div>`).join("");
 }
 
@@ -1249,7 +1287,7 @@ function decisionBlock(x) {
     h += `<div class="car" style="align-items:stretch">${x.opts.map((o, i) => `<div class="opt">${ph[i] ? `<div class="im">${imgTag(ph[i], o.t)}</div>` : ""}<div class="bd">
       <h3>${esc(o.t)}</h3>${o.how ? `<div class="how">${esc(o.how)}</div>` : ""}<p>${esc(o.sum)}</p>
       ${o.pro || o.con ? `<div class="row" style="gap:6px">${(o.pro || []).map((p) => `<span class="chip ok">+ ${esc(p)}</span>`).join("")}${(o.con || []).map((p) => `<span class="chip warn">− ${esc(p)}</span>`).join("")}</div>` : ""}
-      ${o.todo ? `<details id="more-${x.id}-${i}"><summary>O que fazer e onde comer</summary><div class="ey">O que fazer</div><ul class="bul">${o.todo.map((t) => `<li>${esc(t)}</li>`).join("")}</ul><div class="ey">Onde comer</div>${o.eat.map((r) => `<div style="margin-bottom:8px"><b>${esc(r[0])}</b> <span class="chip">${PRICE[r[2]]}</span><div class="small muted">${esc(r[1])}</div><a class="small" style="color:var(--accent)" target="_blank" rel="noopener" href="${mapsQ(r[3])}">Abrir no Maps ↗</a></div>`).join("")}</details>` : ""}
+      ${o.todo ? `<details id="more-${x.id}-${i}"><summary>O que fazer e onde comer</summary><div class="ey">O que fazer</div><ul class="bul">${o.todo.map((t) => `<li>${esc(t)}</li>`).join("")}</ul><div class="ey">Onde comer</div>${o.eat.map((r) => `<div style="margin-bottom:8px"><b>${esc(r[0])}</b> <span class="chip">${PRICE[r[2]]}</span>${GINFO[r[0]]?.r ? `<span class="r-star">★ ${esc(GINFO[r[0]].r)}</span>` : ""}<div class="small muted">${esc(r[1])}</div><a class="small" style="color:var(--accent)" target="_blank" rel="noopener" href="${mapsQ(r[3])}">Abrir no Maps ↗</a></div>`).join("")}</details>` : ""}
       <div class="spacer"></div>${voteBtn(x.id, i, false)}</div></div>`).join("")}</div>`;
   } else h += picksList(x);
   return h + `</article>`;
