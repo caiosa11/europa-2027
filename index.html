@@ -321,6 +321,12 @@ nav.tabbar a[aria-current="page"] { color: #fff; background: #34312d; }
 .pp-g iframe { width: 100%; height: 100%; border: 0; display: block; }
 .mk-dot.on { transform: scale(1.25); background: var(--ink); outline: 3px solid var(--gold); }
 .mk-dot.mk-hotel.on { background: #1a1a1a; }
+.mk-dot.mk-place { background: var(--air); }
+.mk-dot.mk-food { width: 16px; height: 16px; background: var(--accent); border-width: 2px; font-size: 0; }
+.pp-h .mk-dot.mk-food { width: 18px; height: 18px; }
+.wx { display: flex; align-items: center; gap: 14px; }
+.wx-i { font-size: 34px; line-height: 1; }
+.h.buy a { color: var(--accent); font-weight: 600; text-decoration: none; white-space: nowrap; }
 .mk-leg { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; }
 .mk-leg .mk-dot { width: 18px; height: 18px; font-size: 10px; border-width: 1px; box-shadow: none; display: inline-grid; }
 .leaflet-popup-content { font-family: var(--f-body); font-size: 13.5px; line-height: 1.4; color: #1a1a1a; }
@@ -504,8 +510,8 @@ const RES = [
   { id: "trem-1", g: "Trens", t: "Trem Roma → Florença (17/06)", h: "Trenitalia ou Italo. Preço sobe perto da data.", tag: "antecipar", leg: "trem-1" },
   { id: "trem-2", g: "Trens", t: "Trem Florença → Milão (20/06)", tag: "antecipar", leg: "trem-2" },
   { id: "trem-3", g: "Trens", t: "Trem Milão → Zurique (22/06)", tag: "antecipar", leg: "trem-3" },
-  { id: "trem-4", g: "Trens", t: "Trem Zurique → Interlaken (23/06)", h: "Coberto pelo Swiss Travel Pass, se comprarem.", tag: "decidir", leg: "trem-4" },
-  { id: "trem-5", g: "Trens", t: "Trem Interlaken → Basel (26/06)", h: "Coberto pelo Swiss Travel Pass, se comprarem.", tag: "decidir", leg: "trem-5" },
+  { id: "trem-4", g: "Trens", t: "Trem Zurique → Interlaken (23/06)", h: "Supersaver no app da SBB (sem Swiss Pass, que não compensou).", tag: "antecipar", leg: "trem-4" },
+  { id: "trem-5", g: "Trens", t: "Trem Interlaken → Basel (26/06)", h: "Supersaver no app da SBB (sem Swiss Pass, que não compensou).", tag: "antecipar", leg: "trem-5" },
   { id: "trem-6", g: "Trens", t: "Trem Basel → Paris (27/06)", h: "TGV Lyria. Preço sobe perto da data.", tag: "antecipar", leg: "trem-6" },
   { id: "coliseu", g: "Itália", t: "Coliseu, Fórum e Palatino (14/06)", h: "Horário marcado; esgota na alta temporada.", tag: "esgota" },
   { id: "vaticano", g: "Itália", t: "Museus Vaticanos e Capela Sistina (15/06)", h: "Comprar no site oficial; fila enorme sem ingresso.", tag: "esgota" },
@@ -524,6 +530,17 @@ const RES = [
   { id: "tr-roma", g: "Traslados", t: "Fiumicino → hotel em Roma (13/06, 11h15)", h: "Táxi oficial com tarifa fixa ou transfer reservado para 4 pessoas com malas.", tag: "decidir" },
   { id: "tr-paris", g: "Traslados", t: "Hotel em Paris → aeroporto CDG (30/06, por volta das 03h00)", h: "Reservar uma van ou transfer: 4 pessoas e 4 malas de 23 kg não cabem bem num táxi comum.", tag: "antecipar" },
 ];
+const BUY = {"etias": {"o": "2027-03-01", "t": "O ETIAS ainda não está valendo. Conferir em mar/2027 no site oficial; se já estiver em vigor, pedir com pelo menos 1 mês de folga.", "u": "https://travel-europe.europa.eu/etias_en"}, "trem-1": {"o": "2026-12-17", "t": "Frecciarossa e Italo abrem a venda cerca de 6 meses antes (há relatos de até 9). As tarifas mais baratas acabam primeiro.", "u": "https://www.trenitalia.com/en.html"}, "trem-2": {"o": "2026-12-20", "t": "Frecciarossa e Italo abrem a venda cerca de 6 meses antes. As tarifas mais baratas acabam primeiro.", "u": "https://www.trenitalia.com/en.html"}, "trem-3": {"o": "2026-12-22", "t": "EuroCity Milão–Zurique: venda cerca de 6 meses antes, no app da SBB ou da Trenitalia.", "u": "https://www.sbb.ch/en"}, "trem-4": {"o": "2026-12-23", "t": "Supersaver abre 6 meses antes no app da SBB. Quanto antes, maior o desconto.", "u": "https://www.sbb.ch/en"}, "trem-5": {"o": "2026-12-26", "t": "Supersaver abre 6 meses antes no app da SBB. Quanto antes, maior o desconto.", "u": "https://www.sbb.ch/en"}, "trem-6": {"o": "2026-12-27", "t": "TGV Lyria abre a venda cerca de 6 meses antes (às vezes 4). Preço sobe perto da data.", "u": "https://www.tgv-lyria.com/"}, "ceia": {"o": "2027-03-23", "t": "Abre a cada 3 meses. Em 2026 o lote de maio a agosto abriu em 24/03, ao meio-dia (hora da Itália). Online, no máximo 5 ingressos. Esgota em horas: fiquem de olho no anúncio da data.", "u": "https://cenacolovinciano.org/en/"}, "uffizi": {"o": "2027-03-19", "t": "Liberação gradual. Conferir a partir de mar/2027. O ingresso é nominal.", "u": "https://www.uffizi.it/en/tickets"}, "louvre": {"o": "2027-03-28", "t": "Liberado cerca de 3 meses antes, com horário marcado.", "u": "https://www.louvre.fr/en/visit"}, "versalhes": {"o": "2027-03-29", "t": "Liberado pelo menos 3 meses antes, com horário marcado no Palácio. Não é reembolsável.", "u": "https://en.chateauversailles.fr/"}, "vaticano": {"o": "2027-04-16", "t": "Liberado 60 dias antes, à meia-noite de Roma. Comprar só no site oficial (tickets.museivaticani.va).", "u": "https://tickets.museivaticani.va/"}, "duomo-fi": {"o": "2027-04-17", "t": "Subida com horário marcado; no verão esgota. Reservar assim que o dia estiver certo.", "u": "https://duomo.firenze.it/en/"}, "eiffel": {"o": "2027-04-29", "t": "Ingressos com elevador até o topo saem 60 dias antes e esgotam rápido.", "u": "https://www.toureiffel.paris/en"}, "sena": {"o": "2027-04-29", "t": "Reservar uns 2 meses antes para conseguir mesa perto da janela.", "u": ""}, "coliseu": {"o": "2027-05-15", "t": "Liberado 30 dias antes, horário por horário (hora de Roma). Esgota no mesmo dia.", "u": "https://ticketing.colosseo.it/en/"}, "tr-roma": {"o": "2027-05-13", "t": "Reservar cerca de 1 mês antes.", "u": ""}, "duomo-mi": {"o": "2027-05-20", "t": "Sem pressa: 1 mês antes basta.", "u": "https://www.duomomilano.it/en/"}, "tr-paris": {"o": "2027-05-30", "t": "Reservar cerca de 1 mês antes; confirmar na véspera.", "u": ""}};
+const addDaysISO = (iso, n) => localISO(new Date(parseD(iso).getTime() + n * 864e5));
+function buyChip(id, v) {
+  const b = BUY[id]; if (!b || v.done) return "";
+  const today = localISO(new Date());
+  return today >= b.o ? `<span class="chip warn">Já pode comprar</span>` : `<span class="chip peri">Venda abre ${fmtShort(b.o)}${b.o.slice(0, 4) !== "2027" ? "/" + b.o.slice(2, 4) : ""}</span>`;
+}
+function buyLine(id, v) {
+  const b = BUY[id]; if (!b || v.done) return "";
+  return `<div class="h buy">🗓️ ${esc(b.t)}${b.u ? ` <a href="${esc(b.u)}" target="_blank" rel="noopener">Site oficial ↗</a>` : ""}</div>`;
+}
 const TAGS = { esgota: ["Esgota rápido", "warn"], antecipar: ["Reservar antes", "peri"], decidir: ["Decidir", "peri"], local: ["Compra no local", ""], doc: ["Documento", ""] };
 
 /* Pontos em aberto: cada um vira uma votação (a ordem das opções não pode mudar, os votos guardam o índice) */
@@ -872,6 +889,7 @@ const HOTEL_LL = {"basel": [47.559684, 7.584712], "florenca": [43.777097, 11.245
 const PRICE_TXT = (p) => ({ 1: "€ · barato", 2: "€€ · médio", 3: "€€€ · mais caro" })[p] || "";
 const GINFO = {"Da Enzo al 29": {"r": "4,3", "n": "10.502", "cat": "Restaurante romano", "p": "€ 20–€ 30", "h": "Seg–Sáb 12h–15h, 18h30–22h30 · Dom fechado"}, "Armando al Pantheon": {"r": "4,3", "n": "2.248", "cat": "Restaurante romano", "p": "€ 20–€ 60", "h": "Seg–Sex 12h30–15h, 18h–23h · Sáb 12h30–15h · Dom fechado"}, "Roscioli Salumeria": {"r": "4,3", "n": "6.796", "cat": "Restaurante italiano", "p": "€ 20–€ 70", "h": "Todos os dias 9h–23h30"}, "Pizzeria da Baffetto": {"r": "4,1", "n": "11.184", "cat": "Pizzaria", "p": "€ 10–€ 20", "h": "Seg 12h–15h30, 18h–0h · Ter fechado · Qua–Dom 12h–15h30, 18h–0h"}, "Giolitti (sorvete)": {"r": "4,4", "n": "30.172", "cat": "Sorveteria", "h": "Todos os dias 7h30–0h", "img": "img/lugares/l4.jpg", "cr": "Chino at en.wikipedia · Public domain", "src": "https://commons.wikimedia.org/wiki/File:GiolittiCafeRoma.jpg"}, "Trattoria Mario": {"r": "4,6", "n": "4.726", "cat": "Cozinha toscana", "p": "€ 20–€ 40", "h": "Seg–Qui 12h–15h · Sex 12h–15h, 19h30–21h · Sáb 12h–15h · Dom fechado"}, "Mercato Centrale (1º andar)": {"r": "4,4", "n": "59.670", "cat": "Mercado", "h": "Todos os dias 9h–23h", "img": "img/lugares/l6.jpg", "cr": "Sailko · CC BY 3.0", "src": "https://commons.wikimedia.org/wiki/File:Mercato_centrale_di_san_lorenzo_02.jpg"}, "All'Antico Vinaio": {"r": "4,5", "n": "48.353", "cat": "Sanduicheria", "p": "€ 10–€ 20", "h": "Todos os dias 9h30–22h", "img": "img/lugares/l7.jpg", "cr": "CC BY 4.0", "src": "https://commons.wikimedia.org/wiki/File:Antico_Vinaio_sede_storica_2025.jpg"}, "Trattoria Za Za": {"r": "4,5", "n": "35.806", "cat": "Restaurante italiano", "p": "€ 20–€ 40", "h": "Todos os dias 11h–23h"}, "Luini": {"r": "4,5", "n": "17.402", "cat": "Padaria", "p": "€ 1–€ 10", "h": "Seg fechado · Ter–Sáb 10h–20h · Dom 11h–20h", "img": "img/lugares/l9.jpg", "cr": "CC BY-SA 3.0", "src": "https://commons.wikimedia.org/wiki/File:Panzerotti_Luini_Milano,_Italy_-_Shop_sign.jpg"}, "Trattoria Milanese": {"r": "4,2", "n": "2.826", "cat": "Cozinha lombarda", "p": "€ 30–€ 60", "h": "Seg–Sáb 12h–14h30, 19h–22h30 · Dom fechado"}, "Ratanà": {"r": "4,4", "n": "4.075", "cat": "Restaurante italiano", "p": "€ 40–€ 100", "h": "Todos os dias 12h–16h, 18h–23h30"}, "Spontini": {"r": "4,2", "n": "11.771", "cat": "Pizzaria", "p": "€ 10–€ 20", "h": "Todos os dias 11h–23h", "img": "img/lugares/l12.jpg", "cr": "Saggittarius A · CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Spontini_Duomo_1.jpg"}, "Zeughauskeller": {"r": "4,5", "n": "15.082", "cat": "Restaurante suíço", "h": "Todos os dias 11h30–23h", "img": "img/lugares/l13.jpg", "cr": "Paebi · CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Z%C3%BCrich_Zeughauskeller.jpg"}, "Hiltl": {"r": "4,6", "n": "10.386", "cat": "Restaurante vegetariano", "h": "Seg–Qua 7h–22h · Qui–Sex 7h–23h · Sáb 8h–23h · Dom 10h–22h", "img": "img/lugares/l14.jpg", "cr": "Adrian Michael · CC BY-SA 3.0", "src": "https://commons.wikimedia.org/wiki/File:Hiltl_Z%C3%BCrich.jpg"}, "Swiss Chuchi": {"r": "4,3", "n": "8.464", "cat": "Restaurante suíço", "h": "Seg–Sex 11h30–23h15 · Sáb–Dom 12h–23h15"}, "Confiserie Sprüngli": {"r": "4,4", "n": "4.997", "cat": "Confeitaria", "h": "Seg–Sex 7h30–18h30 · Sáb 8h30–18h · Dom fechado"}, "Restaurant Taverne": {"r": "4,5", "n": "1.359", "cat": "Restaurante suíço", "h": "Seg 7h–11h, 14h–23h · Ter 7h–11h, 16h–23h · Qua–Dom 7h–11h, 14h–23h"}, "Restaurant Laterne": {"r": "4,3", "n": "1.012", "cat": "Restaurante", "h": "Seg–Sex 7h30–23h · Sáb 8h–14h · Dom fechado"}, "Restaurant Stadthaus": {"r": "4,3", "n": "1.390", "cat": "Restaurante suíço", "h": "Todos os dias 11h–22h"}, "Restaurante do Harder Kulm": {"r": "4,6", "n": "8.783", "cat": "Restaurante", "img": "img/lugares/l20.jpg", "cr": "Валерий Д · CC BY 3.0", "src": "https://commons.wikimedia.org/wiki/File:Harder_Kulm_Restaurant_-_panoramio.jpg", "h": "Segue o horário do funicular (abril a novembro)"}, "Zum Braunen Mutz": {"r": "4,1", "n": "2.549", "cat": "Restaurante suíço", "h": "Seg–Qua 11h–23h · Qui–Sáb 11h–0h · Dom 11h–22h30"}, "Schlüsselzunft": {"r": "4,6", "n": "976", "cat": "Restaurante suíço", "h": "Seg–Qui 10h–22h · Sex–Sáb 10h–23h · Dom fechado", "img": "img/lugares/l22.jpg", "cr": "User:Mattes · CC BY 2.0 de", "src": "https://commons.wikimedia.org/wiki/File:Basel_Schluesselzunft.jpg"}, "Gifthüttli": {"r": "4,4", "n": "2.350", "cat": "Restaurante suíço", "h": "Todos os dias 9h30–23h"}, "Läckerli Huus": {"r": "4,6", "n": "280", "cat": "Doceria", "h": "Seg–Qua 9h–18h30 · Qui 9h–20h · Sex 9h–18h30 · Sáb 9h–18h · Dom 13h–18h"}, "Bouillon Chartier": {"r": "4,1", "n": "34.449", "cat": "Restaurante francês", "p": "€ 10–€ 20", "h": "Todos os dias 11h30–0h", "img": "img/lugares/l25.jpg", "cr": "Benoît Prieur · CC0", "src": "https://commons.wikimedia.org/wiki/File:Restaurant_Bouillon_Chartier_Grands_Boulevards_ao%C3%BBt_2023.JPG"}, "Le Relais de l'Entrecôte": {"r": "4,2", "n": "8.742", "cat": "Restaurante francês", "p": "€ 30–€ 40", "h": "Seg–Sex 12h–14h30, 18h30–23h · Sáb–Dom 12h–15h, 18h30–23h"}, "Bouillon Pigalle": {"r": "4,6", "n": "57.412", "cat": "Restaurante francês", "p": "€ 20–€ 30", "h": "Todos os dias 12h–0h", "img": "img/lugares/l27.jpg", "cr": "Thomon · CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Bouillon_Pigalle.jpg"}, "Angelina": {"r": "4,3", "n": "18.992", "cat": "Restaurante francês", "p": "€ 10–€ 20", "h": "Seg–Qui 8h–19h30 · Sex–Dom 8h–20h", "img": "img/lugares/l28.jpg", "cr": "Robert Schediwy · CC BY-SA 3.0", "src": "https://commons.wikimedia.org/wiki/File:AngelinaParis.JPG"}, "H:basel": {"r": "4,6", "n": "654"}, "H:florenca": {"r": "4,0", "n": "2.431"}, "H:interlaken": {"r": "4,0", "n": "893"}, "H:milao": {"r": "4,3", "n": "266"}, "H:paris": {"r": "4,2", "n": "1.151"}, "H:roma": {"r": "4,5", "n": "1.523"}, "H:zurique": {"r": "4,1", "n": "1.272"}};
 const WEEK_H = {"Da Enzo al 29": ["", "12h–15h, 18h30–22h30", "12h–15h, 18h30–22h30", "12h–15h, 18h30–22h30", "12h–15h, 18h30–22h30", "12h–15h, 18h30–22h30", "12h–15h, 18h30–22h30"], "Armando al Pantheon": ["", "12h30–15h, 18h–23h", "12h30–15h, 18h–23h", "12h30–15h, 18h–23h", "12h30–15h, 18h–23h", "12h30–15h, 18h–23h", "12h30–15h"], "Roscioli Salumeria": ["9h–23h30", "9h–23h30", "9h–23h30", "9h–23h30", "9h–23h30", "9h–23h30", "9h–23h30"], "Pizzeria da Baffetto": ["12h–15h30, 18h–0h", "12h–15h30, 18h–0h", "", "12h–15h30, 18h–0h", "12h–15h30, 18h–0h", "12h–15h30, 18h–0h", "12h–15h30, 18h–0h"], "Giolitti (sorvete)": ["7h30–0h", "7h30–0h", "7h30–0h", "7h30–0h", "7h30–0h", "7h30–0h", "7h30–0h"], "Trattoria Mario": ["", "12h–15h", "12h–15h", "12h–15h", "12h–15h", "12h–15h, 19h30–21h", "12h–15h"], "Mercato Centrale (1º andar)": ["9h–23h", "9h–23h", "9h–23h", "9h–23h", "9h–23h", "9h–23h", "9h–23h"], "All'Antico Vinaio": ["9h30–22h", "9h30–22h", "9h30–22h", "9h30–22h", "9h30–22h", "9h30–22h", "9h30–22h"], "Trattoria Za Za": ["11h–23h", "11h–23h", "11h–23h", "11h–23h", "11h–23h", "11h–23h", "11h–23h"], "Luini": ["11h–20h", "", "10h–20h", "10h–20h", "10h–20h", "10h–20h", "10h–20h"], "Trattoria Milanese": ["", "12h–14h30, 19h–22h30", "12h–14h30, 19h–22h30", "12h–14h30, 19h–22h30", "12h–14h30, 19h–22h30", "12h–14h30, 19h–22h30", "12h–14h30, 19h–22h30"], "Ratanà": ["12h–16h, 18h–23h30", "12h–16h, 18h–23h30", "12h–16h, 18h–23h30", "12h–16h, 18h–23h30", "12h–16h, 18h–23h30", "12h–16h, 18h–23h30", "12h–16h, 18h–23h30"], "Spontini": ["11h–23h", "11h–23h", "11h–23h", "11h–23h", "11h–23h", "11h–23h", "11h–23h"], "Zeughauskeller": ["11h30–23h", "11h30–23h", "11h30–23h", "11h30–23h", "11h30–23h", "11h30–23h", "11h30–23h"], "Hiltl": ["10h–22h", "7h–22h", "7h–22h", "7h–22h", "7h–23h", "7h–23h", "8h–23h"], "Swiss Chuchi": ["12h–23h15", "11h30–23h15", "11h30–23h15", "11h30–23h15", "11h30–23h15", "11h30–23h15", "12h–23h15"], "Confiserie Sprüngli": ["", "7h30–18h30", "7h30–18h30", "7h30–18h30", "7h30–18h30", "7h30–18h30", "8h30–18h"], "Restaurant Taverne": ["7h–11h, 14h–23h", "7h–11h, 14h–23h", "7h–11h, 16h–23h", "7h–11h, 14h–23h", "7h–11h, 14h–23h", "7h–11h, 14h–23h", "7h–11h, 14h–23h"], "Restaurant Laterne": ["", "7h30–23h", "7h30–23h", "7h30–23h", "7h30–23h", "7h30–23h", "8h–14h"], "Restaurant Stadthaus": ["11h–22h", "11h–22h", "11h–22h", "11h–22h", "11h–22h", "11h–22h", "11h–22h"], "Zum Braunen Mutz": ["11h–22h30", "11h–23h", "11h–23h", "11h–23h", "11h–0h", "11h–0h", "11h–0h"], "Schlüsselzunft": ["", "10h–22h", "10h–22h", "10h–22h", "10h–22h", "10h–23h", "10h–23h"], "Gifthüttli": ["9h30–23h", "9h30–23h", "9h30–23h", "9h30–23h", "9h30–23h", "9h30–23h", "9h30–23h"], "Läckerli Huus": ["13h–18h", "9h–18h30", "9h–18h30", "9h–18h30", "9h–20h", "9h–18h30", "9h–18h"], "Bouillon Chartier": ["11h30–0h", "11h30–0h", "11h30–0h", "11h30–0h", "11h30–0h", "11h30–0h", "11h30–0h"], "Le Relais de l'Entrecôte": ["12h–15h, 18h30–23h", "12h–14h30, 18h30–23h", "12h–14h30, 18h30–23h", "12h–14h30, 18h30–23h", "12h–14h30, 18h30–23h", "12h–14h30, 18h30–23h", "12h–15h, 18h30–23h"], "Bouillon Pigalle": ["12h–0h", "12h–0h", "12h–0h", "12h–0h", "12h–0h", "12h–0h", "12h–0h"], "Angelina": ["8h–20h", "8h–19h30", "8h–19h30", "8h–19h30", "8h–19h30", "8h–20h", "8h–20h"]};
+const DAYLL = {"2027-06-13": [[41.900978, 12.483285], [41.905639, 12.482358], [41.898928, 12.473118], [41.898616, 12.476833], [41.902174, 12.479932]], "2027-06-14": [[41.890942, 12.491903], [41.891641, 12.48673], [41.894687, 12.483066], [41.897627, 12.49847]], "2027-06-15": [[41.904961, 12.454661], [41.903118, 12.466343], [41.891159, 12.466846]], "2027-06-16": [[43.071089, 12.615023], [43.058219, 12.580304], [43.068841, 12.6171], [43.070378, 12.617851], [43.07109, 12.615024], [43.074849, 12.605806], [43.069623, 12.614496]], "2027-06-17": [[43.773102, 11.256574], [43.768365, 11.26302], [43.769574, 11.255864], [43.769144, 11.256139], [43.77336, 11.250076]], "2027-06-18": [[43.317795, 11.32909], [43.467799, 11.043211]], "2027-06-19": [[43.768031, 11.253161], [43.768313, 11.255801], [43.765281, 11.250257], [43.763278, 11.249899], [43.762828, 11.264993]], "2027-06-20": [[45.464167, 9.191612], [45.46568, 9.190027], [45.466891, 9.189661], [45.46463, 9.187691], [45.477595, 9.184648], [45.450176, 9.170897]], "2027-06-22": [[47.366685, 8.540427], [47.371618, 8.540225], [47.37097, 8.54077], [47.370121, 8.540884], [47.369715, 8.5412], [47.369942, 8.542507], [47.370121, 8.543912], [47.365704, 8.546338], [47.372916, 8.540176]], "2027-06-23": [[46.686015, 7.857335], [46.699682, 7.856141], [46.688831, 7.855717], [46.690448, 7.868996]], "2027-06-24": [[46.593904, 7.907802], [46.589776, 7.905429], [46.570006, 7.913207]], "2027-06-25": [[46.624273, 8.036746], [46.635832, 7.988879]], "2027-06-26": [[47.553672, 7.590626], [47.554728, 7.58962], [47.557728, 7.588099], [47.560148, 7.589726], [47.556424, 7.592241]], "2027-06-27": [[48.870757, 2.305331], [48.873779, 2.295037], [48.873646, 2.332127]], "2027-06-28": [[48.861147, 2.338028], [48.852937, 2.35005], [48.85826, 2.294501]], "2027-06-29": [[48.804425, 2.120285], [48.860455, 2.293627]]};
 const GINFO_DATE = "dez/2026";
 
 const WD_LONG = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
@@ -903,10 +921,11 @@ function loadLeaflet() {
   });
   return leafletP;
 }
-async function openMap(cid) {
-  const f = FOOD.find((x) => x.city === cid), c = cityOf(cid), hv = S.hotels[cid] || {};
-  const { bg, close } = sheet(`<div class="grab"></div><div class="bd" style="padding-bottom:8px"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Onde comer em ${esc(c.name)}</h2><button type="button" class="btn sm" data-close>Fechar</button></div>
-    <div class="small muted">Toque num ponto para ver o nome e abrir a rota. <span class="mk-leg"><i class="mk-dot">1</i> restaurante</span> <span class="mk-leg"><i class="mk-dot mk-hotel">H</i> hotel</span></div></div>
+async function openMap(cid, dayISO) {
+  const day = dayISO ? DAYS[dayIndex(dayISO)] : null, trip = day && day.tag === "bate e volta";
+  const f = trip ? null : FOOD.find((x) => x.city === cid), c = cityOf(cid), hv = S.hotels[cid] || {};
+  const { bg, close } = sheet(`<div class="grab"></div><div class="bd" style="padding-bottom:8px"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">${day ? "Mapa do dia " + fmtShort(dayISO) : "Onde comer em " + esc(c.name)}</h2><button type="button" class="btn sm" data-close>Fechar</button></div>
+    <div class="small muted">Toque num ponto para ver o nome e abrir a rota. ${day ? `<span class="mk-leg"><i class="mk-dot mk-place">1</i> roteiro</span>${trip ? "" : ` <span class="mk-leg"><i class="mk-dot mk-food"></i> restaurante</span>`}` : `<span class="mk-leg"><i class="mk-dot">1</i> restaurante</span>`}${trip ? "" : ` <span class="mk-leg"><i class="mk-dot mk-hotel">H</i> hotel</span>`}</div></div>
     <div id="cityMap" class="citymap"><div class="citymap-msg">Carregando o mapa…</div></div><div id="placePanel" class="pp" hidden></div>`);
   bg.querySelector(".sheet").classList.add("sheet-map");
   let L;
@@ -917,10 +936,15 @@ async function openMap(cid) {
   const pts = [];
   (f ? f.list : []).forEach(([name, desc, price, q], i) => {
     const ll = PLACE_LL[name]; if (!ll) return; pts.push(ll);
-    const m = L.marker(ll, { icon: L.divIcon({ className: "", html: `<i class="mk-dot">${i + 1}</i>`, iconSize: [28, 28], iconAnchor: [14, 14] }) }).addTo(map);
-    m.on("click", () => showPlace(m, { n: i + 1, name, meta: PRICE_TXT(price), desc, q, g: GINFO[name] }));
+    const m = L.marker(ll, { icon: day ? L.divIcon({ className: "", html: `<i class="mk-dot mk-food"></i>`, iconSize: [16, 16], iconAnchor: [8, 8] }) : L.divIcon({ className: "", html: `<i class="mk-dot">${i + 1}</i>`, iconSize: [28, 28], iconAnchor: [14, 14] }) }).addTo(map);
+    m.on("click", () => showPlace(m, { n: day ? "" : i + 1, food: !!day, name, meta: PRICE_TXT(price), desc, q, g: GINFO[name] }));
   });
-  if (HOTEL_LL[cid]) {
+  if (day) (day.places || []).forEach((p, i) => {
+    const ll = (DAYLL[dayISO] || [])[i]; if (!ll) return; pts.push(ll);
+    const m = L.marker(ll, { zIndexOffset: 800, icon: L.divIcon({ className: "", html: `<i class="mk-dot mk-place">${i + 1}</i>`, iconSize: [30, 30], iconAnchor: [15, 15] }) }).addTo(map);
+    m.on("click", () => showPlace(m, { n: i + 1, place: true, name: p.n, meta: `Parada ${i + 1} de ${day.places.length} do dia`, desc: p.tip, q: p.q, g: PH[p.n] ? { img: src(PH[p.n]) } : {} }));
+  });
+  if (HOTEL_LL[cid] && !trip) {
     const ll = HOTEL_LL[cid]; pts.push(ll);
     const m = L.marker(ll, { zIndexOffset: 500, icon: L.divIcon({ className: "", html: `<i class="mk-dot mk-hotel">H</i>`, iconSize: [30, 30], iconAnchor: [15, 15] }) }).addTo(map);
     m.on("click", () => showPlace(m, { n: "H", name: hv.name || "Hotel", meta: "Nosso hotel", desc: hv.addr || "", q: (hv.name || "") + ", " + (hv.addr || c.name), g: GINFO["H:" + cid] }));
@@ -934,13 +958,13 @@ async function openMap(cid) {
     const g = p.g || {};
     const stars = g.r ? `<span class="pp-star">★ ${esc(g.r)}</span> <span class="muted">(${esc(g.n)} avaliações)</span>` : "";
     const line2 = [g.cat, g.p ? g.p + " por pessoa" : p.meta].filter(Boolean).map(esc).join(" · ");
-    pp.innerHTML = `${g.img ? `<div class="pp-ph"><img src="${g.img}" alt="${esc(p.name)}" loading="lazy"><a class="pp-cr" href="${esc(g.src)}" target="_blank" rel="noopener">Foto: ${esc(g.cr)} · Wikimedia Commons</a></div>` : ""}
-      <div class="pp-h"><i class="mk-dot ${p.n === "H" ? "mk-hotel" : ""}">${p.n}</i><div style="min-width:0;flex:1"><b class="pp-t">${esc(p.name)}</b><div class="small">${stars}</div></div><button type="button" class="btn sm" data-pp-close aria-label="Fechar resumo">✕</button></div>
+    pp.innerHTML = `${g.img ? `<div class="pp-ph"><img src="${g.img}" alt="${esc(p.name)}" loading="lazy">${g.cr ? `<a class="pp-cr" href="${esc(g.src)}" target="_blank" rel="noopener">Foto: ${esc(g.cr)} · Wikimedia Commons</a>` : ""}</div>` : ""}
+      <div class="pp-h"><i class="mk-dot ${p.n === "H" ? "mk-hotel" : p.place ? "mk-place" : p.food ? "mk-food" : ""}">${p.n}</i><div style="min-width:0;flex:1"><b class="pp-t">${esc(p.name)}</b><div class="small">${stars}</div></div><button type="button" class="btn sm" data-pp-close aria-label="Fechar resumo">✕</button></div>
       <div class="small muted" style="margin-top:6px">${line2}</div>
       ${g.h ? `<div class="pp-hr"><span>🕒</span><span>${esc(g.h)}</span></div>` : ""}
       ${p.desc ? `<div class="small" style="margin:8px 0 0">${esc(p.desc)}</div>` : ""}
-      <div class="row" style="margin-top:12px"><a class="btn sm dark" target="_blank" rel="noopener" href="${mapsQ(p.q)}">${g.img ? "Abrir no Google Maps" : "Ver fotos no Google"}</a><a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${encodeURIComponent(p.q)}">Rota a pé</a></div>
-      <div class="edited" style="margin:10px 0 4px">Nota e horários do Google Maps em ${GINFO_DATE}. Confiram antes de ir.</div>`;
+      <div class="row" style="margin-top:12px"><a class="btn sm dark" target="_blank" rel="noopener" href="${mapsQ(p.q)}">${g.img || p.place ? "Abrir no Google Maps" : "Ver fotos no Google"}</a><a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${encodeURIComponent(p.q)}">Rota a pé</a></div>
+      ${g.r || g.h ? `<div class="edited" style="margin:10px 0 4px">Nota e horários do Google Maps em ${GINFO_DATE}. Confiram antes de ir.</div>` : `<div style="height:8px"></div>`}`;
     pp.querySelector("[data-pp-close]").onclick = () => { pp.hidden = true; el.classList.remove("short"); m.getElement()?.querySelector(".mk-dot")?.classList.remove("on"); active = null; map.invalidateSize(); };
     map.invalidateSize(); map.panTo(m.getLatLng(), { animate: true });
     setTimeout(() => pp.scrollIntoView({ block: "nearest", behavior: "smooth" }), 50);
@@ -956,13 +980,38 @@ function restRows(f) {
 }
 
 /* ================== DIA ================== */
+
+/* ===== previsão do tempo (Open-Meteo, até 16 dias antes) ===== */
+const WX = {};
+const WX_ICON = (c) => (c === 0 ? "☀️" : c <= 2 ? "🌤️" : c === 3 ? "☁️" : c <= 48 ? "🌫️" : c <= 67 ? "🌧️" : c <= 77 ? "🌨️" : c <= 82 ? "🌦️" : c <= 86 ? "🌨️" : "⛈️");
+function wxFor(d) {
+  const diff = Math.round((parseD(d) - parseD(localISO(new Date()))) / 864e5);
+  if (diff < 0 || diff > 15) return null;
+  const day = DAYS[dayIndex(d)]; if (!day || day.city === "sp") return null;
+  const c = cityOf(day.city), ll = (day.tag === "bate e volta" && DAYLL[d] && DAYLL[d][0]) || [c.lat, c.lng];
+  const k = d + "|" + ll.join(",");
+  if (WX[k] === undefined) {
+    WX[k] = "loading";
+    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${ll[0]}&longitude=${ll[1]}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&start_date=${d}&end_date=${d}`)
+      .then((r) => r.json()).then((j) => { const x = j.daily; WX[k] = { c: x.weather_code[0], mx: x.temperature_2m_max[0], mn: x.temperature_2m_min[0], p: x.precipitation_probability_max[0] }; render(); })
+      .catch(() => { WX[k] = "err"; });
+  }
+  return WX[k];
+}
+function wxBox(d) {
+  const w = wxFor(d); if (!w || w === "err") return "";
+  if (w === "loading") return `<div class="sec"><div class="card small muted">Carregando a previsão do tempo…</div></div>`;
+  const day = DAYS[dayIndex(d)], rain = (w.p ?? 0) >= 60;
+  return `<div class="sec"><div class="card wx"><span class="wx-i" aria-hidden="true">${WX_ICON(w.c)}</span><div><b style="font-size:18px">${Math.round(w.mx)}° / ${Math.round(w.mn)}°</b> <span class="muted">· chance de chuva ${w.p ?? "–"}%</span><div class="small muted">Previsão para ${fmtShort(d)} em ${esc(day.tag === "bate e volta" && day.places[0] ? day.places[0].n.split(":")[0] : cityOf(day.city).name)}. Atualiza sozinha até o dia.</div></div></div>${rain ? `<div class="callout warn-box" style="margin-top:8px">Boa chance de chuva.${day.rain ? ` <button type="button" class="btn sm" data-action="jumprain">Ver o plano “Se chover”</button>` : " Levem guarda-chuva."}</div>` : ""}</div>`;
+}
 function dayBody(d) {
   const i = dayIndex(d), day = DAYS[i], c = cityOf(day.city), tonight = hotelCityFor(d);
   let h = "";
+  h += wxBox(d);
   if (day.note) h += `<div class="sec"><div class="callout">${esc(day.note)}</div></div>`;
   DAYTRIPS.filter((t) => t.d === d).forEach((t) => (h += `<section class="sec"><div class="sec-h"><h2>Como chegar</h2></div>${tripCard(t)}</section>`));
   if (day.places.length) {
-    h += `<section class="sec"><div class="sec-h"><h2>Programa do dia</h2>${day.places.length > 1 && day.tag !== "bate e volta" ? `<a target="_blank" rel="noopener" href="${mapsRoute(day.places)}">Rota a pé ↗</a>` : ""}</div>${placesCarousel(day.places)}</section>`;
+    h += `<section class="sec"><div class="sec-h"><h2>Programa do dia</h2>${day.places.length > 1 && day.tag !== "bate e volta" ? `<a target="_blank" rel="noopener" href="${mapsRoute(day.places)}">Rota a pé ↗</a>` : ""}</div>${DAYLL[d] ? `<div style="margin-bottom:12px"><button type="button" class="btn sm dark" data-action="map" data-city="${day.city}" data-day="${d}">${IC.pin} Ver o dia no mapa</button></div>` : ""}${placesCarousel(day.places)}</section>`;
   }
   if (day.leg) h += `<section class="sec"><div class="sec-h"><h2>${LEGS[day.leg].kind === "voo" ? "Voo" : "Trem do dia"}</h2></div>${legCard(day.leg)}</section>`;
   TRANSFERS.filter((t) => t.date === d).forEach((t) => (h += `<section class="sec"><div class="sec-h"><h2>Traslado</h2></div>${transferCard(t)}</section>`));
@@ -971,7 +1020,7 @@ function dayBody(d) {
     if (day.options && x.id === "p-milao") h += `<div class="car" style="margin-bottom:12px">${x.opts.map((o, k) => `<a class="ph" href="#dec-${x.id}"><div class="im">${imgTag(OPT_PH[x.id][k], o.t)}<em>${k + 1}</em></div><b>${esc(o.t)}</b><span class="t">${esc(o.how)}</span></a>`).join("")}</div>`;
     h += voteMini({ ...x, opts: x.opts }, `#dec-${x.id}`) + `</section>`;
   });
-  if (day.rain) h += `<section class="sec"><div class="sec-h"><h2>Se chover</h2></div>${placesCarousel(day.rain)}</section>`;
+  if (day.rain) h += `<section class="sec" id="se-chover"><div class="sec-h"><h2>Se chover</h2></div>${placesCarousel(day.rain)}</section>`;
   if (tonight) h += `<section class="sec"><div class="sec-h"><h2>Onde vocês dormem</h2></div>${hotelCard(tonight)}</section>`;
   const f = FOOD.find((x) => x.city === day.city);
   if (f) h += `<section class="sec"><div class="sec-h"><h2>Onde comer em ${esc(c.name)}</h2><a href="#comer-${f.city}">Ver lista</a></div>${foodAlertBox(d, f.city)}<div style="margin-bottom:12px">${allOnMap(f)}</div><div class="card">${restRows({ city: f.city, list: f.list.slice(0, 3) })}</div></section>`;
@@ -1021,6 +1070,8 @@ function viewHoje() {
     extra: `<div class="count"><b>${days}</b><span>${days === 1 ? "dia para o embarque" : "dias para o embarque"}</span></div>`, meta: ["12 a 30 de junho", "7 cidades", "3 países", "6 trens"] });
   h += `<div class="wrap"><section class="sec"><div class="sec-h"><h2>A rota</h2><a href="#roteiro">Ver dia a dia</a></div><div class="car">${CITIES.map((c, i) => `<a class="citycard" href="#cidade-${c.id}"><div class="im">${imgTag(CITY_PH[c.id], c.name)}<em>${i + 1}</em><div><b>${esc(c.name)}</b><span>${fmtShort(c.from)} · ${plural(nightsOf(c), "noite", "noites")}</span></div></div></a>`).join("")}</div></section>`;
   h += `<section class="sec"><div class="sec-h"><h2>Família decidindo</h2><a href="#votos">Ver tudo</a></div><div class="car">${DECISIONS.map((x) => `<div style="flex:0 0 min(84%,330px)">${voteMini(x, "#dec-" + x.id)}</div>`).join("")}</div></section>`;
+  const soon = RES.filter((r) => BUY[r.id] && !(S.checks[r.id] || {}).done && BUY[r.id].o <= addDaysISO(today, 14)).sort((a, b) => BUY[a.id].o.localeCompare(BUY[b.id].o));
+  if (soon.length) h += `<section class="sec"><div class="sec-h"><h2>Hora de comprar</h2><a href="#reservas">Ver lista</a></div><div class="card">${soon.map((r) => { const b = BUY[r.id], open = today >= b.o; return `<div class="check" style="grid-template-columns:1fr auto"><div><div class="t">${esc(r.t)}</div><div class="h">${esc(b.t)}</div></div><span class="chip ${open ? "warn" : "peri"}" style="align-self:start">${open ? "Já abriu" : "Abre " + fmtShort(b.o)}</span></div>`; }).join("")}</div></section>`;
   h += `<section class="sec"><div class="sec-h"><h2>Falta reservar</h2><a href="#reservas">${done} de ${total} feitos</a></div><div class="card">${urgent.length ? urgent.map((r) => `<div class="check" style="grid-template-columns:1fr auto"><div><div class="t">${esc(r.t)}</div>${r.h ? `<div class="h">${esc(r.h)}</div>` : ""}</div><span class="chip ${TAGS[r.tag][1]}">${TAGS[r.tag][0]}</span></div>`).join("") : `<p class="muted" style="margin:0">Tudo reservado.</p>`}</div></section>`;
   h += `<section class="sec"><div class="sec-h"><h2>Primeiro voo</h2></div>${legCard("voo-ida")}</section>`;
   h += `<section class="sec"><a class="vote" href="#guia"><div class="lb">Antes de embarcar</div><div class="q">Guia prático e emergência</div><div class="l"><span>Moeda, tomadas, gorjeta, clima, 112 e consulados</span></div><div class="go">Abrir →</div></a></section>${sel}</div>`;
@@ -1287,8 +1338,8 @@ function viewLogistica() {
 function checkRow(id, it, v) {
   const tag = it.tag && TAGS[it.tag];
   return `<div class="check ${v.done ? "done" : ""}"><input type="checkbox" id="ck-${esc(id)}" data-action="check" data-id="${esc(id)}" ${v.done ? "checked" : ""} ${dis()}>
-    <div style="min-width:0"><label class="t" for="ck-${esc(id)}">${esc(it.t)}</label>${it.h ? `<div class="h">${esc(it.h)}</div>` : ""}
-    <div class="meta2">${tag ? `<span class="chip ${tag[1]}">${tag[0]}</span>` : ""}${RES_PRICE[id] ? `<span class="chip" style="white-space:normal">aprox. ${esc(RES_PRICE[id])}</span>` : ""}${v.done ? `<span class="chip ok">feito${v.by ? " por " + esc(v.by) : ""}</span>` : ""}
+    <div style="min-width:0"><label class="t" for="ck-${esc(id)}">${esc(it.t)}</label>${it.h ? `<div class="h">${esc(it.h)}</div>` : ""}${buyLine(id, v)}
+    <div class="meta2">${buyChip(id, v)}${tag ? `<span class="chip ${tag[1]}">${tag[0]}</span>` : ""}${RES_PRICE[id] ? `<span class="chip" style="white-space:normal">aprox. ${esc(RES_PRICE[id])}</span>` : ""}${v.done ? `<span class="chip ok">feito${v.by ? " por " + esc(v.by) : ""}</span>` : ""}
       ${it.hotel || id === "voos" || id === "seguro" ? "" : `<input class="in price" id="pr-${esc(id)}" data-price="${esc(id)}" placeholder="Valor pago" value="${esc(v.price)}" aria-label="Valor pago" ${dis()}>`}
       ${it.custom ? `<button class="btn sm" data-action="delcheck" data-id="${esc(id)}">Apagar</button>` : ""}${it.leg || it.hotel ? `<a class="chip" href="#logistica">${it.leg ? "preencher horário" : "dados do hotel"}</a>` : ""}</div></div></div>`;
 }
@@ -1328,6 +1379,19 @@ function decisionBlock(x) {
   return h + `</article>`;
 }
 
+
+/* ===== sugestões de restaurante da família ===== */
+function sugBlock(city) {
+  const list = Object.entries(S.notes).filter(([k, v]) => k.startsWith("sug-") && v.city === city).sort((a, b) => (a[1].created || 0) - (b[1].created || 0));
+  const cn = cityOf(city).name;
+  return `<div class="sec-h" style="margin-top:22px"><h2>Sugestões da família em ${esc(cn)}</h2></div>
+    ${list.length ? `<div class="card">${list.map(([k, v]) => `<div class="rest"><div class="tile" style="background:var(--soft);color:var(--ink)">+</div><div style="min-width:0"><b>${esc(v.name)}</b> <span class="chip">sugerido por ${esc(v.by || "alguém")}</span>${v.text ? `<div class="d">${esc(v.text)}</div>` : ""}
+      <div class="act"><a class="btn sm" target="_blank" rel="noopener" href="${mapsQ(v.name + ", " + cn)}">${IC.pin} Ver no Google</a><button class="btn sm" data-action="delsug" data-id="${esc(k)}">Apagar</button></div></div></div>`).join("")}</div>` : ""}
+    <form class="card" data-form="addsug" data-city="${city}" style="margin-top:12px"><label class="small muted" for="sug-n">Conhece um lugar bom em ${esc(cn)}? Sugira aqui. O Caio completa a nota, os horários e o ponto no mapa depois.</label>
+      <input class="in" id="sug-n" name="name" maxlength="80" placeholder="Nome do restaurante" style="margin-top:8px" required>
+      <input class="in" name="text" maxlength="200" placeholder="Por que vale a pena? (opcional)" style="margin-top:8px">
+      <div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn sm dark">Sugerir</button></div></form>`;
+}
 function viewVotos(anchor) {
   if (anchor && anchor.startsWith("comer-")) foodCity = anchor.slice(6);
   if (!foodCity) { const t = hotelCityFor(localISO(new Date())); foodCity = t || "roma"; }
@@ -1337,7 +1401,7 @@ function viewVotos(anchor) {
   h += `<section class="sec" id="onde-jantar" style="padding-top:36px"><div class="sec-h"><h2 style="font-family:var(--f-display);font-size:28px">Onde jantar</h2></div>
     <div class="tabs-city" role="group" aria-label="Cidade">${FOOD.map((x) => `<button type="button" data-action="foodcity" data-city="${x.city}" aria-pressed="${x.city === f.city}">${esc(cityOf(x.city).name)}</button>`).join("")}</div>
     <div class="row" style="justify-content:space-between;margin-bottom:12px"><span class="small muted">${f.list.length} sugestões em ${esc(cityOf(f.city).name)}</span>${allOnMap(f)}</div>
-    <div class="card" id="comer-${f.city}">${restRows(f)}</div><p class="small muted">Sugestões para inspirar. Confirmem horário e reserva no Maps antes de ir.</p></section>`;
+    <div class="card" id="comer-${f.city}">${restRows(f)}</div><p class="small muted">Sugestões para inspirar. Confirmem horário e reserva no Maps antes de ir.</p>${sugBlock(f.city)}</section>`;
   const custom = allPolls().filter((p) => p.custom);
   h += `<section class="sec"><div class="sec-h"><h2 style="font-family:var(--f-display);font-size:28px">Outras votações</h2></div>
     ${custom.length ? custom.map((p) => `<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><b>${esc(p.q)}</b><button class="btn sm" data-action="delpoll" data-poll="${esc(p.id)}">Apagar</button></div>${picksList(p)}</div>`).join("") : `<p class="muted" style="margin:0 0 12px">Nenhuma ainda. Crie uma para qualquer dúvida da família.</p>`}
@@ -1391,7 +1455,8 @@ document.addEventListener("click", async (e) => {
   const a = el.dataset.action;
   if (a === "who") { askName(); return; }
   if (a === "unlock") { askPin(); return; }
-  if (a === "map") { openMap(el.dataset.city); return; }
+  if (a === "map") { openMap(el.dataset.city, el.dataset.day); return; }
+  if (a === "jumprain") { document.getElementById("se-chover")?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   if (a === "place") {
     const p = REG[Number(el.dataset.reg)]; if (!p) return;
     sheet(`${PH[p.n] ? `<div class="im">${imgTag(PH[p.n], p.n, true)}</div>` : '<div class="grab"></div>'}<div class="bd"><h2>${esc(p.n)}</h2>${p.tip ? `<p style="margin:0">${esc(p.tip)}</p>` : ""}${PRICES[p.n] ? `<div class="callout"><b>Valor aproximado:</b> ${esc(PRICES[p.n])}<div class="small muted">Por pessoa e para a família de 4, pesquisado em dez/2026. Confirmem antes de comprar.</div></div>` : ""}
@@ -1417,6 +1482,7 @@ document.addEventListener("click", async (e) => {
   }
   if (a === "delpoll") { await remove("polls", el.dataset.poll); return; }
   if (a === "delcheck") { await remove("checks", el.dataset.id); return; }
+  if (a === "delsug") { await remove("notes", el.dataset.id); toast("Sugestão apagada."); return; }
   if (a === "savenote") {
     needName(async () => { const d = el.dataset.day, ta = document.getElementById("note-" + d); if (await save("notes", d, { text: ta.value.slice(0, 4000) })) { ta.blur(); toast("Nota salva."); } });
   }
@@ -1442,6 +1508,7 @@ document.addEventListener("submit", (e) => {
     if (kind === "hotel" && (await save("hotels", id, fd))) { editing.delete("hotel:" + id); toast("Salvo para toda a família."); render(true); }
     if (kind === "transfer" && (await save("legs", id, fd))) { editing.delete("tr:" + id); toast("Salvo para toda a família."); render(true); }
     if (kind === "emerg" && (await save("legs", "emerg", fd))) { editing.delete("emerg"); toast("Salvo para toda a família."); render(true); }
+    if (kind === "addsug") { if (!fd.name) return; needName(async () => { if (await save("notes", "sug-" + Date.now().toString(36), { city: f.dataset.city, name: fd.name.trim(), text: (fd.text || "").trim(), created: Date.now() })) { f.reset(); toast("Sugestão enviada para a família."); } }); return; }
     if (kind === "addcheck") { if (!fd.title) return; if (await save("checks", "c-" + Date.now().toString(36), { title: fd.title, custom: true, done: false, created: Date.now() })) { f.reset(); } }
     if (kind === "addpoll") {
       const opts = [fd.o1, fd.o2, fd.o3, fd.o4].filter(Boolean);
