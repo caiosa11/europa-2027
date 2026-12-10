@@ -1,0 +1,1357 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Europa 2027 · Roteiro da família</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1c1917">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap">
+</head>
+<body>
+<style>
+/* Layout: revista de viagem — coluna única (max 760px), foto grande no topo de cada dia, carrosséis de fotos, barra de abas flutuante escura */
+:root {
+  --bg: #fbfaf8;
+  --card: #ffffff;
+  --ink: #1a1a1a;
+  --muted: #776f66;
+  --line: #ebe6df;
+  --soft: #f3eee7;
+  --accent: #9a6a3a;
+  --gold: #f5b86b;
+  --dark: #1a1a1a;
+  --on-dark: #ffffff;
+  --on-dark-muted: rgba(255,255,255,.62);
+  --ok: #2f7d4f; --ok-soft: #e5f2e9;
+  --warn: #a35a00; --warn-soft: #fbeedd;
+  --it: #2f7d4f; --ch: #c0392f; --fr: #2a3d8f; --br: #a06a00;
+  --air: #2f5fb3; --rail: #9a6a3a;
+  --shadow: 0 6px 22px rgba(40,30,20,.07);
+  --f-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --f-body: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121110; --card: #1c1b19; --ink: #f2efe9; --muted: #a8a198; --line: #2c2a27; --soft: #24221f;
+    --accent: #e0b27c; --gold: #f5b86b; --dark: #2a2724; --on-dark: #ffffff; --on-dark-muted: rgba(255,255,255,.62);
+    --ok: #6cc690; --ok-soft: #173323; --warn: #f0b35a; --warn-soft: #33270f;
+    --it: #6cc690; --ch: #ff8a7f; --fr: #9aaeff; --br: #e3b04b; --air: #8fb0ff; --rail: #e0b27c; --shadow: 0 6px 22px rgba(0,0,0,.35); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121110; --card: #1c1b19; --ink: #f2efe9; --muted: #a8a198; --line: #2c2a27; --soft: #24221f;
+  --accent: #e0b27c; --gold: #f5b86b; --dark: #2a2724; --on-dark: #ffffff; --on-dark-muted: rgba(255,255,255,.62);
+  --ok: #6cc690; --ok-soft: #173323; --warn: #f0b35a; --warn-soft: #33270f;
+  --it: #6cc690; --ch: #ff8a7f; --fr: #9aaeff; --br: #e3b04b; --air: #8fb0ff; --rail: #e0b27c; --shadow: 0 6px 22px rgba(0,0,0,.35); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15.5px; line-height: 1.5; }
+button, input, textarea, select { font: inherit; color: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+img { display: block; }
+
+#app { max-width: 760px; margin: 0 auto; padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }
+.wrap { padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); padding-block: 0; }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; height: min(64vh, 460px); min-height: 360px; overflow: hidden; background: var(--dark); }
+@media (min-width: 761px) { .hero { margin-top: 16px; border-radius: 28px; } }
+.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.42) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0) 42%, rgba(0,0,0,.78) 100%); }
+.hero-top { position: absolute; z-index: 2; top: 14px; left: max(14px, env(safe-area-inset-left, 0px)); right: max(14px, env(safe-area-inset-right, 0px)); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.hero-tx { position: absolute; z-index: 2; left: max(20px, env(safe-area-inset-left, 0px)); right: max(20px, env(safe-area-inset-right, 0px)); bottom: 22px; color: #fff; }
+.hero .ey { font-size: 12px; letter-spacing: .22em; font-weight: 600; text-transform: uppercase; opacity: .92; }
+.hero h1 { font-family: var(--f-display); font-weight: 600; font-size: clamp(36px, 9vw, 54px); line-height: 1; margin: 6px 0 10px; text-wrap: balance; letter-spacing: -.01em; }
+.meta { display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px; }
+.meta span { background: rgba(255,255,255,.2); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 999px; padding: 5px 11px; color: #fff; }
+.glass { background: rgba(255,255,255,.88); color: #1a1a1a; border: 0; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.round { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; text-decoration: none; font-size: 20px; line-height: 1; }
+.hero-nav { display: flex; gap: 8px; }
+.count { display: flex; align-items: baseline; gap: 10px; margin-top: 4px; flex-wrap: wrap; }
+.count b { font-family: var(--f-display); font-weight: 600; font-size: clamp(64px, 18vw, 96px); line-height: .9; color: var(--gold); font-variant-numeric: tabular-nums; }
+.count span { font-size: 17px; }
+
+.who { display: inline-flex; align-items: center; gap: 7px; border-radius: 999px; padding: 8px 13px; font-size: 13.5px; font-weight: 500; cursor: pointer; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.who.glass { border: 0; }
+.who .dot { width: 8px; height: 8px; border-radius: 50%; background: #b9b2a8; }
+.who .dot.ok { background: #3fb36b; }
+
+/* ---------- Page head (sem foto) ---------- */
+.pagehead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding-top: 22px; }
+.pagehead .ey { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.pagehead h1 { font-family: var(--f-display); font-weight: 600; font-size: clamp(34px, 8vw, 46px); line-height: 1.02; margin: 6px 0 0; text-wrap: balance; }
+.pagehead p { margin: 8px 0 0; color: var(--muted); max-width: 60ch; }
+
+/* ---------- Seções ---------- */
+.sec { padding-top: 28px; }
+.sec-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+.sec-h h2 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
+.sec-h a, .sec-h button.lnk { font-size: 14px; color: var(--accent); font-weight: 500; text-decoration: none; background: none; border: 0; cursor: pointer; padding: 0; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+
+/* Carrossel */
+.car { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(-1 * max(18px, env(safe-area-inset-left, 0px))); padding: 0 max(18px, env(safe-area-inset-left, 0px)) 6px; scrollbar-width: none; }
+.car::-webkit-scrollbar { display: none; }
+.car > * { scroll-snap-align: start; }
+.ph { flex: 0 0 min(72%, 270px); text-decoration: none; color: var(--ink); background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+.ph .im { aspect-ratio: 4 / 3; border-radius: 20px; overflow: hidden; position: relative; background: var(--soft); max-width: 100%; }
+.ph .im img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.ph:hover .im img { transform: scale(1.04); }
+.ph .im em { position: absolute; top: 10px; left: 10px; background: #fff; color: #1a1a1a; border-radius: 999px; font-style: normal; font-size: 12.5px; font-weight: 600; padding: 3px 10px; }
+.ph b { display: block; margin-top: 9px; font-weight: 600; font-size: 16px; line-height: 1.25; }
+.ph span.t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13.5px; color: var(--muted); margin-top: 2px; }
+
+/* Cartões */
+.card { background: var(--card); border-radius: 22px; padding: 16px; box-shadow: var(--shadow); min-width: 0; }
+.card + .card { margin-top: 12px; }
+.callout { background: var(--soft); border-radius: 16px; padding: 12px 14px; font-size: 14.5px; }
+.chip { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 500; padding: 4px 10px; border-radius: 999px; background: var(--soft); color: var(--ink); white-space: nowrap; text-decoration: none; border: 0; }
+.chip.ok { background: var(--ok-soft); color: var(--ok); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); }
+.chip.it { color: var(--it); } .chip.ch { color: var(--ch); } .chip.fr { color: var(--fr); }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border-radius: 999px; border: 0; background: var(--soft); color: var(--ink); padding: 9px 16px; font-weight: 500; font-size: 14px; cursor: pointer; text-decoration: none; }
+.btn.dark { background: var(--dark); color: var(--on-dark); }
+.btn.gold { background: var(--gold); color: #1a1a1a; }
+.btn.sm { padding: 6px 12px; font-size: 13px; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn svg { width: 16px; height: 16px; }
+
+/* Bilhete (trem/voo) */
+.tk { background: var(--card); border-radius: 22px; box-shadow: var(--shadow); overflow: hidden; }
+.tk-top { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px 0; gap: 8px; }
+.tk-top .ey { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.tk-route { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: end; padding: 10px 16px 14px; }
+.tk-route .city { font-family: var(--f-display); font-weight: 600; font-size: 26px; line-height: 1.05; }
+.tk-route .t { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tk-route .t.empty { color: var(--muted); font-weight: 400; font-size: 17px; }
+.tk-route small { display: block; color: var(--muted); font-size: 12.5px; }
+.tk-route .r { text-align: right; }
+.tk-mid { text-align: center; color: var(--muted); font-size: 12px; padding-bottom: 6px; }
+.tk-mid svg { width: 20px; height: 20px; color: var(--accent); margin: 0 auto 2px; display: block; }
+.tk.voo { box-shadow: var(--shadow), inset 6px 0 0 var(--air); }
+.tk.trem { box-shadow: var(--shadow), inset 6px 0 0 var(--rail); }
+.tk.voo .tk-mid svg { color: var(--air); } .tk.trem .tk-mid svg { color: var(--rail); }
+.tk.voo .tk-top, .tk.voo .tk-route, .tk.voo .tk-bot, .tk.trem .tk-top, .tk.trem .tk-route, .tk.trem .tk-bot { padding-left: 22px; }
+.kind { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; color: var(--card); }
+.kind svg { width: 14px; height: 14px; }
+.kind.voo { background: var(--air); } .kind.trem { background: var(--rail); }
+.kind.solo { padding: 6px; } .kind.solo svg { width: 15px; height: 15px; }
+.mini { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
+.mini:first-child { border-top: 0; }
+.mini .th { width: 40px; height: 40px; border-radius: 10px; overflow: hidden; } .mini .th img { width: 100%; height: 100%; object-fit: cover; }
+.mini .tm { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13.5px; text-align: right; }
+.legend { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.tk-perf { border-top: 2px dashed var(--line); margin: 0 16px; position: relative; }
+.tk-perf::before, .tk-perf::after { content: ""; position: absolute; top: -10px; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); }
+.tk-perf::before { left: -26px; } .tk-perf::after { right: -26px; }
+.tk-bot { padding: 12px 16px 14px; display: flex; gap: 18px; flex-wrap: wrap; font-size: 13.5px; }
+.tk-bot span small { display: block; color: var(--muted); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; }
+.tk-seg + .tk-seg { border-top: 1px solid var(--line); }
+.conn { margin: 0 16px; padding: 6px 12px; border-radius: 999px; background: var(--soft); font-size: 12.5px; color: var(--muted); text-align: center; }
+.tk-mid { font-weight: 500; }
+
+/* Hotel */
+.hotel { display: grid; grid-template-columns: 72px 1fr; gap: 14px; align-items: center; }
+.hotel .th { width: 72px; height: 72px; border-radius: 16px; overflow: hidden; background: var(--soft); }
+.hotel .th img { width: 100%; height: 100%; object-fit: cover; }
+.hotel b { font-size: 16px; font-weight: 600; }
+.edited { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+/* Voto escuro */
+.vote { background: var(--dark); color: var(--on-dark); border-radius: 22px; padding: 18px; display: block; text-decoration: none; }
+.vote .lb { font-size: 13px; color: var(--on-dark-muted); }
+.vote .q { font-size: 18px; font-weight: 600; margin-top: 2px; line-height: 1.3; }
+.vote .l { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; margin-top: 12px; }
+.vote .l span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vote .bar { height: 8px; background: rgba(255,255,255,.14); border-radius: 9px; margin-top: 6px; overflow: hidden; }
+.vote .bar i { display: block; height: 100%; background: var(--gold); border-radius: 9px; transition: width .3s; }
+.vote .go { margin-top: 14px; font-size: 14px; color: var(--gold); font-weight: 500; }
+
+/* Listas */
+.list { display: flex; flex-direction: column; }
+.li { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; text-decoration: none; color: var(--ink); border-top: 1px solid var(--line); }
+.li:first-child { border-top: 0; }
+.li .th { width: 64px; height: 64px; border-radius: 14px; overflow: hidden; background: var(--soft); position: relative; }
+.li .th img { width: 100%; height: 100%; object-fit: cover; }
+.li .th .d { position: absolute; inset: auto 0 0 0; background: linear-gradient(transparent, rgba(0,0,0,.65)); color: #fff; font-size: 11px; font-weight: 600; text-align: center; padding: 10px 0 3px; }
+.li b { display: block; font-weight: 600; line-height: 1.25; }
+.li .s { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
+.li .tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+.li.today .th { box-shadow: 0 0 0 3px var(--gold); }
+.li .arr { color: var(--muted); font-size: 18px; }
+
+/* Cidades (banners) */
+.cityban { position: relative; height: 130px; border-radius: 22px; overflow: hidden; display: block; color: #fff; text-decoration: none; margin-bottom: 4px; }
+.cityban img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cityban::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.65), rgba(0,0,0,.05)); }
+.cityban div { position: absolute; z-index: 1; left: 18px; bottom: 14px; }
+.cityban b { font-family: var(--f-display); font-weight: 600; font-size: 30px; line-height: 1; display: block; }
+.cityban span { font-size: 13px; opacity: .9; }
+.citycard { flex: 0 0 min(44%, 180px); text-decoration: none; color: var(--ink); }
+.citycard .im { aspect-ratio: 3 / 4; border-radius: 20px; overflow: hidden; position: relative; max-width: 100%; }
+.citycard .im img { width: 100%; height: 100%; object-fit: cover; }
+.citycard .im::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 50%, rgba(0,0,0,.7)); }
+.citycard .im div { position: absolute; z-index: 1; left: 12px; right: 12px; bottom: 12px; color: #fff; }
+.citycard .im b { font-family: var(--f-display); font-weight: 600; font-size: 22px; display: block; line-height: 1.05; }
+.citycard .im span { font-size: 12.5px; opacity: .9; }
+.citycard .im em { position: absolute; z-index: 1; top: 10px; left: 10px; background: #fff; color: #1a1a1a; border-radius: 999px; font-style: normal; font-size: 12px; font-weight: 600; padding: 2px 9px; }
+
+.routemap { width: 100%; height: auto; display: block; }
+
+/* Decidir */
+.dec { padding-top: 30px; }
+.dec .cover { aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; margin-bottom: 14px; max-width: 100%; }
+.dec .cover img { width: 100%; height: 100%; object-fit: cover; }
+.dec .lbl { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.dec h2 { font-family: var(--f-display); font-weight: 600; font-size: 28px; line-height: 1.1; margin: 6px 0 8px; text-wrap: balance; }
+.dec .intro { margin: 0 0 10px; max-width: 62ch; }
+ul.bul { margin: 0 0 12px; padding-left: 18px; color: var(--muted); font-size: 14px; display: flex; flex-direction: column; gap: 3px; }
+.opt { flex: 0 0 min(84%, 330px); background: var(--card); border-radius: 22px; box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; }
+.opt .im { aspect-ratio: 16 / 10; max-width: 100%; }
+.opt .im img { width: 100%; height: 100%; object-fit: cover; }
+.opt .bd { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.opt h3 { margin: 0; font-size: 19px; font-weight: 600; }
+.opt .how { font-size: 13px; color: var(--muted); }
+.opt p { margin: 0; font-size: 14.5px; }
+.opt details summary { cursor: pointer; font-size: 14px; color: var(--accent); font-weight: 500; }
+.opt details .ey { font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 10px 0 4px; }
+.opt .spacer { flex: 1; }
+.votebar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.votebar .n { font-weight: 600; font-variant-numeric: tabular-nums; }
+.votebar .names { font-size: 12.5px; color: var(--muted); }
+.pick { display: block; width: 100%; text-align: left; position: relative; overflow: hidden; border: 0; border-radius: 16px; background: var(--card); box-shadow: var(--shadow); padding: 13px 15px; cursor: pointer; }
+.pick + .pick { margin-top: 8px; }
+.pick .fill { position: absolute; inset: 0 auto 0 0; background: color-mix(in srgb, var(--gold) 28%, transparent); transition: width .3s; }
+.pick > span { position: relative; }
+.pick .line { display: flex; justify-content: space-between; gap: 10px; font-weight: 500; }
+.pick .names { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.pick.mine { box-shadow: inset 0 0 0 2px var(--ink); }
+.pick:disabled { cursor: not-allowed; }
+.lead { display: inline-flex; gap: 8px; align-items: center; background: var(--dark); color: var(--on-dark); border-radius: 999px; padding: 6px 12px; font-size: 13px; margin-bottom: 12px; }
+.lead b { color: var(--gold); font-weight: 600; }
+
+/* Restaurantes */
+.tabs-city { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * max(18px, env(safe-area-inset-left, 0px))) 12px; padding: 0 max(18px, env(safe-area-inset-left, 0px)) 4px; }
+.tabs-city::-webkit-scrollbar { display: none; }
+.tabs-city button { flex: 0 0 auto; border: 0; border-radius: 999px; padding: 8px 14px; background: var(--soft); cursor: pointer; font-weight: 500; font-size: 14px; }
+.tabs-city button[aria-pressed="true"] { background: var(--dark); color: var(--on-dark); }
+.rest { display: grid; grid-template-columns: 56px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+.rest:first-child { border-top: 0; padding-top: 2px; }
+.rest .tile { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; font-family: var(--f-display); font-weight: 600; font-size: 24px; color: #fff; }
+.rest b { font-weight: 600; font-size: 16px; }
+.rest .d { font-size: 13.5px; color: var(--muted); margin-top: 2px; }
+.rest .act { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+
+/* Checklist */
+.check { display: grid; grid-template-columns: 26px 1fr; gap: 12px; padding: 13px 0; border-top: 1px solid var(--line); }
+.check:first-of-type { border-top: 0; }
+.check input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--ink); margin: 2px 0 0; }
+.check .t { font-weight: 600; cursor: pointer; }
+.check.done .t { text-decoration: line-through; color: var(--muted); }
+.check .h { font-size: 13.5px; color: var(--muted); }
+.check .meta2 { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 7px; }
+.price { width: 120px; padding: 5px 10px !important; font-size: 13px !important; }
+.grp { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+.grp h3 { margin: 0; font-size: 17px; font-weight: 600; }
+.progress { height: 8px; background: rgba(255,255,255,.14); border-radius: 9px; overflow: hidden; margin-top: 10px; }
+.progress i { display: block; height: 100%; background: var(--gold); border-radius: 9px; }
+
+/* Formulários */
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.form .full { grid-column: 1 / -1; }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field label { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+.in, .field input, .field textarea { width: 100%; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); padding: 9px 12px; font-size: 15px; }
+textarea { resize: vertical; min-height: 72px; }
+@media (max-width: 440px) { .form { grid-template-columns: 1fr; } }
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 3px 14px; font-size: 14px; margin-top: 8px; }
+.kv dt { color: var(--muted); } .kv dd { margin: 0; overflow-wrap: anywhere; }
+
+details.fix { background: var(--card); border-radius: 22px; padding: 14px 16px; box-shadow: var(--shadow); }
+details.fix summary { cursor: pointer; font-weight: 600; }
+details.fix ul { margin: 10px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+
+/* Barra de abas flutuante */
+nav.tabbar { position: fixed; z-index: 30; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); width: min(calc(100% - 28px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)), 520px); height: 64px; border-radius: 32px; background: #1a1a1a; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; padding: 0 6px; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+nav.tabbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; color: #8d8780; text-decoration: none; font-size: 10.5px; font-weight: 500; height: 52px; border-radius: 26px; }
+nav.tabbar a svg { width: 21px; height: 21px; }
+nav.tabbar a[aria-current="page"] { color: #fff; background: #34312d; }
+
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(92px + env(safe-area-inset-bottom, 0px)); z-index: 60; background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 999px; font-size: 14px; max-width: calc(100% - 32px); box-shadow: var(--shadow); }
+.sheet-bg { position: fixed; inset: 0; z-index: 70; background: rgba(10,8,6,.5); display: flex; align-items: flex-end; justify-content: center; }
+.sheet { background: var(--card); color: var(--ink); border-radius: 26px 26px 0 0; width: min(560px, 100%); max-height: 88vh; overflow-y: auto; padding: 0 0 calc(20px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; }
+.sheet .im { aspect-ratio: 16 / 10; max-width: 100%; }
+.sheet .im img { width: 100%; height: 100%; object-fit: cover; }
+.sheet .bd { padding: 18px 20px 0; display: flex; flex-direction: column; gap: 10px; }
+.sheet h2 { font-family: var(--f-display); font-weight: 600; font-size: 28px; margin: 0; line-height: 1.1; }
+.sheet .grab { width: 40px; height: 5px; border-radius: 3px; background: var(--line); margin: 10px auto 0; }
+@media (min-width: 600px) { .sheet-bg { align-items: center; } .sheet { border-radius: 26px; } }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+
+<main id="app" aria-live="polite"></main>
+
+<nav class="tabbar" aria-label="Seções">
+  <a href="#hoje" data-tab="hoje" aria-label="Hoje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Hoje</a>
+  <a href="#roteiro" data-tab="roteiro" aria-label="Roteiro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Roteiro</a>
+  <a href="#logistica" data-tab="logistica" aria-label="Trens e hotéis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 14h.01M15 14h.01M8 21l2-4M16 21l-2-4"/></svg>Viagem</a>
+  <a href="#reservas" data-tab="reservas" aria-label="Reservas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="m9 11 2 2 4-4"/></svg>Reservas</a>
+  <a href="#votos" data-tab="votos" aria-label="Decidir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Decidir</a>
+</nav>
+
+<script>
+/* ================== DADOS DO ROTEIRO (do PDF, com ajustes) ================== */
+const START = "2027-06-12", END = "2027-06-30";
+const COUNTRY = { br: "Brasil", it: "Itália", ch: "Suíça", fr: "França" };
+
+const CITIES = [
+  { id: "roma", name: "Roma", c: "it", lat: 41.90, lng: 12.50, from: "2027-06-13", to: "2027-06-17" },
+  { id: "florenca", name: "Florença", c: "it", lat: 43.77, lng: 11.25, from: "2027-06-17", to: "2027-06-20" },
+  { id: "milao", name: "Milão", c: "it", lat: 45.46, lng: 9.19, from: "2027-06-20", to: "2027-06-22" },
+  { id: "zurique", name: "Zurique", c: "ch", lat: 47.37, lng: 8.54, from: "2027-06-22", to: "2027-06-23" },
+  { id: "interlaken", name: "Interlaken", c: "ch", lat: 46.69, lng: 7.86, from: "2027-06-23", to: "2027-06-26" },
+  { id: "basel", name: "Basel", c: "ch", lat: 47.56, lng: 7.59, from: "2027-06-26", to: "2027-06-27" },
+  { id: "paris", name: "Paris", c: "fr", lat: 48.86, lng: 2.35, from: "2027-06-27", to: "2027-06-30" },
+];
+const TRIPS = [
+  { name: "Assis", lat: 43.07, lng: 12.62, base: "roma" },
+  { name: "Siena", lat: 43.32, lng: 11.33, base: "florenca" },
+  { name: "San Gimignano", lat: 43.47, lng: 11.04, base: "florenca" },
+  { name: "Como", lat: 45.81, lng: 9.08, base: "milao" },
+  { name: "Verona", lat: 45.44, lng: 10.99, base: "milao" },
+  { name: "Lauterbrunnen", lat: 46.59, lng: 7.91, base: "interlaken" },
+  { name: "Grindelwald", lat: 46.62, lng: 8.04, base: "interlaken" },
+];
+
+const LEGS = {
+  "voo-ida": { kind: "voo", date: "2027-06-12", title: "São Paulo → Roma", segs: [
+    { fl: "IB 268", from: "GRU", fromN: "São Paulo", fT: "3", dep: "14:10", to: "MAD", toN: "Madri", tT: "4S", arr: "05:35", arrNote: "+1 dia" },
+    { fl: "IB 647", conn: "Conexão em Madri: 3h10", from: "MAD", fromN: "Madri", fT: "4", dep: "08:45", to: "FCO", toN: "Roma Fiumicino", tT: "1", arr: "11:15", depNote: "13/06" } ] },
+  "trem-1": { kind: "trem", date: "2027-06-17", title: "Roma → Florença", dur: "≈ 1h30 direto", from: "Roma", to: "Florença" },
+  "trem-2": { kind: "trem", date: "2027-06-20", title: "Florença → Milão", dur: "≈ 2h direto", from: "Florença", to: "Milão" },
+  "trem-3": { kind: "trem", date: "2027-06-22", title: "Milão → Zurique", dur: "≈ 3h20 direto", from: "Milão", to: "Zurique" },
+  "trem-4": { kind: "trem", date: "2027-06-23", title: "Zurique → Interlaken", dur: "≈ 2h direto", from: "Zurique", to: "Interlaken" },
+  "trem-5": { kind: "trem", date: "2027-06-26", title: "Interlaken → Basel", dur: "≈ 2h direto", from: "Interlaken", to: "Basel" },
+  "trem-6": { kind: "trem", date: "2027-06-27", title: "Basel → Paris", dur: "≈ 3h direto", from: "Basel", to: "Paris" },
+  "voo-volta": { kind: "voo", date: "2027-06-30", title: "Paris → São Paulo", segs: [
+    { fl: "IB 592", from: "CDG", fromN: "Paris CDG", fT: "2D", dep: "06:50", to: "MAD", toN: "Madri", tT: "4", arr: "09:00" },
+    { fl: "IB 271", conn: "Conexão em Madri: 2h50", from: "MAD", fromN: "Madri", fT: "4S", dep: "11:50", to: "GRU", toN: "São Paulo", tT: "3", arr: "17:50" } ] },
+};
+
+const P = (n, q, tip) => ({ n, q, tip: tip || "" });
+const DAYS = [
+  { d: "2027-06-12", city: "sp", title: "Partida de São Paulo", leg: "voo-ida", places: [], note: "Voo noturno com conexão em Madri. Chegada em Roma no dia 13." },
+  { d: "2027-06-13", city: "roma", title: "Chegada em Roma e centro histórico", tag: "chegada", places: [
+    P("Fontana di Trevi", "Fontana di Trevi, Roma", "Joga a moeda de costas: garante a volta a Roma."),
+    P("Piazza di Spagna", "Piazza di Spagna, Roma", "Escadaria da Trinità dei Monti."),
+    P("Piazza Navona", "Piazza Navona, Roma"),
+    P("Pantheon", "Pantheon, Roma"),
+    P("Via del Corso", "Via del Corso, Roma", "Rua de compras que liga a Piazza del Popolo à Piazza Venezia.") ],
+    note: "Pouso em Fiumicino às 11h15. Veja abaixo como ir até o hotel. Check-in e tarde livre a pé." },
+  { d: "2027-06-14", city: "roma", title: "Roma antiga", places: [
+    P("Coliseu", "Colosseo, Roma", "Ingresso com horário marcado."),
+    P("Fórum Romano e Palatino", "Foro Romano, Roma", "Normalmente no mesmo ingresso do Coliseu."),
+    P("Monumento a Vittorio Emanuele II", "Altare della Patria, Roma"),
+    P("Basílica de Santa Maria Maggiore", "Basilica di Santa Maria Maggiore, Roma") ] },
+  { d: "2027-06-15", city: "roma", title: "Vaticano e Trastevere", places: [
+    P("Vaticano", "Musei Vaticani, Roma", "Museus, Capela Sistina e Basílica de São Pedro. Ombros e joelhos cobertos."),
+    P("Castel Sant'Angelo", "Castel Sant'Angelo, Roma"),
+    P("Trastevere (jantar)", "Trastevere, Roma") ] },
+  { d: "2027-06-16", city: "roma", title: "Bate e volta a Assis", tag: "bate e volta", places: [
+    P("Parte histórica de Assis", "Assisi centro storico"),
+    P("Basílica di Santa Maria degli Angeli", "Basilica di Santa Maria degli Angeli, Assisi", "Fica na parte baixa, perto da estação."),
+    P("Basílica di Santa Chiara", "Basilica di Santa Chiara, Assisi"),
+    P("Duomo San Rufino", "Cattedrale di San Rufino, Assisi"),
+    P("Piazza del Comune", "Piazza del Comune, Assisi"),
+    P("Basílica di São Francisco de Assis", "Basilica di San Francesco d'Assisi"),
+    P("Igreja de Santa Maria Maggiore", "Santa Maria Maggiore, Assisi") ] },
+  { d: "2027-06-17", city: "florenca", title: "Trem para Florença e centro", leg: "trem-1", tag: "chegada", places: [
+    P("Duomo (catedral, campanário e batistério)", "Duomo di Firenze", "Subir na cúpula exige horário marcado."),
+    P("Igreja de Santa Croce", "Basilica di Santa Croce, Firenze"),
+    P("Piazza della Signoria", "Piazza della Signoria, Firenze"),
+    P("Palazzo Vecchio", "Palazzo Vecchio, Firenze"),
+    P("Igreja de Santa Maria Novella", "Santa Maria Novella, Firenze", "Ao lado da estação de trem.") ] },
+  { d: "2027-06-18", city: "florenca", title: "Bate e volta a Siena e San Gimignano", tag: "bate e volta", places: [
+    P("Siena: Duomo e Piazza del Campo", "Duomo di Siena"),
+    P("San Gimignano", "San Gimignano", "Vila medieval das torres.") ] },
+  { d: "2027-06-19", city: "florenca", title: "Uffizi, Pitti e pôr do sol", places: [
+    P("Ponte Vecchio", "Ponte Vecchio, Firenze"),
+    P("Galleria degli Uffizi", "Galleria degli Uffizi, Firenze", "Horário marcado."),
+    P("Palazzo Pitti", "Palazzo Pitti, Firenze"),
+    P("Jardim de Boboli", "Giardino di Boboli, Firenze"),
+    P("Piazzale Michelangelo (pôr do sol)", "Piazzale Michelangelo, Firenze", "Pôr do sol em junho por volta das 20h50.") ] },
+  { d: "2027-06-20", city: "milao", title: "Trem para Milão e centro", leg: "trem-2", tag: "chegada", places: [
+    P("Piazza del Duomo", "Duomo di Milano"),
+    P("Galleria Vittorio Emanuele II", "Galleria Vittorio Emanuele II, Milano"),
+    P("Piazza della Scala", "Piazza della Scala, Milano"),
+    P("Piazza e Via Mercanti", "Piazza dei Mercanti, Milano"),
+    P("Quadrilátero da Moda", "Quadrilatero della moda, Milano"),
+    P("Navigli (jantar)", "Navigli, Milano") ] },
+  { d: "2027-06-21", city: "milao", title: "Dia livre em Milão: escolher", tag: "escolha", poll: "p-milao", places: [], options: [
+    { t: "Opção 1: ficar em Milão", places: [
+      P("Santa Maria delle Grazie (A Última Ceia)", "Santa Maria delle Grazie, Milano", "Atenção: A Última Ceia não abre às segundas, e 21/06/2027 é segunda. A igreja pode ser visitada, mas o afresco não."),
+      P("Basílica de Sant'Ambrogio", "Basilica di Sant'Ambrogio, Milano"),
+      P("Castello Sforzesco", "Castello Sforzesco, Milano"),
+      P("Parco Sempione", "Parco Sempione, Milano") ] },
+    { t: "Opção 2: Lago de Como", places: [
+      P("Como, Bellagio e Varenna", "Bellagio, Lago di Como", "Trem até Como ou Varenna e barco entre as vilas.") ] },
+    { t: "Opção 3: Verona", places: [ P("Verona", "Verona, Italia") ] } ] },
+  { d: "2027-06-22", city: "zurique", title: "Trem para Zurique e tarde na cidade", leg: "trem-3", tag: "escolha", places: [
+    P("Bahnhofstrasse", "Bahnhofstrasse, Zürich", "A Champs-Élysées de Zurique, sai em frente à estação. Tem a loja Läderach (chocolate suíço)."),
+    P("Augustinergasse", "Augustinergasse, Zürich", "Uma das ruas estreitas mais charmosas; dá para ir a pé pela Bahnhofstrasse."),
+    P("St. Peter Kirche", "St. Peter Kirche, Zürich", "Igreja luterana."),
+    P("Münsterhof", "Münsterhof, Zürich", "Uma das praças mais famosas."),
+    P("Catedral Fraumünster", "Fraumünster, Zürich"),
+    P("Münsterbrücke", "Münsterbrücke, Zürich", "Principal ponte sobre o rio Limmat; passeio de barco muito recomendado."),
+    P("Grossmünster", "Grossmünster, Zürich", "Vista linda do pátio da catedral."),
+    P("Sechseläutenplatz", "Sechseläutenplatz, Zürich", "Maior praça da cidade, onde fica a Ópera."),
+    P("Lindenhof", "Lindenhof, Zürich", "Mirante da cidade, na parte mais preservada.") ],
+    rain: [ P("Museu Nacional Suíço", "Landesmuseum Zürich"), P("Lindt Home of Chocolate", "Lindt Home of Chocolate, Kilchberg"), P("Museu da FIFA", "FIFA Museum, Zürich") ] },
+  { d: "2027-06-23", city: "interlaken", title: "Trem para Interlaken", leg: "trem-4", tag: "chegada", poll: "p-harder", places: [
+    P("Höhematte Park", "Höhematte, Interlaken", "Parque com vista para as montanhas; dá para ver o parapente pousando."),
+    P("Harder Kulm", "Harder Kulm, Interlaken", "Melhor vista da região: lagos Thun e Brienz e os picos Eiger, Mönch e Jungfrau. Aprox. CHF 44 por pessoa."),
+    P("Rio Aare", "Aare, Interlaken", "Bom lugar para piquenique."),
+    P("Interlaken Ost (barco)", "Interlaken Ost", "Ir de barco e voltar de trem sai mais barato; compre os dois juntos. Se descer numa vila, o próximo barco passa em 1h40 a 2h.") ] },
+  { d: "2027-06-24", city: "interlaken", title: "Lauterbrunnen", tag: "bate e volta", trip: "Trem direto ≈ 25 min", places: [
+    P("Passear no vilarejo", "Lauterbrunnen", "Vale conhecido pelas cachoeiras (cerca de 70)."),
+    P("Staubbach Falls", "Staubbachfall", "Uma das quedas livres mais altas da Europa; dá para ir por trás dela."),
+    P("Trümmelbach Falls", "Trümmelbachfälle", "Dez cachoeiras glaciais dentro da montanha, com elevador e túneis.") ] },
+  { d: "2027-06-25", city: "interlaken", title: "Grindelwald e First", tag: "bate e volta", trip: "Trem direto ≈ 40 min", poll: "p-first", places: [
+    P("Vilarejo de Grindelwald", "Grindelwald"),
+    P("Grindelwald-First", "Grindelwald First", "Teleférico de cerca de 25 min até o First Cliff Walk, passarela suspensa. Lá em cima: trilha até o lago, descida de bicicletinha, parapente.") ] },
+  { d: "2027-06-26", city: "basel", title: "Trem para Basel e centro", leg: "trem-5", tag: "chegada", places: [
+    P("Fonte Tinguely", "Tinguely-Brunnen, Basel"),
+    P("Barfüsserplatz", "Barfüsserplatz, Basel"),
+    P("Marktplatz (praça do mercado)", "Marktplatz, Basel"),
+    P("Mittlere Brücke (ponte sobre o Reno)", "Mittlere Brücke, Basel"),
+    P("Münsterplatz e Catedral de Basel", "Basler Münster") ] },
+  { d: "2027-06-27", city: "paris", title: "Trem para Paris e Champs-Élysées", leg: "trem-6", tag: "chegada", places: [
+    P("Champs-Élysées", "Champs-Élysées, Paris"),
+    P("Arco do Triunfo", "Arc de Triomphe, Paris"),
+    P("Galeries Lafayette", "Galeries Lafayette Haussmann, Paris", "Terraço gratuito com vista da cidade.") ] },
+  { d: "2027-06-28", city: "paris", title: "Louvre, Notre-Dame e Torre Eiffel", places: [
+    P("Museu do Louvre", "Musée du Louvre, Paris", "Entrada com horário marcado."),
+    P("Notre-Dame", "Cathédrale Notre-Dame de Paris"),
+    P("Torre Eiffel", "Tour Eiffel, Paris") ] },
+  { d: "2027-06-29", city: "paris", title: "Versalhes e barco no Sena", places: [
+    P("Palácio de Versalhes", "Château de Versailles", "Fechado às segundas; 29/06/2027 é terça."),
+    P("Barco no Rio Sena (jantar)", "Bateaux Parisiens, Paris") ] },
+  { d: "2027-06-30", city: "sp", title: "Volta para São Paulo", leg: "voo-volta", places: [], note: "Voo às 06h50 saindo de Charles de Gaulle (Terminal 2D). Saída do hotel por volta das 03h00. Veja abaixo o traslado." },
+];
+
+const RES = [
+  { id: "etias", g: "Antes de embarcar", t: "Passaportes e ETIAS", h: "Conferir validade dos passaportes e se a autorização ETIAS (UE) já será exigida em jun/2027.", tag: "doc" },
+  { id: "voos", g: "Antes de embarcar", t: "Passagens aéreas Iberia", h: "4 passageiros, ida e volta com conexão em Madri.", tag: "doc" },
+  { id: "seguro", g: "Antes de embarcar", t: "Seguro viagem Coris VIP 60", h: "Contratado: despesas médicas de €60 mil, acima do mínimo de €30 mil exigido no espaço Schengen.", tag: "doc" },
+  { id: "swisspass", g: "Antes de embarcar", t: "Decidir: Swiss Travel Pass ou bilhetes avulsos", h: "Cobre trens, barcos no lago e descontos em teleféricos (Harder Kulm, First). Comparar com bilhetes avulsos.", tag: "decidir" },
+  { id: "hotel-roma", g: "Hotéis", t: "Hotel em Roma (13 a 17/06)", tag: "antecipar", hotel: "roma" },
+  { id: "hotel-florenca", g: "Hotéis", t: "Hotel em Florença (17 a 20/06)", tag: "antecipar", hotel: "florenca" },
+  { id: "hotel-milao", g: "Hotéis", t: "Hotel em Milão (20 a 22/06)", tag: "antecipar", hotel: "milao" },
+  { id: "hotel-zurique", g: "Hotéis", t: "Hotel em Zurique (22 a 23/06)", tag: "antecipar", hotel: "zurique" },
+  { id: "hotel-interlaken", g: "Hotéis", t: "Hotel em Interlaken (23 a 26/06)", tag: "antecipar", hotel: "interlaken" },
+  { id: "hotel-basel", g: "Hotéis", t: "Hotel em Basel (26 a 27/06)", tag: "antecipar", hotel: "basel" },
+  { id: "hotel-paris", g: "Hotéis", t: "Hotel em Paris (27 a 30/06)", tag: "antecipar", hotel: "paris" },
+  { id: "trem-1", g: "Trens", t: "Trem Roma → Florença (17/06)", h: "Trenitalia ou Italo. Preço sobe perto da data.", tag: "antecipar", leg: "trem-1" },
+  { id: "trem-2", g: "Trens", t: "Trem Florença → Milão (20/06)", tag: "antecipar", leg: "trem-2" },
+  { id: "trem-3", g: "Trens", t: "Trem Milão → Zurique (22/06)", tag: "antecipar", leg: "trem-3" },
+  { id: "trem-4", g: "Trens", t: "Trem Zurique → Interlaken (23/06)", h: "Coberto pelo Swiss Travel Pass, se comprarem.", tag: "decidir", leg: "trem-4" },
+  { id: "trem-5", g: "Trens", t: "Trem Interlaken → Basel (26/06)", h: "Coberto pelo Swiss Travel Pass, se comprarem.", tag: "decidir", leg: "trem-5" },
+  { id: "trem-6", g: "Trens", t: "Trem Basel → Paris (27/06)", h: "TGV Lyria. Preço sobe perto da data.", tag: "antecipar", leg: "trem-6" },
+  { id: "coliseu", g: "Itália", t: "Coliseu, Fórum e Palatino (14/06)", h: "Horário marcado; esgota na alta temporada.", tag: "esgota" },
+  { id: "vaticano", g: "Itália", t: "Museus Vaticanos e Capela Sistina (15/06)", h: "Comprar no site oficial; fila enorme sem ingresso.", tag: "esgota" },
+  { id: "uffizi", g: "Itália", t: "Galleria degli Uffizi (19/06)", tag: "antecipar" },
+  { id: "duomo-fi", g: "Itália", t: "Cúpula do Duomo de Florença (17/06)", h: "Subida com horário marcado.", tag: "antecipar" },
+  { id: "ceia", g: "Itália", t: "A Última Ceia, Milão (só no domingo, 20/06)", h: "Fecha às segundas, então não dá no dia 21. A alternativa é o fim da tarde do dia 20, depois do trem de Florença. Grupos pequenos, 15 min. Esgota muito cedo.", tag: "esgota" },
+  { id: "duomo-mi", g: "Itália", t: "Terraços do Duomo de Milão (20/06)", tag: "antecipar" },
+  { id: "harder", g: "Suíça", t: "Harder Kulm (23/06)", h: "Aprox. CHF 44 por pessoa. Dá para comprar no dia.", tag: "local" },
+  { id: "barco-int", g: "Suíça", t: "Barco em Interlaken + volta de trem (23/06)", h: "Comprar barco e trem juntos sai mais barato.", tag: "local" },
+  { id: "trummel", g: "Suíça", t: "Trümmelbach Falls (24/06)", tag: "local" },
+  { id: "first", g: "Suíça", t: "Teleférico Grindelwald-First (25/06)", tag: "local" },
+  { id: "louvre", g: "França", t: "Museu do Louvre (28/06)", h: "Horário marcado obrigatório.", tag: "esgota" },
+  { id: "eiffel", g: "França", t: "Torre Eiffel, topo (28/06)", h: "Ingressos para o topo acabam rápido no verão.", tag: "esgota" },
+  { id: "versalhes", g: "França", t: "Palácio de Versalhes (29/06)", h: "Horário marcado no Palácio.", tag: "antecipar" },
+  { id: "sena", g: "França", t: "Jantar no barco no Sena (29/06)", tag: "antecipar" },
+  { id: "tr-roma", g: "Traslados", t: "Fiumicino → hotel em Roma (13/06, 11h15)", h: "Táxi oficial com tarifa fixa ou transfer reservado para 4 pessoas com malas.", tag: "decidir" },
+  { id: "tr-paris", g: "Traslados", t: "Hotel em Paris → aeroporto CDG (30/06, por volta das 03h00)", h: "Reservar uma van ou transfer: 4 pessoas e 4 malas de 23 kg não cabem bem num táxi comum.", tag: "antecipar" },
+];
+const TAGS = { esgota: ["Esgota rápido", "warn"], antecipar: ["Reservar antes", "peri"], decidir: ["Decidir", "peri"], local: ["Compra no local", ""], doc: ["Documento", ""] };
+
+/* Pontos em aberto: cada um vira uma votação (a ordem das opções não pode mudar, os votos guardam o índice) */
+const DECISIONS = [
+  { id: "p-milao", day: "2027-06-21", label: "21/06 · Dia livre a partir de Milão", q: "O que fazer no dia livre em Milão?",
+    intro: "Três caminhos para o mesmo dia, uma segunda-feira. Em todos vocês voltam para dormir em Milão, e no dia seguinte sai o trem para Zurique.",
+    facts: ["21/06/2027 é segunda: A Última Ceia e os museus de Milão fecham", "Como e Verona funcionam normalmente às segundas"],
+    opts: [
+      { t: "Ficar em Milão", how: "Sem trem. Tudo a pé ou de metrô.",
+        sum: "O dia mais tranquilo, bom para descansar no meio das trocas de cidade. Atenção: 21/06/2027 é segunda-feira, e A Última Ceia e os museus do Castello Sforzesco fecham às segundas. Quem quiser ver a Última Ceia precisa encaixar no domingo, dia 20, depois da chegada.",
+        todo: ["Igreja de Santa Maria delle Grazie (a Última Ceia fecha às segundas)", "Pátios do Castello Sforzesco (museus fechados) e o Parco Sempione", "Basílica de Sant'Ambrogio", "Bairro de Brera: ruas de pedra, lojas e cafés", "Fim de tarde nos Navigli"],
+        eat: [["Luini", "Panzerotti (pastel assado/frito) perto do Duomo. Lanche rápido.", 1, "Luini Panzerotti, Milano"], ["Trattoria Milanese", "Risotto alla milanese e cotoletta, cozinha clássica da cidade.", 2, "Trattoria Milanese, Milano"], ["Ratanà", "Cozinha milanesa moderna no bairro Isola.", 2, "Ratanà, Milano"]],
+        pro: ["Sem deslocamento", "Ritmo leve"], con: ["Última Ceia e museus fechados na segunda", "Parte repete o dia 20"] },
+      { t: "Lago de Como", how: "Trem Milano Centrale → Varenna-Esino, cerca de 1h (aprox. €7–9). Entre as vilas, barcos (passe do dia aprox. €15–20).",
+        sum: "Vilas coloridas na beira do lago, ligadas por barcos. O clássico é chegar em Varenna, atravessar de barco até Bellagio (≈ 15 min) e voltar por Varenna.",
+        todo: ["Varenna: Passeggiata degli Innamorati, caminho na beira do lago", "Bellagio: vielas em escadaria e os jardins da Villa Melzi", "Barco entre Varenna, Bellagio e Menaggio (bilhete do dia compensa)", "Se forem pela cidade de Como: Duomo e funicular até Brunate"],
+        eat: [["Vecchia Varenna", "Na beira do lago em Varenna, peixe do lago. Não aceita reserva: chegar cedo.", 2, "Vecchia Varenna"], ["Trattoria San Giacomo", "Bellagio. Cozinha tradicional e porções generosas, sem vista do lago.", 2, "Trattoria San Giacomo, Bellagio"], ["Barchetta", "Bellagio, aberto desde 1887. Ambiente simples e aconchegante.", 2, "Ristorante Barchetta, Bellagio"]],
+        pro: ["A paisagem mais bonita da parte italiana", "Passeio de barco"], con: ["Dia longo", "Barcos e vilas cheios em junho"] },
+      { t: "Verona", how: "Trem rápido Milano Centrale → Verona Porta Nuova, cerca de 1h15 (aprox. €15–30 por trecho). Arena e Casa di Giulietta aprox. €12 cada.",
+        sum: "Cidade medieval pequena, a de Romeu e Julieta, com uma arena romana ainda em uso. Dá para ver tudo a pé.",
+        todo: ["Arena di Verona (em junho começa a temporada de ópera, à noite)", "Casa di Giulietta e a sacada", "Piazza delle Erbe e Torre dei Lamberti (vista do alto)", "Castelvecchio e a Ponte Scaligero", "Pôr do sol no mirante de Castel San Pietro"],
+        eat: [["Osteria al Duca", "Na casa medieval atribuída aos Montecchi. Pratos típicos, como bigoli e gnocchi.", 2, "Osteria al Duca, Verona"], ["Trattoria al Bersagliere", "Trattoria de família desde 1928.", 2, "Antica Trattoria al Bersagliere, Verona"], ["Antica Bottega del Vino", "Casa de vinhos desde 1890. Mais cara, para um jantar especial.", 3, "Antica Bottega del Vino, Verona"]],
+        pro: ["Cidade compacta, fácil a pé", "Opção de ópera na Arena"], con: ["A ópera termina tarde para voltar a Milão"] },
+    ] },
+  { id: "p-zurique", day: "2027-06-22", label: "22/06 · Zurique", q: "Como aproveitar a tarde em Zurique?",
+    intro: "O trem de Milão leva cerca de 3h20, então sobra só a tarde e a noite em Zurique. No dia seguinte vocês seguem para Interlaken. Não dá para fazer tudo: escolham um foco.",
+    facts: ["O hotel (Bristol) fica a 5 min a pé da estação", "Museus costumam fechar no fim da tarde; confiram o horário antes", "Se chover, a opção dos museus é a mais segura"],
+    opts: [
+      { t: "Centro antigo a pé", how: "Sai a pé da estação. Cerca de 3h com calma.",
+        sum: "O roteiro do PDF: Bahnhofstrasse, as ruelas do centro antigo, as igrejas à beira do rio Limmat e o pôr do sol no mirante do Lindenhof.",
+        todo: ["Bahnhofstrasse e Augustinergasse", "St. Peter, Fraumünster e Grossmünster", "Münsterhof e a ponte Münsterbrücke", "Sechseläutenplatz, em frente à Ópera", "Fim de tarde no mirante do Lindenhof"],
+        eat: [["Zeughauskeller", "Cervejaria num antigo arsenal, perto da Bahnhofstrasse. Salsichas e rösti.", 2, "Zeughauskeller, Zürich"], ["Swiss Chuchi", "Fondue e raclette no Niederdorf, a parte antiga.", 3, "Swiss Chuchi, Zürich"]],
+        pro: ["Sem ingressos", "É a cara da cidade"], con: ["Ruim se chover"] },
+      { t: "Museus", how: "Museu Nacional ao lado da estação; Lindt em Kilchberg, de trem ou barco.",
+        sum: "Ideal para dia de chuva. Valores aprox.: Museu Nacional CHF 10–13, Lindt CHF 19, FIFA CHF 25. O Museu Nacional Suíço fica ao lado da estação. A Lindt Home of Chocolate tem a maior fonte de chocolate do mundo e degustação no fim. O Museu da FIFA agrada os fãs de futebol.",
+        todo: ["Museu Nacional Suíço (ao lado da estação)", "Lindt Home of Chocolate, em Kilchberg", "Museu da FIFA", "Dá para fazer bem um ou dois numa tarde"],
+        eat: [["Confiserie Sprüngli", "Café e os macarons Luxemburgerli, na Paradeplatz.", 1, "Confiserie Sprüngli Paradeplatz, Zürich"], ["Hiltl", "Considerado o restaurante vegetariano mais antigo do mundo. Bufê pago por peso.", 2, "Hiltl, Sihlstrasse, Zürich"]],
+        pro: ["Funciona com chuva", "Lindt é sucesso garantido"], con: ["Ingressos pagos", "Pouco tempo para a cidade"] },
+      { t: "Centro + passeio de barco", how: "Barco no rio Limmat e no lago, saindo perto da Münsterbrücke.",
+        sum: "Versão curta do centro a pé, combinada com o passeio de barco que o PDF chama de muito recomendado (aprox. CHF 5–10 o curto, CHF 30 o do lago). Vê a cidade pela água e descansa as pernas depois do trem.",
+        todo: ["Bahnhofstrasse até a Münsterbrücke", "Passeio de barco pelo Limmat e pelo lago", "Grossmünster e as ruelas do Niederdorf", "Jantar no centro antigo"],
+        eat: [["Zeughauskeller", "Cervejaria num antigo arsenal, perto da Bahnhofstrasse. Salsichas e rösti.", 2, "Zeughauskeller, Zürich"], ["Confiserie Sprüngli", "Café e os macarons Luxemburgerli, na Paradeplatz.", 1, "Confiserie Sprüngli Paradeplatz, Zürich"]],
+        pro: ["Mais descansado", "Vista da cidade pelo lago"], con: ["Barco pago", "Depende do tempo"] },
+    ] },
+  { id: "p-harder", day: "2027-06-23", label: "23/06 · Interlaken", q: "Subir o Harder Kulm?",
+    intro: "Funicular de cerca de 10 min que sai ao lado da estação Interlaken Ost e sobe até o mirante, a 1.322 m. Lá em cima tem uma passarela sobre o vale e um restaurante panorâmico.",
+    facts: ["Aprox. CHF 44 ida e volta por pessoa (valor do PDF)", "50% de desconto com Swiss Travel Pass ou Half Fare Card", "Vista dos lagos Thun e Brienz e dos picos Eiger, Mönch e Jungfrau", "Dica: subir no fim da tarde e jantar no restaurante do topo"],
+    opts: [{ t: "Sim, vale a pena" }, { t: "Não" }, { t: "Decidir no dia, conforme o tempo" }] },
+  { id: "p-barco", day: "2027-06-23", label: "23/06 · Interlaken", q: "Fazer o passeio de barco saindo de Interlaken Ost?",
+    intro: "De Interlaken Ost saem os barcos do Lago de Brienz, o de água verde-esmeralda. As paradas mais bonitas são Iseltwald, vila com um píer famoso, e Giessbach, uma cachoeira com funicular. Se descerem numa vila, o próximo barco passa em 1h40 a 2h.",
+    facts: ["Barco no Lago de Brienz incluído no Swiss Travel Pass", "Ir de barco e voltar de trem sai mais barato; comprem os dois juntos", "Até Brienz: ≈ 1h15 de barco e ≈ 20 min de trem na volta"],
+    opts: [{ t: "Ir de barco e voltar de trem (mais barato)" }, { t: "Barco ida e volta" }, { t: "Não fazer" }] },
+  { id: "p-first", day: "2027-06-25", label: "25/06 · Grindelwald", q: "O que fazer lá em cima no First?",
+    intro: "A gôndola sobe de Grindelwald até First (2.168 m) em cerca de 25 min. Lá em cima ficam o Cliff Walk e o começo das outras atividades. Dá para combinar mais de uma.",
+    facts: ["Desconto do Swiss Travel Pass na gôndola do First: as fontes divergem, confirmar no site da Jungfrau", "Levar casaco: lá em cima faz frio mesmo em junho"],
+    opts: [
+      { t: "Só o First Cliff Walk", sum: "Passarela presa ao penhasco, com mirante suspenso. Visita de 20 a 30 min, já incluída no bilhete da gôndola (CHF 76 ida e volta; metade com Swiss Pass). Bom para quem não quer esforço." },
+      { t: "Trilha até o lago", sum: "Até o lago Bachalpsee: cerca de 1h para ir e 1h para voltar, numa trilha larga e com pouca subida. Grátis, além da gôndola. O lago reflete os picos nevados." },
+      { t: "Descer de bicicletinha", sum: "A descida é feita em etapas: First Flyer (tirolesa), Mountain Cart (carrinho de três rodas) e Trottibike (patinete grande) até Grindelwald. Cada um é pago à parte: First Flyer ~CHF 31; pacotes de atividades de ~CHF 69 a 99." },
+      { t: "Parapente", sum: "Voo duplo com instrutor, saindo de Grindelwald ou de Interlaken. Aprox. CHF 170–200 por pessoa. Reservar antes, e depende do tempo." },
+    ] },
+];
+const BASE_POLLS = DECISIONS.map((d) => ({ id: d.id, day: d.day, q: d.label.split(" · ")[0] + ": " + d.q, opts: d.opts.map((o) => o.t) }));
+
+/* Onde jantar: [nome, descrição, preço 1-3, busca no Maps]. Cada pessoa marca quantos quiser. */
+const FOOD = [
+  { city: "roma", list: [
+    ["Da Enzo al 29", "Trastevere. Cozinha romana: carbonara, cacio e pepe, alcachofra. Fila longa; chegar antes de abrir.", 2, "Da Enzo al 29, Roma"],
+    ["Armando al Pantheon", "Ao lado do Pantheon. Clássico de família desde 1961. Reservar.", 2, "Armando al Pantheon, Roma"],
+    ["Roscioli Salumeria", "Perto do Campo de' Fiori. Carbonara famosa, queijos e frios. Reservar.", 3, "Roscioli Salumeria con Cucina, Roma"],
+    ["Pizzeria da Baffetto", "Perto da Piazza Navona. Pizza romana fina, simples e barata.", 1, "Pizzeria da Baffetto, Roma"],
+    ["Giolitti (sorvete)", "Gelateria tradicional perto do Pantheon.", 1, "Giolitti, Roma"] ] },
+  { city: "florenca", list: [
+    ["Trattoria Mario", "Perto do Mercato Centrale. Só almoço, mesas compartilhadas, bistecca. Sem reserva.", 2, "Trattoria Mario, Firenze"],
+    ["Mercato Centrale (1º andar)", "Praça de alimentação: cada um escolhe o que quer. Prático em família.", 1, "Mercato Centrale Firenze"],
+    ["All'Antico Vinaio", "Sanduíche de schiacciata perto da Piazza della Signoria. A fila anda rápido.", 1, "All'Antico Vinaio, Via dei Neri, Firenze"],
+    ["Trattoria Za Za", "Cozinha toscana com mesas na praça do mercado. Reservar.", 2, "Trattoria Za Za, Firenze"] ] },
+  { city: "milao", list: [
+    ["Luini", "Panzerotti perto do Duomo. Lanche rápido e barato.", 1, "Luini Panzerotti, Milano"],
+    ["Trattoria Milanese", "Risotto alla milanese e cotoletta.", 2, "Trattoria Milanese, Milano"],
+    ["Ratanà", "Cozinha milanesa moderna no bairro Isola.", 2, "Ratanà, Milano"],
+    ["Spontini", "Pizza de massa alta, em fatias. Rápido.", 1, "Spontini, Milano"] ] },
+  { city: "zurique", list: [
+    ["Zeughauskeller", "Cervejaria num antigo arsenal, perto da Bahnhofstrasse. Salsichas e rösti.", 2, "Zeughauskeller, Zürich"],
+    ["Hiltl", "Considerado o restaurante vegetariano mais antigo do mundo. Bufê pago por peso.", 2, "Hiltl, Sihlstrasse, Zürich"],
+    ["Swiss Chuchi", "Fondue e raclette no Niederdorf, a parte antiga.", 3, "Swiss Chuchi, Zürich"],
+    ["Confiserie Sprüngli", "Café e os macarons Luxemburgerli, na Paradeplatz.", 1, "Confiserie Sprüngli Paradeplatz, Zürich"] ] },
+  { city: "interlaken", list: [
+    ["Restaurant Taverne", "Cozinha suíça: fondue, raclette e carnes.", 3, "Restaurant Taverne, Interlaken"],
+    ["Restaurant Laterne", "Chalé de família, conhecido pelo fondue da casa. Fecha aos domingos.", 2, "Restaurant Laterne, Interlaken"],
+    ["Restaurant Stadthaus", "No centro antigo (Unterseen). Fondue, truta e rösti.", 3, "Restaurant Stadthaus, Unterseen"],
+    ["Restaurante do Harder Kulm", "Jantar no topo do mirante, combina com a subida no fim da tarde.", 3, "Harder Kulm Panorama Restaurant"] ] },
+  { city: "basel", list: [
+    ["Zum Braunen Mutz", "Cervejaria tradicional na Barfüsserplatz. Rösti, salsichas e cordon bleu.", 2, "Zum Braunen Mutz, Basel"],
+    ["Schlüsselzunft", "A casa de guilda mais antiga da cidade, com mesas no pátio interno.", 3, "Schlüsselzunft, Basel"],
+    ["Gifthüttli", "Famoso pelo cordon bleu, em vários sabores.", 2, "Gifthüttli, Basel"],
+    ["Läckerli Huus", "O biscoito típico de Basel. Bom para levar de presente.", 1, "Läckerli Huus, Gerbergasse, Basel"] ] },
+  { city: "paris", list: [
+    ["Bouillon Chartier", "Salão histórico de 1896, comida francesa clássica e barata. Fila.", 1, "Bouillon Chartier Grands Boulevards, Paris"],
+    ["Le Relais de l'Entrecôte", "Só serve steak frites com o molho da casa. Sem reserva.", 2, "Le Relais de l'Entrecôte, Paris"],
+    ["Bouillon Pigalle", "Comida francesa tradicional a preço baixo, em Pigalle.", 1, "Bouillon Pigalle, Paris"],
+    ["Angelina", "Chocolate quente e doces na Rue de Rivoli, perto do Louvre.", 2, "Angelina, Rue de Rivoli, Paris"] ] },
+];
+const PRICE = ["", "barato", "médio", "caro"];
+
+const FIXES = [
+  "O trem Florença → Milão aparecia como 18/06. Ele é no dia 20/06, quando vocês trocam de cidade.",
+  "O resumo dizia \"21/06 Milão → Verona\", mas as páginas de Milão traziam três opções. O dia virou uma votação.",
+  "O resumo chamava 16/06, 19/06, 28/06 e 29/06 de \"dia livre\", mas o detalhe já tinha programa (Assis, Uffizi, Louvre, Versalhes). Ficou o programa.",
+  "Os museus de Zurique estavam como \"dia livre\", mas só há uma tarde lá. A tarde do dia 22/06 virou uma votação: centro a pé, museus ou centro com barco.",
+  "Os horários dos trens estavam em branco. Agora qualquer pessoa da família pode preenchê-los na aba Trens e hotéis.",
+];
+
+/* ================== FOTOS (extraídas do PDF) ================== */
+const PH = {
+  "Fontana di Trevi": "p04_6", "Piazza di Spagna": "p04_7", "Piazza Navona": "p04_8", "Pantheon": "p05_4", "Via del Corso": "p05_6",
+  "Coliseu": "p06_6", "Fórum Romano e Palatino": "p06_7", "Monumento a Vittorio Emanuele II": "p06_8", "Basílica de Santa Maria Maggiore": "p07_4",
+  "Vaticano": "p08_6", "Castel Sant'Angelo": "p08_7", "Trastevere (jantar)": "p08_8",
+  "Parte histórica de Assis": "p09_6", "Basílica di Santa Maria degli Angeli": "p09_7", "Basílica di Santa Chiara": "p09_8", "Duomo San Rufino": "p10_6",
+  "Piazza del Comune": "p10_7", "Basílica di São Francisco de Assis": "p10_8", "Igreja de Santa Maria Maggiore": "p11_4",
+  "Duomo (catedral, campanário e batistério)": "p13_6", "Igreja de Santa Croce": "p13_7", "Piazza della Signoria": "p13_8", "Palazzo Vecchio": "p14_4", "Igreja de Santa Maria Novella": "p14_6",
+  "Siena: Duomo e Piazza del Campo": "p16_6", "San Gimignano": "p15_6",
+  "Ponte Vecchio": "p17_6", "Galleria degli Uffizi": "p17_7", "Palazzo Pitti": "p17_8", "Jardim de Boboli": "p18_4", "Piazzale Michelangelo (pôr do sol)": "p18_6",
+  "Piazza del Duomo": "p20_6", "Galleria Vittorio Emanuele II": "p20_7", "Piazza della Scala": "p20_8", "Piazza e Via Mercanti": "p21_6", "Quadrilátero da Moda": "p21_8", "Navigli (jantar)": "p22_4",
+  "Santa Maria delle Grazie (A Última Ceia)": "p23_6", "Basílica de Sant'Ambrogio": "p23_7", "Castello Sforzesco": "p23_8", "Parco Sempione": "p24_4", "Como, Bellagio e Varenna": "p25_4", "Verona": "p26_4",
+  "Bahnhofstrasse": "p28_6", "Augustinergasse": "p28_7", "St. Peter Kirche": "p28_8", "Münsterhof": "p29_6", "Catedral Fraumünster": "p29_7", "Münsterbrücke": "p29_8",
+  "Grossmünster": "p30_6", "Sechseläutenplatz": "p30_7", "Lindenhof": "p30_8", "Museu Nacional Suíço": "p31_6", "Lindt Home of Chocolate": "p31_7", "Museu da FIFA": "p31_8",
+  "Höhematte Park": "p33_6", "Harder Kulm": "p33_7", "Rio Aare": "p33_8", "Interlaken Ost (barco)": "p34_4",
+  "Passear no vilarejo": "p35_6", "Staubbach Falls": "p35_7", "Trümmelbach Falls": "p35_8", "Vilarejo de Grindelwald": "p36_8", "Grindelwald-First": "p36_6",
+  "Fonte Tinguely": "p38_6", "Barfüsserplatz": "p38_7", "Marktplatz (praça do mercado)": "p38_8", "Mittlere Brücke (ponte sobre o Reno)": "p39_6", "Münsterplatz e Catedral de Basel": "p39_8",
+  "Champs-Élysées": "p41_6", "Arco do Triunfo": "p41_7", "Galeries Lafayette": "p41_8", "Museu do Louvre": "p42_6", "Notre-Dame": "p42_7", "Torre Eiffel": "p42_8",
+  "Palácio de Versalhes": "p43_4", "Barco no Rio Sena (jantar)": "p43_6",
+};
+const CITY_PH = { roma: "p06_6", florenca: "p13_6", milao: "p20_6", zurique: "p29_7", interlaken: "p33_7", basel: "p39_8", paris: "p42_8", sp: "p01_7" };
+const DAY_PH = { "2027-06-12": "p01_5", "2027-06-16": "p10_8", "2027-06-18": "p16_6", "2027-06-21": "p25_4", "2027-06-22": "p29_7", "2027-06-23": "p33_7", "2027-06-24": "p35_7", "2027-06-25": "p36_7", "2027-06-26": "p39_8", "2027-06-27": "p41_7", "2027-06-30": "p01_7" };
+const OPT_PH = { "p-milao": ["p23_8", "p25_4", "p26_4"], "p-zurique": ["p30_8", "p31_7", "p29_8"], "p-harder": ["p33_7"], "p-barco": ["p34_4"], "p-first": ["p36_6", "p36_7", "p36_8", "p33_6"] };
+const TILE = ["#9a6a3a", "#2f7d4f", "#c0392f", "#2a3d8f", "#7a4a8a", "#3d7a8a"];
+const src = (id) => `img/${id}.jpg`;
+const imgTag = (id, alt, eager) => id ? `<img src="${src(id)}" alt="${esc(alt || "")}" ${eager ? "" : 'loading="lazy"'} decoding="async">` : "";
+function dayPhoto(day) { return DAY_PH[day.d] || (day.places[0] && PH[day.places[0].n]) || CITY_PH[day.city]; }
+
+/* ================== HELPERS ================== */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const WD = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
+const WDL = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+const parseD = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const dnum = (s) => Number(s.slice(8, 10));
+const fmtShort = (s) => `${s.slice(8, 10)}/${s.slice(5, 7)}`;
+const localISO = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+const cityOf = (id) => CITIES.find((c) => c.id === id) || { id: "sp", name: "São Paulo", c: "br" };
+const nightsOf = (c) => (parseD(c.to) - parseD(c.from)) / 864e5;
+const mapsQ = (q) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+const mapsRoute = (ps) => {
+  if (ps.length < 2) return mapsQ(ps[0].q);
+  const o = ps[0].q, d = ps[ps.length - 1].q, w = ps.slice(1, -1).map((p) => p.q).join("|");
+  return "https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=" + encodeURIComponent(o) + "&destination=" + encodeURIComponent(d) + (w ? "&waypoints=" + encodeURIComponent(w) : "");
+};
+const slug = (s) => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+const dayIndex = (d) => DAYS.findIndex((x) => x.d === d);
+const ago = (t) => { if (!t) return ""; const m = Math.round((Date.now() - t) / 60000); if (m < 1) return "agora"; if (m < 60) return `há ${m} min`; const h = Math.round(m / 60); if (h < 24) return `há ${h} h`; return `há ${Math.round(h / 24)} d`; };
+function hotelCityFor(d) { const c = CITIES.find((c) => d >= c.from && d < c.to); return c ? c.id : null; }
+const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
+
+const IC = {
+  trem: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 14h.01M15 14h.01M8 21l2-4M16 21l-2-4"/></svg>',
+  voo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+};
+
+/* ================== ESTADO ================== */
+const S = { legs: {}, hotels: {}, checks: {}, notes: {}, votes: {}, polls: {}, ready: false, db: null, uid: null, canWrite: true, status: "conectando" };
+let me = store.get("eu-nome") || "";
+let previewDay = null;
+let folded = new Set(["trechos", "hoteis", "bate", "gastos"]); try { const f = store.get("fold"); if (f) { folded = new Set(JSON.parse(f)); if (!store.get("fold-v2")) { folded.add("bate"); folded.add("gastos"); } } } catch {}
+function fold(key, title, top, compact, full) {
+  const closed = folded.has(key);
+  return `<section class="sec" id="sec-${key}"><div class="sec-h"><h2>${title}</h2><button class="btn sm" type="button" data-action="fold" data-key="${key}" aria-expanded="${!closed}">${closed ? "Mostrar detalhes" : "Ocultar detalhes"}</button></div>${top}${closed ? compact : full}</section>`;
+}
+let foodCity = null;
+const editing = new Set();
+let REG = [];
+const reg = (p) => (REG.push(p), REG.length - 1);
+
+function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
+function sheet(html) {
+  const bg = document.createElement("div"); bg.className = "sheet-bg";
+  bg.innerHTML = `<div class="sheet" role="dialog" aria-modal="true">${html}</div>`;
+  document.body.appendChild(bg);
+  const close = () => bg.remove();
+  bg.addEventListener("click", (e) => { if (e.target === bg || e.target.closest("[data-close]")) close(); });
+  document.addEventListener("keydown", function k(e) { if (e.key === "Escape") { close(); document.removeEventListener("keydown", k); } });
+  return { bg, close };
+}
+function askName(then) {
+  const { bg, close } = sheet(`<div class="grab"></div><form class="bd" style="padding-bottom:4px"><h2>Quem é você?</h2><p class="muted" style="margin:0">Seu nome aparece nos votos e em quem marcou cada reserva.</p>
+    <div class="row">${FAMILY.map((n) => `<button type="button" class="chip" data-pick="${n}" style="cursor:pointer;font-size:14px;padding:7px 14px">${n}</button>`).join("")}</div>
+    <input class="in" id="nameIn" maxlength="30" placeholder="Ou escreva seu nome" autocomplete="given-name">
+    <div class="row" style="justify-content:flex-end"><button type="button" class="btn" data-close>Cancelar</button><button class="btn dark">Salvar</button></div></form>`);
+  const inp = $("#nameIn", bg); inp.value = me;
+  bg.querySelectorAll("[data-pick]").forEach((b) => (b.onclick = () => { inp.value = b.dataset.pick; $("form", bg).requestSubmit(); }));
+  $("form", bg).onsubmit = (e) => { e.preventDefault(); const v = inp.value.trim(); if (!v) return; me = v; store.set("eu-nome", v); close(); render(true); then && then(); };
+}
+function needName(fn) { if (me) fn(); else askName(fn); }
+function whoBtn(glass) { return `<button class="who ${glass ? "glass" : ""}" type="button" data-action="who" title="${S.status === "ok" ? "Sincronizado com a família" : "Conectando aos dados da família…"}"><span class="dot ${S.status === "ok" ? "ok" : ""}"></span>${esc(me || "Quem é você?")}</button>`; }
+
+
+/* ===== campos protegidos pela senha da família ===== */
+const has = (v, f) => !!(v && (v[f] || v[f + "_lock"]));
+const LOCKBTN = `<button type="button" class="btn sm" data-action="unlock" style="padding:3px 10px">🔒 Ver com a senha</button>`;
+function sv(v, f) { return v[f] ? esc(v[f]) : LOCKBTN; }
+function si(v, f) { return v[f + "_lock"] && !v[f] ? `disabled placeholder="🔒 Desbloqueie com a senha para editar"` : `value="${esc(v[f])}"`; }
+function askPin() {
+  const { bg, close } = sheet(`<div class="grab"></div><form class="bd" style="padding-bottom:4px"><h2>Senha da família</h2><p class="muted" style="margin:0">Localizadores e números de reserva ficam protegidos. Depois de digitar a senha uma vez, este celular guarda e mostra mesmo sem internet.</p>
+    <input class="in" id="pinIn" type="password" autocomplete="current-password" placeholder="Senha">
+    <div class="row" style="justify-content:flex-end"><button type="button" class="btn" data-close>Cancelar</button><button class="btn dark">Desbloquear</button></div></form>`);
+  const inp = $("#pinIn", bg); setTimeout(() => inp.focus(), 50);
+  $("form", bg).onsubmit = async (e) => {
+    e.preventDefault(); const pin = inp.value.trim(); if (!pin) return;
+    const r = await api({ action: "all", pin });
+    if (!r) { toast("Sem conexão agora. Tente de novo."); return; }
+    if (r.locked) { toast("Muitas tentativas erradas. Espere 15 minutos."); return; }
+    if (!r.unlocked) { toast("Senha incorreta."); inp.value = ""; return; }
+    store.set("fam-pin", pin); applyData(r); close(); toast("Desbloqueado neste aparelho.");
+  };
+}
+
+async function save(col, id, data) {
+  const doc = { ...data, by: me || "", at: Date.now() };
+  const r = await api({ action: "set", col, id, data: doc, pin: store.get("fam-pin") || "" });
+  if (!r || !r.ok) { toast(r && r.error ? "Não foi possível salvar: " + r.error : "Sem conexão agora. Tente de novo em instantes."); return false; }
+  applyData(r); return true;
+}
+async function remove(col, id) {
+  const r = await api({ action: "delete", col, id, pin: store.get("fam-pin") || "" });
+  if (!r || !r.ok) { toast("Não foi possível apagar."); return; }
+  applyData(r);
+}
+const dis = () => (S.canWrite ? "" : "disabled");
+
+/* ================== VOTOS ================== */
+function voterKey() { if (S.uid) return S.uid.replace(/[^A-Za-z0-9_\-.~:@+]/g, ""); if (me) return "n-" + slug(me); return null; }
+function votesOf(pid) { return Object.values(S.votes).filter((v) => v.poll === pid); }
+function picks(v) { return v ? (Array.isArray(v.opts) ? v.opts : typeof v.opt === "number" ? [v.opt] : []) : []; }
+function myVote(pid) { const k = voterKey(); return k ? S.votes[pid + "__" + k] : null; }
+function countsOf(pid, n) { const vs = votesOf(pid); return Array.from({ length: n }, (_, i) => vs.filter((v) => picks(v).includes(i))); }
+function allPolls() {
+  const cust = Object.entries(S.polls).map(([id, p]) => ({ id, q: p.q, opts: p.opts || [], custom: true, at: p.at }));
+  return [...BASE_POLLS, ...cust.sort((a, b) => (a.at || 0) - (b.at || 0))];
+}
+function voteBtn(pid, i, multi) {
+  const vs = countsOf(pid, i + 1)[i];
+  const on = picks(myVote(pid)).includes(i);
+  const label = on ? (multi ? "✓ Quero ir" : "✓ Seu voto") : (multi ? "Quero ir" : "Votar nesta");
+  return `<div class="votebar"><button class="btn sm ${on ? "dark" : "gold"}" data-action="vote" data-poll="${esc(pid)}" data-opt="${i}" ${multi ? 'data-multi="1"' : ""} aria-pressed="${on}" ${dis()}>${label}</button>
+    <span class="n">${vs.length}</span><span class="names">${vs.map((v) => esc(v.name || "alguém")).join(", ")}</span></div>`;
+}
+function picksList(poll) {
+  const c = countsOf(poll.id, poll.opts.length); const total = votesOf(poll.id).length; const mine = picks(myVote(poll.id));
+  return poll.opts.map((o, i) => `<button class="pick ${mine.includes(i) ? "mine" : ""}" data-action="vote" data-poll="${esc(poll.id)}" data-opt="${i}" ${dis()}>
+    <span class="fill" style="width:${total ? Math.round((c[i].length / total) * 100) : 0}%"></span>
+    <span class="line"><span>${esc(o.t || o)}</span><span>${c[i].length}</span></span>${c[i].length ? `<span class="names">${c[i].map((v) => esc(v.name || "alguém")).join(", ")}</span>` : ""}</button>`).join("");
+}
+function voteMini(poll, href) {
+  const c = countsOf(poll.id, poll.opts.length); const max = Math.max(1, ...c.map((x) => x.length));
+  const order = poll.opts.map((o, i) => [o, c[i].length]).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  return `<a class="vote" href="${href}"><div class="lb">${esc(poll.label || "Votação")}</div><div class="q">${esc(poll.q)}</div>
+    ${order.map(([o, n]) => `<div class="l"><span>${esc(o.t || o)}</span><span>${n}</span></div><div class="bar"><i style="width:${Math.round((n / max) * 100)}%"></i></div>`).join("")}
+    <div class="go">${votesOf(poll.id).length ? "Ver e votar →" : "Ninguém votou ainda. Votar →"}</div></a>`;
+}
+
+/* ================== COMPONENTES ================== */
+function hero({ photo, alt, ey, title, meta = [], back, nav, extra = "" }) {
+  return `<header class="hero">${imgTag(photo, alt, true)}
+    <div class="hero-top">${back ? `<a class="glass round" href="${back}" aria-label="Voltar">‹</a>` : "<span></span>"}<div class="hero-nav">${nav || ""}${whoBtn(true)}</div></div>
+    <div class="hero-tx"><div class="ey">${ey}</div><h1>${esc(title)}</h1>${extra}${meta.length ? `<div class="meta">${meta.map((m) => `<span>${m}</span>`).join("")}</div>` : ""}</div></header>`;
+}
+function pageHead(ey, title, sub) { return `<div class="pagehead"><div><div class="ey">${ey}</div><h1>${esc(title)}</h1>${sub ? `<p>${sub}</p>` : ""}</div>${whoBtn(false)}</div>`; }
+
+function placesCarousel(ps) {
+  return `<div class="car">${ps.map((p, i) => `<button class="ph" type="button" data-action="place" data-reg="${reg(p)}"><div class="im">${imgTag(PH[p.n], p.n)}<em>${i + 1}</em></div><b>${esc(p.n)}</b>${p.tip ? `<span class="t">${esc(p.tip)}</span>` : ""}${PRICES[p.n] ? `<span class="chip" style="margin-top:6px;white-space:normal">${esc(PRICES[p.n])}</span>` : ""}</button>`).join("")}</div>`;
+}
+
+function legCard(id) {
+  const L = LEGS[id], v = S.legs[id] || {}, isEdit = editing.has("leg:" + id);
+  const when = `${L.kind === "voo" ? "Voo" : "Trem"} · ${WD[parseD(L.date).getDay()]} ${fmtShort(L.date)}`;
+  let route;
+  if (L.kind === "voo") {
+    route = L.segs.map((s) => `${s.conn ? `<div class="conn">${esc(s.conn)}</div>` : ""}<div class="tk-seg"><div class="tk-route"><div><small>${esc(s.fromN)}${s.depNote ? " · " + s.depNote : ""}</small><div class="city">${s.from}</div><div class="t">${s.dep}</div><small>Terminal ${s.fT}</small></div>
+      <div class="tk-mid">${IC.voo}${s.fl || ""}</div><div class="r"><small>${esc(s.toN)}${s.arrNote ? " · " + s.arrNote : ""}</small><div class="city">${s.to}</div><div class="t">${s.arr}</div><small>Terminal ${s.tT}</small></div></div></div>`).join("");
+  } else {
+    route = `<div class="tk-route"><div><small>${esc(v.stFrom || "Estação a definir")}</small><div class="city">${esc(L.from)}</div><div class="t ${v.dep ? "" : "empty"}">${v.dep ? esc(v.dep) : "--:--"}</div></div>
+      <div class="tk-mid">${IC.trem}${esc(L.dur.replace(" direto", ""))}</div>
+      <div class="r"><small>${esc(v.stTo || "Estação a definir")}</small><div class="city">${esc(L.to)}</div><div class="t ${v.arr ? "" : "empty"}">${v.arr ? esc(v.arr) : "--:--"}</div></div></div>`;
+  }
+  const bits = [[L.kind === "voo" ? "Voos" : "Trem nº", v.num && esc(v.num)], ["Localizador", has(v, "ref") && sv(v, "ref")], ["Assentos", v.seat && esc(v.seat)]].filter((x) => x[1]);
+  const bot = bits.length || v.note ? `<div class="tk-perf"></div><div class="tk-bot">${bits.map(([k, x]) => `<span><small>${k}</small>${x}</span>`).join("")}${v.note ? `<span style="flex-basis:100%"><small>Obs.</small>${esc(v.note)}</span>` : ""}</div>` : "";
+  const form = isEdit ? `<form class="form" data-form="leg" data-id="${id}" style="padding:0 16px 16px">
+    ${L.kind === "trem" ? `<div class="field"><label for="f-${id}-dep">Saída</label><input id="f-${id}-dep" name="dep" type="time" value="${esc(v.dep)}"></div>
+    <div class="field"><label for="f-${id}-arr">Chegada</label><input id="f-${id}-arr" name="arr" type="time" value="${esc(v.arr)}"></div>
+    <div class="field"><label for="f-${id}-sf">Estação de saída</label><input id="f-${id}-sf" name="stFrom" value="${esc(v.stFrom)}" placeholder="Ex.: Roma Termini"></div>
+    <div class="field"><label for="f-${id}-st">Estação de chegada</label><input id="f-${id}-st" name="stTo" value="${esc(v.stTo)}" placeholder="Ex.: Firenze SMN"></div>` : ""}
+    <div class="field"><label for="f-${id}-num">${L.kind === "voo" ? "Nº dos voos" : "Nº do trem"}</label><input id="f-${id}-num" name="num" value="${esc(v.num)}"></div>
+    <div class="field"><label for="f-${id}-ref">Localizador</label><input id="f-${id}-ref" name="ref" ${si(v, "ref")}></div>
+    <div class="field full"><label for="f-${id}-seat">Assentos / vagão</label><input id="f-${id}-seat" name="seat" value="${esc(v.seat)}"></div>
+    <div class="field full"><label for="f-${id}-note">Observações</label><textarea id="f-${id}-note" name="note">${esc(v.note)}</textarea></div>
+    <div class="full row" style="justify-content:flex-end"><button type="button" class="btn sm" data-action="cancel" data-key="leg:${id}">Cancelar</button><button class="btn sm dark">Salvar</button></div></form>` : "";
+  return `<div class="tk ${L.kind}"><div class="tk-top"><span class="row" style="gap:8px"><span class="kind ${L.kind}">${IC[L.kind]}${L.kind === "voo" ? "Voo" : "Trem"}</span><span class="ey">${WD[parseD(L.date).getDay()]} ${fmtShort(L.date)}</span></span>${isEdit ? "" : `<button class="btn sm" data-action="edit" data-key="leg:${id}" ${dis()}>${L.kind === "trem" && !v.dep ? "Preencher" : "Editar"}</button>`}</div>
+    ${route}${bot}${form}${v.at ? `<div class="edited" style="padding:0 16px 12px">Editado por ${esc(v.by || "alguém")} ${ago(v.at)}</div>` : ""}</div>`;
+}
+
+function hotelCard(cid) {
+  const c = cityOf(cid), v = S.hotels[cid] || {}, isEdit = editing.has("hotel:" + cid), n = nightsOf(c);
+  const form = isEdit ? `<form class="form" data-form="hotel" data-id="${cid}">
+    <div class="field full"><label for="h-${cid}-n">Nome do hotel</label><input id="h-${cid}-n" name="name" value="${esc(v.name)}"></div>
+    <div class="field full"><label for="h-${cid}-a">Endereço</label><input id="h-${cid}-a" name="addr" value="${esc(v.addr)}"></div>
+    <div class="field"><label for="h-${cid}-r">Nº da reserva</label><input id="h-${cid}-r" name="ref" ${si(v, "ref")}></div>
+    <div class="field"><label for="h-${cid}-t">Telefone</label><input id="h-${cid}-t" name="tel" value="${esc(v.tel)}" placeholder="+39 …"></div>
+    <div class="field full"><label for="h-${cid}-o">Observações</label><textarea id="h-${cid}-o" name="note">${esc(v.note)}</textarea></div>
+    <div class="full row" style="justify-content:flex-end"><button type="button" class="btn sm" data-action="cancel" data-key="hotel:${cid}">Cancelar</button><button class="btn sm dark">Salvar</button></div></form>` : "";
+  return `<div class="card"><div class="hotel"><div class="th">${imgTag(CITY_PH[cid], c.name)}</div><div style="min-width:0">
+    <b>${v.name ? esc(v.name) : "Hotel em " + esc(c.name)}</b><div class="small muted">${fmtShort(c.from)} a ${fmtShort(c.to)} · ${plural(n, "noite", "noites")}</div>
+    ${v.addr ? `<div class="small">${esc(v.addr)}</div>` : v.name ? "" : `<div class="small" style="color:var(--accent)">Ainda não definido</div>`}</div></div>
+    ${has(v, "ref") || v.note || v.tel ? `<dl class="kv">${v.tel ? `<dt>Telefone</dt><dd>${esc(v.tel)}</dd>` : ""}${has(v, "ref") ? `<dt>Reserva</dt><dd>${sv(v, "ref")}</dd>` : ""}${v.note ? `<dt>Obs.</dt><dd>${esc(v.note)}</dd>` : ""}</dl>` : ""}
+    ${isEdit ? form : `<div class="row" style="margin-top:12px">${v.name || v.addr ? `<a class="btn sm" target="_blank" rel="noopener" href="${mapsQ((v.name || "") + " " + (v.addr || "") + " " + c.name)}">${IC.pin} Maps</a>` : ""}<button class="btn sm" data-action="edit" data-key="hotel:${cid}" ${dis()}>${v.name ? "Editar" : "Preencher"}</button></div>`}
+    ${v.at ? `<div class="edited">Editado por ${esc(v.by || "alguém")} ${ago(v.at)}</div>` : ""}</div>`;
+}
+
+const MYMAP = "https://www.google.com/maps/d/viewer?mid=1fOI0bS5G38g_Ov6e3aUHY8A1WlVdrgA";
+function allOnMap(f) {
+  const c = cityOf(f.city);
+  return `<a class="btn sm dark" target="_blank" rel="noopener" href="${MYMAP}&ll=${c.lat},${c.lng}&z=14">${IC.pin} Ver todos no mapa</a>`;
+}
+function restRows(f) {
+  const pid = "r-" + f.city;
+  return f.list.map((r, i) => `<div class="rest"><div class="tile" style="background:${TILE[i % TILE.length]}">${esc(r[0][0])}</div><div style="min-width:0">
+    <b>${esc(r[0])}</b> <span class="chip">${PRICE[r[2]]}</span><div class="d">${esc(r[1])}</div>
+    <div class="act"><a class="btn sm" target="_blank" rel="noopener" href="${mapsQ(r[3])}">${IC.pin} Maps</a>${voteBtn(pid, i, true)}</div></div></div>`).join("");
+}
+
+/* ================== DIA ================== */
+function dayBody(d) {
+  const i = dayIndex(d), day = DAYS[i], c = cityOf(day.city), tonight = hotelCityFor(d);
+  let h = "";
+  if (day.note) h += `<div class="sec"><div class="callout">${esc(day.note)}</div></div>`;
+  DAYTRIPS.filter((t) => t.d === d).forEach((t) => (h += `<section class="sec"><div class="sec-h"><h2>Como chegar</h2></div>${tripCard(t)}</section>`));
+  if (day.places.length) {
+    h += `<section class="sec"><div class="sec-h"><h2>Programa do dia</h2>${day.places.length > 1 && day.tag !== "bate e volta" ? `<a target="_blank" rel="noopener" href="${mapsRoute(day.places)}">Rota a pé ↗</a>` : ""}</div>${placesCarousel(day.places)}</section>`;
+  }
+  if (day.leg) h += `<section class="sec"><div class="sec-h"><h2>${LEGS[day.leg].kind === "voo" ? "Voo" : "Trem do dia"}</h2></div>${legCard(day.leg)}</section>`;
+  TRANSFERS.filter((t) => t.date === d).forEach((t) => (h += `<section class="sec"><div class="sec-h"><h2>Traslado</h2></div>${transferCard(t)}</section>`));
+  DECISIONS.filter((x) => x.day === d).forEach((x) => {
+    h += `<section class="sec"><div class="sec-h"><h2>${day.options && x.id === "p-milao" ? "Três opções para o dia" : "Família decidindo"}</h2></div>`;
+    if (day.options && x.id === "p-milao") h += `<div class="car" style="margin-bottom:12px">${x.opts.map((o, k) => `<a class="ph" href="#dec-${x.id}"><div class="im">${imgTag(OPT_PH[x.id][k], o.t)}<em>${k + 1}</em></div><b>${esc(o.t)}</b><span class="t">${esc(o.how)}</span></a>`).join("")}</div>`;
+    h += voteMini({ ...x, opts: x.opts }, `#dec-${x.id}`) + `</section>`;
+  });
+  if (day.rain) h += `<section class="sec"><div class="sec-h"><h2>Se chover</h2></div>${placesCarousel(day.rain)}</section>`;
+  if (tonight) h += `<section class="sec"><div class="sec-h"><h2>Onde vocês dormem</h2></div>${hotelCard(tonight)}</section>`;
+  const f = FOOD.find((x) => x.city === day.city);
+  if (f) h += `<section class="sec"><div class="sec-h"><h2>Onde comer em ${esc(c.name)}</h2><a href="#comer-${f.city}">Ver lista</a></div><div style="margin-bottom:12px">${allOnMap(f)}</div><div class="card">${restRows({ city: f.city, list: f.list.slice(0, 3) })}</div></section>`;
+  const note = S.notes[d] || {};
+  h += `<section class="sec"><div class="sec-h"><h2>Notas da família</h2></div><div class="card">
+    <label class="small muted" for="note-${d}">Restaurante indicado, horário de ingresso, lembrar de levar…</label>
+    <textarea class="in" id="note-${d}" style="margin-top:8px" ${dis()}>${esc(note.text)}</textarea>
+    <div class="row" style="justify-content:space-between;margin-top:10px"><span class="edited" style="margin:0">${note.at ? `Editado por ${esc(note.by || "alguém")} ${ago(note.at)}` : ""}</span><button class="btn sm dark" data-action="savenote" data-day="${d}" ${dis()}>Salvar nota</button></div></div></section>`;
+  return h;
+}
+function dayHero(d, back) {
+  const i = dayIndex(d), day = DAYS[i], c = cityOf(day.city), dt = parseD(d);
+  const prev = DAYS[i - 1], next = DAYS[i + 1];
+  const nav = back ? `${prev ? `<a class="glass round" href="#dia-${dnum(prev.d)}" aria-label="Dia anterior">‹</a>` : ""}${next ? `<a class="glass round" href="#dia-${dnum(next.d)}" aria-label="Próximo dia">›</a>` : ""}` : "";
+  const meta = [`${WD[dt.getDay()]}, ${dnum(d)} jun`];
+  if (day.places.length) meta.push(plural(day.places.length, "parada", "paradas"));
+  if (day.trip) meta.push(esc(day.trip));
+  if (day.leg) meta.push(esc(LEGS[day.leg].title));
+  if (day.tag === "escolha") meta.push("em votação");
+  return hero({ photo: dayPhoto(day), alt: day.title, ey: `${esc(day.city === "sp" ? "Viagem" : c.name)} · dia ${i + 1} de ${DAYS.length}`, title: day.title, meta, back, nav });
+}
+
+/* ================== TELAS ================== */
+function viewHoje() {
+  const today = localISO(new Date());
+  const pd = previewDay;
+  const sel = `<section class="sec"><div class="card"><label class="small muted" for="prev">Ver um dia da viagem como se fosse hoje</label>
+    <select id="prev" class="in" style="margin-top:8px" data-action="preview"><option value="">Escolher dia…</option>${DAYS.map((d) => `<option value="${d.d}" ${pd === d.d ? "selected" : ""}>${fmtShort(d.d)} · ${esc(cityOf(d.city).name)} · ${esc(d.title)}</option>`).join("")}</select></div></section>`;
+
+  if (pd || (today >= START && today <= END)) {
+    const d = pd || today, i = dayIndex(d), next = DAYS[i + 1];
+    let h = dayHero(d, pd ? "#hoje" : null) + `<div class="wrap">`;
+    if (pd) h += `<div class="sec"><div class="callout row" style="justify-content:space-between">Pré-visualização de ${fmtShort(pd)}<button class="btn sm dark" data-action="clearprev">Voltar para hoje</button></div></div>`;
+    h += dayBody(d);
+    if (next) h += `<section class="sec"><div class="sec-h"><h2>Amanhã</h2></div><a class="li card" href="#dia-${dnum(next.d)}" style="padding:12px;border:0"><div class="th">${imgTag(dayPhoto(next), next.title)}</div><div style="min-width:0"><b>${esc(next.title)}</b><div class="s">${fmtShort(next.d)} · ${esc(cityOf(next.city).name)}</div></div><span class="arr">›</span></a></section>`;
+    return h + sel + `</div>`;
+  }
+  if (today > END) return hero({ photo: "p01_7", ey: "Em família", title: "Boa volta pra casa", meta: ["12 a 30 de junho de 2027"] }) + `<div class="wrap"><section class="sec"><a class="btn dark" href="#roteiro">Rever o roteiro</a></section>${sel}</div>`;
+
+  const days = Math.ceil((parseD(START) - parseD(today)) / 864e5);
+  const custom = Object.entries(S.checks).filter(([, v]) => v.custom);
+  const total = RES.length + custom.length;
+  const done = RES.filter((r) => (S.checks[r.id] || {}).done).length + custom.filter(([, v]) => v.done).length;
+  const pending = RES.filter((r) => !(S.checks[r.id] || {}).done);
+  const urgent = pending.filter((r) => r.tag === "esgota").concat(pending.filter((r) => r.tag !== "esgota")).slice(0, 4);
+  let h = hero({ photo: "p01_5", alt: "Coliseu ao pôr do sol", ey: "Em família · junho 2027", title: "Europa 2027",
+    extra: `<div class="count"><b>${days}</b><span>${days === 1 ? "dia para o embarque" : "dias para o embarque"}</span></div>`, meta: ["12 a 30 de junho", "7 cidades", "3 países", "6 trens"] });
+  h += `<div class="wrap"><section class="sec"><div class="sec-h"><h2>A rota</h2><a href="#roteiro">Ver dia a dia</a></div><div class="car">${CITIES.map((c, i) => `<a class="citycard" href="#cidade-${c.id}"><div class="im">${imgTag(CITY_PH[c.id], c.name)}<em>${i + 1}</em><div><b>${esc(c.name)}</b><span>${fmtShort(c.from)} · ${plural(nightsOf(c), "noite", "noites")}</span></div></div></a>`).join("")}</div></section>`;
+  h += `<section class="sec"><div class="sec-h"><h2>Família decidindo</h2><a href="#votos">Ver tudo</a></div><div class="car">${DECISIONS.map((x) => `<div style="flex:0 0 min(84%,330px)">${voteMini(x, "#dec-" + x.id)}</div>`).join("")}</div></section>`;
+  h += `<section class="sec"><div class="sec-h"><h2>Falta reservar</h2><a href="#reservas">${done} de ${total} feitos</a></div><div class="card">${urgent.length ? urgent.map((r) => `<div class="check" style="grid-template-columns:1fr auto"><div><div class="t">${esc(r.t)}</div>${r.h ? `<div class="h">${esc(r.h)}</div>` : ""}</div><span class="chip ${TAGS[r.tag][1]}">${TAGS[r.tag][0]}</span></div>`).join("") : `<p class="muted" style="margin:0">Tudo reservado.</p>`}</div></section>`;
+  h += `<section class="sec"><div class="sec-h"><h2>Primeiro voo</h2></div>${legCard("voo-ida")}</section>`;
+  h += `<section class="sec"><a class="vote" href="#guia"><div class="lb">Antes de embarcar</div><div class="q">Guia prático e emergência</div><div class="l"><span>Moeda, tomadas, gorjeta, clima, 112 e consulados</span></div><div class="go">Abrir →</div></a></section>${sel}</div>`;
+  return h;
+}
+
+function routeMap() {
+  const W = 680, H = 400, pad = 46, minLng = 1.6, maxLng = 13.4, minLat = 40.9, maxLat = 49.3, k = Math.cos((45 * Math.PI) / 180);
+  const s = Math.min((W - pad * 2) / ((maxLng - minLng) * k), (H - pad * 2) / (maxLat - minLat));
+  const ox = (W - (maxLng - minLng) * k * s) / 2, oy = (H - (maxLat - minLat) * s) / 2;
+  const X = (lng) => ox + (lng - minLng) * k * s, Y = (lat) => H - oy - (lat - minLat) * s;
+  let o = `<svg class="routemap" viewBox="0 0 ${W} ${H}" role="img" aria-label="Mapa da rota de trem de Roma a Paris">`;
+  TRIPS.forEach((t) => { const b = cityOf(t.base); o += `<line x1="${X(b.lng)}" y1="${Y(b.lat)}" x2="${X(t.lng)}" y2="${Y(t.lat)}" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="3 4"/>`; });
+  for (let i = 0; i < CITIES.length - 1; i++) { const a = CITIES[i], b = CITIES[i + 1]; o += `<line x1="${X(a.lng)}" y1="${Y(a.lat)}" x2="${X(b.lng)}" y2="${Y(b.lat)}" stroke="var(--gold)" stroke-width="5" stroke-linecap="round"/>`; }
+  const tl = { "Assis": [8, 4, "start"], "Siena": [8, 12, "start"], "San Gimignano": [-8, 14, "end"], "Como": [-8, -4, "end"], "Verona": [8, 4, "start"], "Lauterbrunnen": [-8, 14, "end"], "Grindelwald": [8, 12, "start"] };
+  TRIPS.forEach((t) => { const [dx, dy, a] = tl[t.name]; o += `<circle cx="${X(t.lng)}" cy="${Y(t.lat)}" r="4" fill="var(--card)" stroke="var(--muted)" stroke-width="1.5"/><text x="${X(t.lng) + dx}" y="${Y(t.lat) + dy}" font-size="12" fill="var(--muted)" text-anchor="${a}" font-family="Outfit, sans-serif">${t.name}</text>`; });
+  const lab = { roma: [14, 22, "start"], florenca: [-14, 18, "end"], milao: [-14, 18, "end"], zurique: [14, -10, "start"], interlaken: [-14, 22, "end"], basel: [-14, -10, "end"], paris: [14, -12, "start"] };
+  CITIES.forEach((c, i) => { const [dx, dy, a] = lab[c.id];
+    o += `<a href="#cidade-${c.id}"><circle cx="${X(c.lng)}" cy="${Y(c.lat)}" r="11" fill="var(--ink)"/><text x="${X(c.lng)}" y="${Y(c.lat) + 4}" font-size="11" font-weight="700" text-anchor="middle" fill="var(--bg)" font-family="Outfit, sans-serif">${i + 1}</text>
+      <text x="${X(c.lng) + dx}" y="${Y(c.lat) + dy}" font-size="19" font-weight="600" fill="var(--ink)" text-anchor="${a}" font-family="Fraunces, Georgia, serif">${c.name}</text>
+      <text x="${X(c.lng) + dx}" y="${Y(c.lat) + dy + 16}" font-size="12" fill="var(--muted)" text-anchor="${a}" font-family="Outfit, sans-serif">${plural(nightsOf(c), "noite", "noites")}</text></a>`; });
+  return o + `</svg>`;
+}
+
+function viewRoteiro() {
+  const today = localISO(new Date());
+  let h = `<div class="wrap">${pageHead("Roteiro · 12 a 30 de junho", "Roma a Paris, de trem", "Toque numa cidade ou num dia para ver o programa, as fotos e onde comer.")}
+    <section class="sec"><div class="card" style="padding:8px">${routeMap()}</div></section>`;
+  const groups = [];
+  DAYS.forEach((d) => { const g = groups[groups.length - 1]; if (g && g.city === d.city && d.city !== "sp") g.days.push(d); else groups.push({ city: d.city, days: [d] }); });
+  groups.forEach((g) => {
+    const c = cityOf(g.city), first = g.days[0].d, last = g.days[g.days.length - 1].d;
+    const isSp = g.city === "sp", id = isSp ? (first === START ? "ida" : "volta") : g.city;
+    h += `<section class="sec" id="cidade-${id}">`;
+    h += isSp ? `<div class="sec-h"><h2>${first === START ? "Ida" : "Volta"}</h2></div>`
+      : `<div class="cityban">${imgTag(CITY_PH[g.city], c.name)}<div><b>${esc(c.name)}</b><span>${COUNTRY[c.c]} · ${fmtShort(first)}${g.days.length > 1 ? " a " + fmtShort(last) : ""} · ${plural(nightsOf(c), "noite", "noites")}</span></div></div>`;
+    h += `<div class="list">${g.days.map((d) => {
+      const dt = parseD(d.d);
+      const sum = d.options ? "Milão, Lago de Como ou Verona" : d.places.length ? d.places.map((p) => p.n).join(" · ") : d.leg ? LEGS[d.leg].segs.map((s) => `${s.from} ${s.dep} → ${s.to} ${s.arr}`).join(" · ") : "";
+      const tags = [d.leg ? `<span class="chip">${LEGS[d.leg].kind === "voo" ? "voo" : "trem"}</span>` : "", d.tag === "bate e volta" ? `<span class="chip">bate e volta</span>` : "", d.tag === "escolha" ? `<span class="chip warn">votação</span>` : ""].join("");
+      return `<a class="li ${d.d === today ? "today" : ""}" href="#dia-${dnum(d.d)}"><div class="th">${imgTag(dayPhoto(d), d.title)}<span class="d">${WD[dt.getDay()]} ${dnum(d.d)}</span></div><div style="min-width:0"><b>${esc(d.title)}</b><div class="s">${esc(sum)}</div>${tags ? `<div class="tags">${tags}</div>` : ""}</div><span class="arr">›</span></a>`;
+    }).join("")}</div></section>`;
+  });
+  h += `<section class="sec"><details class="fix"><summary>O que mudou em relação à apresentação em PDF</summary><ul>${FIXES.map((f) => `<li>${esc(f)}</li>`).join("")}</ul></details></section></div>`;
+  return h;
+}
+
+function viewDia(n) {
+  const d = `2027-06-${String(n).padStart(2, "0")}`;
+  if (dayIndex(d) < 0) return viewRoteiro();
+  return dayHero(d, "#roteiro") + `<div class="wrap">${dayBody(d)}</div>`;
+}
+
+
+/* Valores pesquisados em dez/2026 (sites oficiais quando possível), para 4 pessoas: Beatriz 26, Caio 22, José Carlos e Rita 63.
+   Descontos de 18-25 anos de museus europeus valem só para cidadãos da UE, então os 4 pagam inteira, salvo onde indicado. */
+const PRICES = {
+  "Pantheon": "€5", "Coliseu": "€18 padrão ou €24 completo · família €72–96", "Fórum Romano e Palatino": "incluso no ingresso do Coliseu",
+  "Monumento a Vittorio Emanuele II": "grátis; terraço panorâmico ~€15", "Vaticano": "€25 online · família €100; Basílica grátis",
+  "Castel Sant'Angelo": "~€16", "Basílica de Santa Maria Maggiore": "grátis", "Fontana di Trevi": "grátis", "Piazza di Spagna": "grátis", "Piazza Navona": "grátis",
+  "Basílica di São Francisco de Assis": "grátis", "Basílica di Santa Chiara": "grátis", "Basílica di Santa Maria degli Angeli": "grátis",
+  "Duomo (catedral, campanário e batistério)": "catedral grátis; Brunelleschi Pass (com cúpula) €30 · família €120", "Igreja de Santa Croce": "~€10", "Palazzo Vecchio": "~€17",
+  "Igreja de Santa Maria Novella": "~€8", "Galleria degli Uffizi": "€29 online · família €116; ou passe de 5 dias €40 com Pitti e Boboli", "Palazzo Pitti": "incluso no passe de €40 (ou ~€16)", "Jardim de Boboli": "incluso no passe de €40 (ou ~€10)",
+  "Piazzale Michelangelo (pôr do sol)": "grátis", "Siena: Duomo e Piazza del Campo": "Duomo ~€8–16",
+  "Piazza del Duomo": "Duomo + terraços: €22 (escada) ou €26 (elevador) · família €88–104", "Galleria Vittorio Emanuele II": "grátis", "Santa Maria delle Grazie (A Última Ceia)": "€15 com reserva · família €60",
+  "Castello Sforzesco": "pátios grátis; museus ~€5", "Verona": "Arena ~€12; Casa di Giulietta ~€12", "Como, Bellagio e Varenna": "trem ~€7–9; barco (passe do dia) ~€15–20",
+  "Museu Nacional Suíço": "~CHF 10–13", "Lindt Home of Chocolate": "CHF 19 · família CHF 76", "Museu da FIFA": "~CHF 25", "Münsterbrücke": "barco curto ~CHF 5–10; passeio no lago ~CHF 30",
+  "Harder Kulm": "CHF 44 ida e volta · família CHF 176; metade com Swiss Pass", "Interlaken Ost (barco)": "~CHF 25–35 por trecho; incluso no Swiss Travel Pass",
+  "Staubbach Falls": "grátis", "Trümmelbach Falls": "~CHF 18", "Grindelwald-First": "gôndola CHF 76 ida e volta · família CHF 304; metade com Swiss Pass",
+  "Münsterplatz e Catedral de Basel": "catedral grátis; torre ~CHF 6", "Fonte Tinguely": "grátis",
+  "Arco do Triunfo": "terraço €22 · família €88", "Galeries Lafayette": "terraço grátis", "Museu do Louvre": "€32 (tarifa de fora da UE) · família €128", "Notre-Dame": "grátis",
+  "Torre Eiffel": "topo de elevador €36,70; Caio €18,40 (tarifa jovem até 24) · família ~€129", "Palácio de Versalhes": "Passaporte €37 na alta temporada · família €148",
+  "Barco no Rio Sena (jantar)": "jantar 18h15 a partir de ~€90; 20h30 a partir de ~€115 por pessoa",
+};
+const RES_PRICE = {
+  "swisspass": "a conta completa está na aba Viagem: comprando os trens longos cedo, sai ~CHF 340 mais barato que o passe",
+  "trem-1": "a partir de €19 (Beatriz e Caio, FrecciaYOUNG) e €29 (pais, FrecciaSENIOR) com o cadastro grátis CartaFRECCIA; comum ~€25–55",
+  "trem-2": "a partir de €19 (jovens) e €29 (60+) com CartaFRECCIA; comum ~€25–55",
+  "trem-3": "a partir de ~CHF 25 comprando cedo (Supersaver); média ~€50 por pessoa",
+  "trem-4": "inteira ~CHF 75; Supersaver a partir de ~CHF 30; incluso no Swiss Pass",
+  "trem-5": "inteira ~CHF 70; Supersaver a partir de ~CHF 30; incluso no Swiss Pass",
+  "trem-6": "a partir de €29 comprando cedo; perto da data ~€65–145 por pessoa",
+  "coliseu": "€18 padrão ou €24 completo · família €72–96", "vaticano": "€25 online · família €100", "uffizi": "€29 online · família €116, ou passe de 5 dias €40 com Pitti e Boboli (família €160)",
+  "duomo-fi": "Brunelleschi Pass €30 · família €120", "ceia": "€15 · família €60", "duomo-mi": "€22 (escada) ou €26 (elevador) · família €88–104",
+  "harder": "CHF 44 · família CHF 176 (metade com Swiss Pass)", "barco-int": "~CHF 25–35 por trecho (incluso no Swiss Pass)", "trummel": "~CHF 18 · família ~CHF 72",
+  "first": "CHF 76 · família CHF 304 (metade com Swiss Pass)", "louvre": "€32 · família €128", "eiffel": "€36,70 adultos, €18,40 Caio · família ~€129",
+  "versalhes": "Passaporte €37 · família €148", "sena": "~€90–115 por pessoa · família ~€360–460",
+  "tr-roma": "táxi ~€55 por carro, ou trem €14 por pessoa (família €56) + táxi curto", "tr-paris": "táxi ~€65 por carro; van ~€80–120",
+};
+const FAMILY = ["Beatriz", "Caio", "José Carlos", "Rita"];
+const TRANSFERS = [
+  { id: "tr-roma", date: "2027-06-13", title: "Fiumicino → Hotel Hiberia", when: "Dom 13/06 · chegada 11h15 (Terminal 1)",
+    opts: [["Táxi oficial (recomendado)", "Táxi branco da fila oficial, com tarifa fixa do aeroporto até o centro histórico (cerca de €55 por carro; confirmar o valor de 2027). Para 4 pessoas com malas, peçam um carro grande ou uma van."],
+           ["Trem Leonardo Express", "Direto até Roma Termini em cerca de 32 min, aprox. €14 por pessoa. De Termini ao hotel ainda são uns 20 min a pé com malas, ou um táxi curto."]] },
+  { id: "tr-paris", date: "2027-06-30", title: "Mercure Tour Eiffel → Aeroporto CDG", when: "Qua 30/06 · voo 06h50 (Terminal 2D)",
+    opts: [["Van ou transfer reservado (recomendado)", "A agência recomenda chegar 3h antes, às 03h50. Saindo às 03h00, o trajeto leva uns 40 min sem trânsito. Reservem antes: 4 pessoas com 4 malas de 23 kg precisam de van. Aprox. €80–120 pelo carro."],
+           ["Táxi com tarifa fixa", "Paris tem tarifa fixa de táxi até o CDG (margem esquerda, onde fica o hotel): aprox. €65 por carro. Peçam pelo hotel na véspera um carro grande ou duas unidades."],
+           ["Transporte público", "Não serve: o primeiro trem RER B sai tarde demais para esse voo."]] },
+];
+function transferCard(t) {
+  const v = S.legs[t.id] || {}, key = "tr:" + t.id, isEdit = editing.has(key);
+  return `<div class="card"><div class="row" style="justify-content:space-between"><span class="small muted" style="letter-spacing:.12em;text-transform:uppercase;font-weight:600">${t.when}</span>${isEdit ? "" : `<button class="btn sm" data-action="edit" data-key="${key}" ${dis()}>${v.choice ? "Editar" : "Definir"}</button>`}</div>
+    <b style="font-size:17px;display:block;margin-top:4px">${t.title}</b>
+    ${v.choice ? `<dl class="kv"><dt>Decidido</dt><dd><b>${esc(v.choice)}</b></dd>${has(v, "ref") ? `<dt>Reserva</dt><dd>${sv(v, "ref")}</dd>` : ""}${v.note ? `<dt>Obs.</dt><dd>${esc(v.note)}</dd>` : ""}</dl>` : ""}
+    <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px">${t.opts.map(([a, b]) => `<div class="callout"><b>${a}</b><div class="small">${b}</div></div>`).join("")}</div>
+    ${isEdit ? `<form class="form" data-form="transfer" data-id="${t.id}"><div class="field full"><label for="${t.id}-c">Como vão</label><input id="${t.id}-c" name="choice" value="${esc(v.choice)}" placeholder="Ex.: van reservada pela Welcome Pickups"></div>
+      <div class="field"><label for="${t.id}-r">Nº da reserva</label><input id="${t.id}-r" name="ref" ${si(v, "ref")}></div><div class="field"><label for="${t.id}-n">Obs.</label><input id="${t.id}-n" name="note" value="${esc(v.note)}"></div>
+      <div class="full row" style="justify-content:flex-end"><button type="button" class="btn sm" data-action="cancel" data-key="${key}">Cancelar</button><button class="btn sm dark">Salvar</button></div></form>` : ""}
+    ${v.at ? `<div class="edited">Editado por ${esc(v.by || "alguém")} ${ago(v.at)}</div>` : ""}</div>`;
+}
+const CONSUL = [["Roma", "Consulado-Geral do Brasil em Roma"], ["Milão", "Consulado-Geral do Brasil em Milão"], ["Zurique", "Consulado-Geral do Brasil em Zurique"], ["Paris", "Consulado-Geral do Brasil em Paris"]];
+function emergencyCard() {
+  const v = S.legs.emerg || {}, isEdit = editing.has("emerg");
+  const hotelTels = CITIES.map((c) => [c.name, S.hotels[c.id] || {}]).filter(([, h]) => h.name);
+  return `<div class="vote" style="cursor:default"><div class="lb">Em qualquer país da viagem</div><div class="q" style="font-size:34px;font-family:var(--f-display)">112</div><div class="l"><span>Emergência: polícia, ambulância e bombeiros. Funciona na Itália, Suíça e França, de qualquer celular.</span></div></div>
+    <div class="card" style="margin-top:12px"><div class="row" style="justify-content:space-between"><b>Seguro Coris</b>${isEdit ? "" : `<button class="btn sm" data-action="edit" data-key="emerg" ${dis()}>${v.coris ? "Editar" : "Preencher"}</button>`}</div>
+      <dl class="kv"><dt>Central 24h</dt><dd>${v.coris ? esc(v.coris) : '<span class="muted">copiar da apólice</span>'}</dd><dt>Nº da apólice</dt><dd>${has(v, "apolice") ? sv(v, "apolice") : '<span class="muted">copiar da apólice</span>'}</dd>${v.note ? `<dt>Obs.</dt><dd>${esc(v.note)}</dd>` : ""}</dl>
+      ${isEdit ? `<form class="form" data-form="emerg"><div class="field"><label for="em-c">Telefone da central</label><input id="em-c" name="coris" value="${esc(v.coris)}"></div><div class="field"><label for="em-a">Nº da apólice</label><input id="em-a" name="apolice" ${si(v, "apolice")}></div>
+        <div class="field full"><label for="em-n">Obs.</label><input id="em-n" name="note" value="${esc(v.note)}" placeholder="Ex.: WhatsApp da central, e-mail…"></div>
+        <div class="full row" style="justify-content:flex-end"><button type="button" class="btn sm" data-action="cancel" data-key="emerg">Cancelar</button><button class="btn sm dark">Salvar</button></div></form>` : ""}
+      <div class="edited">Em caso de problema de saúde, liguem para a central antes de ir ao hospital, se der.</div></div>
+    <div class="card"><b>Consulados do Brasil</b><div class="small muted" style="margin:2px 0 8px">Para passaporte perdido ou roubado.</div>${CONSUL.map(([c, q]) => `<div class="row" style="justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)"><span>${c}</span><a class="btn sm" target="_blank" rel="noopener" href="${mapsQ(q)}">${IC.pin} Maps</a></div>`).join("")}</div>
+    <div class="card"><b>Hotéis</b>${hotelTels.map(([n, h]) => `<div class="row" style="justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)"><span>${esc(n)} · ${esc(h.name)}</span><span class="small ${h.tel ? "" : "muted"}">${h.tel ? esc(h.tel) : "sem telefone"}</span></div>`).join("")}<div class="edited">Telefones dos hotéis podem ser preenchidos no cartão de cada hotel.</div></div>
+    <div class="callout" style="margin-top:12px">Deixem uma foto dos passaportes no celular e uma cópia impressa separada dos originais.</div>`;
+}
+const GUIDE = [
+  { c: "it", name: "Itália", rows: [["Moeda", "Euro (€)"], ["Tomada", "Tipos L e F, 230 V. O plugue brasileiro de 2 pinos finos costuma encaixar; os de 3 pinos precisam de adaptador."], ["Gorjeta", "Não é obrigatória. A conta já traz o \"coperto\" (couvert por pessoa). Arredondar é suficiente."], ["Água", "Em Roma, as fontinhas de rua (nasoni) têm água potável e gelada."], ["Trens", "Bilhete de trem regional (Assis, Como, Verona) precisa ser validado na máquina antes de embarcar. Frecciarossa e Italo, não."], ["Igrejas", "Ombros e joelhos cobertos no Vaticano e nas basílicas."]] },
+  { c: "ch", name: "Suíça", rows: [["Moeda", "Franco suíço (CHF), não é euro. Alguns lugares aceitam euro, mas dão troco em franco e com câmbio ruim. Usem cartão."], ["Tomada", "Tipo J, rebaixada na parede. O plugue de 2 pinos finos encaixa; adaptadores universais grandes muitas vezes não. Levem um adaptador específico para a Suíça."], ["Gorjeta", "O serviço já vem incluído. Arredondar se gostar."], ["Água", "A água das fontes de rua e da torneira é ótima."], ["Montanha", "No First (2.168 m) e no Harder Kulm faz frio mesmo em junho. Levem casaco."]] },
+  { c: "fr", name: "França", rows: [["Moeda", "Euro (€)"], ["Tomada", "Tipo E, 230 V. O plugue de 2 pinos finos costuma encaixar."], ["Gorjeta", "O serviço já vem incluído (\"service compris\"). Deixar alguns euros é gentileza."], ["Água", "Peçam uma \"carafe d'eau\": água da torneira grátis no restaurante."], ["Atenção", "Cuidado com batedores de carteira no metrô, na Torre Eiffel e em Montmartre."]] },
+];
+function swissCalc() {
+  const rows = [
+    ["Zurique → Interlaken (23/06)", "~75", "~30", "incluso"],
+    ["Lauterbrunnen ida e volta (24/06)", "~15", "~15", "incluso"],
+    ["Grindelwald ida e volta (25/06)", "~23", "~23", "incluso"],
+    ["Gôndola do First", "76", "76", "38"],
+    ["Harder Kulm", "44", "44", "22"],
+    ["Barco a Brienz + trem de volta", "~44", "~44", "incluso"],
+    ["Interlaken → Basel (26/06)", "~70", "~30", "incluso"],
+  ];
+  const cell = (x) => `<td style="text-align:right;padding:7px 0 7px 10px;font-variant-numeric:tabular-nums;white-space:nowrap">${x}</td>`;
+  return `<div class="card"><p style="margin:0 0 10px">Vocês ficam na Suíça de 22 a 26/06. O passe de 4 dias seguidos (23 a 26/06) cobre de Zurique até Basel; o trem Milão → Zurique é comprado à parte nos dois casos. Valores em CHF, por pessoa, 2ª classe.</p>
+    <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px;min-width:420px">
+      <thead><tr style="color:var(--muted);font-size:12px;text-align:right"><th style="text-align:left;font-weight:500;padding-bottom:6px">Trecho</th><th style="font-weight:500">Avulso inteira</th><th style="font-weight:500">Avulso comprando cedo</th><th style="font-weight:500">Com o passe</th></tr></thead>
+      <tbody>${rows.map((r) => `<tr style="border-top:1px solid var(--line)"><td style="padding:7px 0">${r[0]}</td>${cell(r[1])}${cell(r[2])}${cell(r[3])}</tr>`).join("")}
+      <tr style="border-top:1px solid var(--line)"><td style="padding:7px 0">Passe de 4 dias</td>${cell("—")}${cell("—")}${cell("309 (Caio 218)")}</tr>
+      <tr style="border-top:2px solid var(--ink);font-weight:600"><td style="padding:8px 0">Por pessoa</td>${cell("~347")}${cell("~262")}${cell("369 (Caio 278)")}</tr>
+      <tr style="font-weight:600"><td style="padding:4px 0">Família de 4</td>${cell("~1.390")}${cell("~1.050")}${cell("1.385")}</tr></tbody></table></div>
+    <div class="vote" style="cursor:default;margin-top:14px"><div class="lb">Recomendação</div><div class="q">Não comprar o passe. Comprar cedo os dois trens longos.</div>
+      <div class="l"><span>Comprando Zurique → Interlaken e Interlaken → Basel com antecedência (Supersaver), a família economiza cerca de CHF 340 em relação ao passe. O resto se compra na hora.</span></div></div>
+    <ul class="bul" style="margin-top:12px"><li>Se comprarem tudo na hora, sem antecedência, o custo fica praticamente igual ao do passe (~CHF 1.390 contra 1.385). Aí o passe vale pela praticidade.</li>
+      <li>Sem o Harder Kulm ou sem o barco, a diferença a favor dos avulsos fica parecida.</li>
+      <li>O bilhete Supersaver é barato, mas vale só para o trem e horário escolhidos e não tem reembolso.</li>
+      <li>O passe de 3 dias também não compensa: para a família, sai por volta de CHF 1.300.</li></ul>
+    <div class="edited">Passe, First, Harder Kulm e barco: valores pesquisados em dez/2026. Trechos locais e Supersaver: estimativas. Confirmem no app da SBB.</div></div>`;
+}
+
+/* ================== BATE-VOLTAS ================== */
+const DAYTRIPS = [
+  { d: "2027-06-16", title: "Roma → Assis", ph: "p10_8", fam: "trem ~€110 ida e volta para os 4",
+    how: [["Trem", "De Roma Termini até a estação de Assisi, cerca de 2h a 2h30 (alguns horários com troca em Foligno). Aprox. €12–15 por pessoa por trecho, no site da Trenitalia."],
+          ["Da estação à cidade alta", "Ônibus linha C até o centro histórico, cerca de 15 min (aprox. €1,50–2). Ou táxi, cerca de €15–20 o carro."]],
+    tips: ["Peguem um trem por volta das 7h–8h para aproveitar o dia.", "A Basílica de Santa Maria degli Angeli fica a 5 min a pé da estação: deixem para a volta, enquanto esperam o trem.", "Confiram o horário do último trem para Roma antes de subir."] },
+  { d: "2027-06-18", title: "Florença → San Gimignano e Siena", ph: "p15_6", fam: "ônibus ~€80 para os 4, ou excursão ~€240–400",
+    how: [["Florença → San Gimignano", "Ônibus ou trem até Poggibonsi e ônibus até San Gimignano, cerca de 1h15–1h30."],
+          ["San Gimignano → Siena", "Ônibus com troca em Poggibonsi, cerca de 1h a 1h30."],
+          ["Siena → Florença", "Ônibus expresso (corsa rapida), cerca de 1h15, chegando perto da estação Santa Maria Novella. Em Siena, o ônibus para mais perto do centro que o trem."],
+          ["Alternativa: excursão", "Tours saindo de Florença fazem San Gimignano e Siena no mesmo dia, aprox. €60–100 por pessoa, sem se preocupar com conexões."]],
+    tips: ["De transporte público dá para fazer as duas cidades, mas o dia fica corrido. A excursão é mais confortável para a família.", "Comecem por San Gimignano, que lota a partir do fim da manhã."] },
+  { d: "2027-06-21", title: "Milão → Lago de Como ou Verona", ph: "p25_4", fam: "depende da votação: Como ~€110, Verona ~€230 para os 4", link: "#dec-p-milao",
+    how: [["Lago de Como", "Trem de Milano Centrale até Varenna-Esino, cerca de 1h (aprox. €7–9). Barco de Varenna a Bellagio, cerca de 15 min (passe do dia aprox. €15–20)."],
+          ["Verona", "Trem rápido de Milano Centrale até Verona Porta Nuova, 1h15 (aprox. €15–30 por trecho). Da estação ao centro, 20 min a pé ou ônibus."]],
+    tips: ["Bilhete de trem regional precisa ser validado na máquina antes de embarcar.", "Lembrem: 21/06 é segunda, e a Última Ceia fecha."] },
+  { d: "2027-06-24", title: "Interlaken → Lauterbrunnen", ph: "p35_7", fam: "trem ~CHF 60 ida e volta para os 4",
+    how: [["Trem", "De Interlaken Ost até Lauterbrunnen, cerca de 20 min, a cada 30 min. Aprox. CHF 7–8 por pessoa por trecho."],
+          ["Staubbach Falls", "A cachoeira fica a uns 10 min a pé da estação."],
+          ["Trümmelbach Falls", "Ônibus PostBus da estação, cerca de 10 min, ou uns 40 min a pé pelo vale."]],
+    tips: ["Se o tempo estiver bom e sobrar tempo, o teleférico para Grütschalp e Mürren sai em frente à estação."] },
+  { d: "2027-06-25", title: "Interlaken → Grindelwald e First", ph: "p36_7", fam: "trem ~CHF 90 para os 4 + gôndola CHF 304",
+    how: [["Trem", "De Interlaken Ost até Grindelwald, cerca de 35 min, a cada 30 min. Aprox. CHF 11–12 por pessoa por trecho."],
+          ["Até a gôndola do First", "Da estação de Grindelwald, uns 10 min a pé pela rua principal."]],
+    tips: ["O trem se divide em Zweilütschinen: fiquem nos vagões marcados \"Grindelwald\".", "Subam cedo: no verão, as nuvens costumam cobrir os picos à tarde."] },
+];
+function tripCard(t) {
+  return `<div class="card" style="padding:0;overflow:hidden"><div style="display:grid;grid-template-columns:96px 1fr;gap:0"><div style="min-height:96px">${imgTag(t.ph, t.title)}</div>
+    <div style="padding:12px 14px"><div class="small muted" style="letter-spacing:.12em;text-transform:uppercase;font-weight:600">${WD[parseD(t.d).getDay()]} ${fmtShort(t.d)} · bate e volta</div><b style="font-size:17px;display:block;margin-top:2px">${t.title}</b><div class="small" style="color:var(--accent);margin-top:2px">${t.fam}</div></div></div>
+    <div style="padding:4px 16px 16px"><dl class="kv">${t.how.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
+    <ul class="bul" style="margin-top:10px">${t.tips.map((x) => `<li>${x}</li>`).join("")}</ul>${t.link ? `<a class="btn sm dark" href="${t.link}">Ver a votação</a>` : ""}</div></div>`;
+}
+
+/* ================== RESUMO DE GASTOS ================== */
+const COSTS = [
+  ["Trens (comprando cedo)", [["Roma → Florença", 96, "€"], ["Florença → Milão", 96, "€"], ["Milão → Zurique", 100, "CHF"], ["Zurique → Interlaken", 120, "CHF"], ["Interlaken → Basel", 120, "CHF"], ["Basel → Paris", 116, "€"]]],
+  ["Bate-voltas", [["Assis (trem)", 112, "€"], ["San Gimignano e Siena (ônibus)", 80, "€"], ["Lauterbrunnen (trem)", 60, "CHF"], ["Grindelwald (trem)", 92, "CHF"]]],
+  ["Ingressos do roteiro", [["Coliseu", 72, "€"], ["Vaticano", 100, "€"], ["Pantheon", 20, "€"], ["Castel Sant'Angelo", 64, "€"], ["Duomo de Florença (com cúpula)", 120, "€"], ["Uffizi + Pitti + Boboli (passe)", 160, "€"], ["Palazzo Vecchio", 68, "€"], ["Duomo de Siena", 48, "€"], ["Duomo de Milão (terraços)", 88, "€"], ["Gôndola do First", 304, "CHF"], ["Trümmelbach", 72, "CHF"], ["Arco do Triunfo", 88, "€"], ["Louvre", 128, "€"], ["Torre Eiffel (topo)", 129, "€"], ["Versalhes", 148, "€"]]],
+  ["Traslados", [["Fiumicino → hotel (táxi)", 55, "€"], ["Hotel → CDG (van)", 100, "€"]]],
+];
+const COSTS_OPT = [["Harder Kulm", 176, "CHF"], ["Barco no Lago de Brienz", 176, "CHF"], ["Jantar no barco no Sena", 400, "€"], ["A Última Ceia", 60, "€"], ["Como: trem e barco", 108, "€"], ["Verona: trem e Arena", 228, "€"], ["Zurique: Lindt + Museu Nacional", 124, "CHF"]];
+const nfmt = (n, d = 0) => n.toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
+const money = (t) => [t["€"] ? `€ ${nfmt(t["€"])}` : "", t.CHF ? `CHF ${nfmt(t.CHF)}` : ""].filter(Boolean).join(" + ") || "—";
+function sumCur(items) { const t = { "€": 0, CHF: 0 }; items.forEach(([, v, c]) => (t[c] += v)); return t; }
+function parseBRL(str) { const m = String(str || "").match(/R\$\s*([\d.]+,\d{2})/); return m ? parseFloat(m[1].replace(/\./g, "").replace(",", ".")) : 0; }
+function gastosHTML() {
+  const base = sumCur(COSTS.flatMap(([, it]) => it)), opt = sumCur(COSTS_OPT);
+  const fxE = parseFloat((store.get("fx-eur") || "").replace(",", ".")) || 0, fxC = parseFloat((store.get("fx-chf") || "").replace(",", ".")) || 0;
+  const brl = (t) => (fxE && fxC ? `≈ R$ ${nfmt(t["€"] * fxE + t.CHF * fxC)}` : "");
+  let paid = "";
+  if (S.paid) {
+    const P = S.paid, hotels = Object.keys(P).filter((k) => k.startsWith("hotel_")).reduce((a, k) => a + parseBRL(P[k]), 0), voos = parseBRL(P.voos), seg = parseBRL(P.seguro), tot = hotels + voos + seg;
+    paid = `<div class="card"><div class="row" style="justify-content:space-between"><b>Já pago</b><span class="chip">só você vê</span></div>
+      <dl class="kv"><dt>Passagens aéreas</dt><dd>R$ ${nfmt(voos, 2)}</dd><dt>Hotéis (7)</dt><dd>R$ ${nfmt(hotels, 2)}</dd><dt>Seguro</dt><dd>R$ ${nfmt(seg, 2)}</dd>
+      <dt><b>Total</b></dt><dd><b>R$ ${nfmt(tot, 2)}</b> · R$ ${nfmt(tot / 4, 2)} por pessoa</dd></dl></div>`;
+  }
+  const top = `${paid}<div class="vote" style="cursor:default;margin-top:12px"><div class="lb">Estimativa do que falta (ingressos, trens e traslados, família de 4)</div>
+      <div class="q" style="font-size:24px">${money(base)}</div><div class="l"><span>Por pessoa: ${money({ "€": base["€"] / 4, CHF: base.CHF / 4 })} ${fxE && fxC ? `· total ${brl(base)}` : ""}</span></div>
+      <div class="l"><span style="white-space:normal">Opcionais em votação somam mais ${money(opt)}${fxE && fxC ? ` (${brl(opt)})` : ""}.</span></div></div>
+    <div class="card"><div class="small muted" style="margin-bottom:8px">Para ver em reais, informe o câmbio do dia:</div><div class="row" style="flex-wrap:nowrap">
+      <div class="field" style="flex:1"><label for="fx-eur">R$ por €</label><input class="in" id="fx-eur" data-fx="fx-eur" inputmode="decimal" placeholder="ex.: 6,30" value="${esc(store.get("fx-eur") || "")}"></div>
+      <div class="field" style="flex:1"><label for="fx-chf">R$ por CHF</label><input class="in" id="fx-chf" data-fx="fx-chf" inputmode="decimal" placeholder="ex.: 6,70" value="${esc(store.get("fx-chf") || "")}"></div></div></div>`;
+  const line = ([n, v, c]) => `<div class="mini" style="grid-template-columns:1fr auto"><span>${n}</span><span class="tm">${c === "€" ? "€ " : "CHF "}${nfmt(v)}</span></div>`;
+  const full = COSTS.map(([g, it]) => `<div class="card"><div class="grp"><h3>${g}</h3><span class="small muted">${money(sumCur(it))}</span></div>${it.map(line).join("")}</div>`).join("")
+    + `<div class="card"><div class="grp"><h3>Opcionais (dependem das votações)</h3><span class="small muted">${money(opt)}</span></div>${COSTS_OPT.map(line).join("")}</div>`
+    + `<p class="small muted">Valores para os 4, com base nos preços pesquisados em dez/2026. Não inclui alimentação, compras, metrô e gorjetas. Trens no preço de quem compra cedo.</p>`;
+  return fold("gastos", "Resumo de gastos", top, "", full);
+}
+const countryChip = (c) => `<span class="chip ${c}">${COUNTRY[c]}</span>`;
+function guideHTML() {
+  const general = [["Fuso", "Na Europa são 5 horas a mais que em Brasília."], ["Voltagem", "230 V nos três países. Carregadores de celular são bivolt; secador e chapinha de 127 V não funcionam."], ["Clima em junho", "Itália quente (até uns 32 °C), Suíça amena (15 a 25 °C, frio nas montanhas), Paris em torno de 20 a 25 °C."], ["Internet", "O seguro inclui um chip de 1 GB para a Europa. O site precisa de internet para abrir."], ["Pagamento", "Cartão por aproximação é aceito quase em todo lugar. Levem pouco dinheiro vivo."]];
+  return `<div class="card"><b>Para a viagem toda</b><dl class="kv">${general.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></div>
+    ${GUIDE.map((g) => `<div class="card"><div class="row"><b style="font-family:var(--f-display);font-size:22px">${g.name}</b>${countryChip(g.c)}</div><dl class="kv">${g.rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></div>`).join("")}`;
+}
+const INSURANCE = { plan: "Coris · Combo VIP 60", period: "12/06 a 30/06/2027 (19 dias)", who: "4 passageiros", price: "Contratado",
+  cov: [["Despesas médicas e hospitalares", "€ 60.000"], ["Despesas farmacêuticas", "€ 1.000"], ["Regresso sanitário e traslado médico", "€ 60.000"], ["Extravio de bagagem", "€ 1.500 (+40/kg)"], ["Atraso de bagagem", "€ 200"], ["Voo atrasado ou cancelado (+6h)", "€ 300"], ["Cancelamento ou interrupção da viagem", "€ 3.000"], ["Roubo de eletrônicos", "€ 1.000"], ["Morte ou invalidez por acidente", "R$ 100.000"]],
+  extra: ["Telemedicina", "Chip de 1 GB para a Europa incluído", "Carta de seguro para a imigração Schengen", "Assistência se perder documentos", "Sem acesso a sala VIP neste plano"] };
+function insuranceCard() {
+  const I = INSURANCE;
+  return `<div class="card"><div class="hotel"><div class="th" style="display:grid;place-items:center;background:var(--dark);color:var(--gold)"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></div>
+    <div><b>${I.plan}</b><div class="small muted">${I.period} · ${I.who}</div></div></div>
+    <dl class="kv" style="margin-top:14px">${I.cov.map(([k, v]) => `<dt>${k}</dt><dd><b>${v}</b></dd>`).join("")}</dl>
+    <div class="row" style="margin-top:12px;gap:6px">${I.extra.map((x) => `<span class="chip">${x}</span>`).join("")}</div>
+    <div class="edited">${I.price}. Na Europa, as coberturas valem em euro.</div></div>`;
+}
+function viewLogistica() {
+  const ids = Object.keys(LEGS), filled = ids.filter((id) => LEGS[id].kind === "voo" || (S.legs[id] || {}).dep).length, hotels = CITIES.filter((c) => (S.hotels[c.id] || {}).name).length;
+  let h = `<div class="wrap">${pageHead("Viagem", "Trens e hotéis", "Qualquer pessoa da família pode preencher. Fica salvo para todos.")}
+    <div class="row" style="margin-top:14px"><span class="chip ${filled === ids.length ? "ok" : "warn"}">${filled} de ${ids.length} trechos com horário</span><span class="chip ${hotels === CITIES.length ? "ok" : "warn"}">${hotels} de ${CITIES.length} hotéis</span></div>
+    ${fold("trechos", "Trechos", `<div class="legend"><span class="kind voo">${IC.voo}2 voos</span><span class="kind trem">${IC.trem}6 trens</span></div>`,
+      `<div class="card">${ids.map((id) => { const L = LEGS[id], v = S.legs[id] || {}; const t = L.kind === "voo" ? L.segs[0].dep : v.dep || "--:--"; return `<div class="mini"><span class="kind solo ${L.kind}" title="${L.kind === "voo" ? "Voo" : "Trem"}">${IC[L.kind]}</span><span><b>${fmtShort(L.date)}</b> · ${esc(L.title)}</span><span class="tm">${esc(t)}</span></div>`; }).join("")}</div>`,
+      `<div style="display:flex;flex-direction:column;gap:12px">${ids.map(legCard).join("")}</div>`)}
+    ${fold("hoteis", "Hotéis", "",
+      `<div class="card">${CITIES.map((c) => { const h = S.hotels[c.id] || {}; return `<div class="mini"><span class="th">${imgTag(CITY_PH[c.id], c.name)}</span><span><b>${esc(c.name)}</b> · ${esc(h.name || "a definir")}</span><span class="tm">${fmtShort(c.from)}–${fmtShort(c.to)}</span></div>`; }).join("")}</div>`,
+      CITIES.map((c) => hotelCard(c.id)).join(""))}
+    ${fold("bate", "Bate-voltas", "",
+      `<div class="card">${DAYTRIPS.map((t) => `<a class="mini" href="#dia-${dnum(t.d)}" style="text-decoration:none;color:var(--ink)"><span class="th">${imgTag(t.ph, t.title)}</span><span><b>${fmtShort(t.d)}</b> · ${t.title}</span><span class="tm">›</span></a>`).join("")}</div>`,
+      `<div style="display:flex;flex-direction:column;gap:12px">${DAYTRIPS.map(tripCard).join("")}</div>`)}
+    <section class="sec" id="swisspass"><div class="sec-h"><h2>Swiss Travel Pass: vale a pena?</h2></div>${swissCalc()}</section>
+    <section class="sec"><div class="sec-h"><h2>Traslados</h2></div><div style="display:flex;flex-direction:column;gap:12px">${TRANSFERS.map(transferCard).join("")}</div></section>
+    <section class="sec"><div class="sec-h"><h2>Seguro viagem</h2></div>${insuranceCard()}</section>
+    <section class="sec" id="emergencia"><div class="sec-h"><h2>Emergência</h2></div>${emergencyCard()}</section>
+    <section class="sec" id="guia"><div class="sec-h"><h2>Guia prático</h2></div>${guideHTML()}</section></div>`;
+  return h;
+}
+
+function checkRow(id, it, v) {
+  const tag = it.tag && TAGS[it.tag];
+  return `<div class="check ${v.done ? "done" : ""}"><input type="checkbox" id="ck-${esc(id)}" data-action="check" data-id="${esc(id)}" ${v.done ? "checked" : ""} ${dis()}>
+    <div style="min-width:0"><label class="t" for="ck-${esc(id)}">${esc(it.t)}</label>${it.h ? `<div class="h">${esc(it.h)}</div>` : ""}
+    <div class="meta2">${tag ? `<span class="chip ${tag[1]}">${tag[0]}</span>` : ""}${RES_PRICE[id] ? `<span class="chip" style="white-space:normal">aprox. ${esc(RES_PRICE[id])}</span>` : ""}${v.done ? `<span class="chip ok">feito${v.by ? " por " + esc(v.by) : ""}</span>` : ""}
+      ${it.hotel || id === "voos" || id === "seguro" ? "" : `<input class="in price" id="pr-${esc(id)}" data-price="${esc(id)}" placeholder="Valor pago" value="${esc(v.price)}" aria-label="Valor pago" ${dis()}>`}
+      ${it.custom ? `<button class="btn sm" data-action="delcheck" data-id="${esc(id)}">Apagar</button>` : ""}${it.leg || it.hotel ? `<a class="chip" href="#logistica">${it.leg ? "preencher horário" : "dados do hotel"}</a>` : ""}</div></div></div>`;
+}
+function viewReservas() {
+  const groups = {};
+  RES.forEach((r) => (groups[r.g] = groups[r.g] || []).push({ id: r.id, it: r }));
+  Object.entries(S.checks).filter(([, v]) => v.custom).sort((a, b) => (a[1].created || 0) - (b[1].created || 0)).forEach(([id, v]) => (groups["Adicionados pela família"] = groups["Adicionados pela família"] || []).push({ id, it: { t: v.title, custom: true } }));
+  const all = Object.values(groups).flat(), done = all.filter((x) => (S.checks[x.id] || {}).done).length;
+  let h = `<div class="wrap">${pageHead("Checklist da família", "Reservas", "Valores pesquisados em dezembro de 2026, por pessoa e para os 4 (Beatriz 26, Caio 22, pais 63). Descontos de jovem dos museus europeus valem só para cidadãos da UE. Confirmem antes de comprar.")}
+    ${gastosHTML()}
+    <section class="sec"><div class="vote" style="cursor:default"><div class="lb">Progresso</div><div class="q">${done} de ${all.length} itens resolvidos</div><div class="progress"><i style="width:${(done / all.length) * 100}%"></i></div></div></section>`;
+  Object.entries(groups).forEach(([g, items]) => {
+    const dn = items.filter((x) => (S.checks[x.id] || {}).done).length;
+    h += `<section class="sec"><div class="sec-h"><h2>${esc(g)}</h2><span class="small muted">${dn}/${items.length}</span></div><div class="card">${items.map((x) => checkRow(x.id, x.it, S.checks[x.id] || {})).join("")}</div></section>`;
+  });
+  h += `<section class="sec"><form class="card" data-form="addcheck"><label class="small muted" for="newcheck">Adicionar item</label><div class="row" style="margin-top:8px;flex-wrap:nowrap"><input class="in" id="newcheck" name="title" maxlength="120" placeholder="Ex.: Adaptador de tomada suíço" ${dis()}><button class="btn dark" ${dis()}>Adicionar</button></div></form></section></div>`;
+  return h;
+}
+
+function decisionBlock(x) {
+  const c = countsOf(x.id, x.opts.length), total = votesOf(x.id).length, max = Math.max(0, ...c.map((v) => v.length));
+  const lead = max ? x.opts.filter((_, i) => c[i].length === max) : [];
+  const leadTx = !max ? "Ninguém votou ainda" : lead.length === 1 ? `Na frente: <b>${esc(lead[0].t)}</b>` : `Empate entre ${lead.length} opções`;
+  const ph = OPT_PH[x.id] || [];
+  const rich = x.opts.some((o) => o.sum);
+  let h = `<article class="dec" id="dec-${x.id}">${!rich && ph[0] ? `<div class="cover">${imgTag(ph[0], x.q)}</div>` : ""}
+    <div class="row" style="justify-content:space-between"><span class="lbl">${esc(x.label)}</span><a class="chip" href="#dia-${dnum(x.day)}">ver o dia</a></div>
+    <h2>${esc(x.q)}</h2><p class="intro">${esc(x.intro)}</p>${x.facts ? `<ul class="bul">${x.facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
+    <div class="lead">${leadTx} · ${plural(total, "voto", "votos")}</div>`;
+  if (rich) {
+    h += `<div class="car" style="align-items:stretch">${x.opts.map((o, i) => `<div class="opt">${ph[i] ? `<div class="im">${imgTag(ph[i], o.t)}</div>` : ""}<div class="bd">
+      <h3>${esc(o.t)}</h3>${o.how ? `<div class="how">${esc(o.how)}</div>` : ""}<p>${esc(o.sum)}</p>
+      ${o.pro || o.con ? `<div class="row" style="gap:6px">${(o.pro || []).map((p) => `<span class="chip ok">+ ${esc(p)}</span>`).join("")}${(o.con || []).map((p) => `<span class="chip warn">− ${esc(p)}</span>`).join("")}</div>` : ""}
+      ${o.todo ? `<details id="more-${x.id}-${i}"><summary>O que fazer e onde comer</summary><div class="ey">O que fazer</div><ul class="bul">${o.todo.map((t) => `<li>${esc(t)}</li>`).join("")}</ul><div class="ey">Onde comer</div>${o.eat.map((r) => `<div style="margin-bottom:8px"><b>${esc(r[0])}</b> <span class="chip">${PRICE[r[2]]}</span><div class="small muted">${esc(r[1])}</div><a class="small" style="color:var(--accent)" target="_blank" rel="noopener" href="${mapsQ(r[3])}">Abrir no Maps ↗</a></div>`).join("")}</details>` : ""}
+      <div class="spacer"></div>${voteBtn(x.id, i, false)}</div></div>`).join("")}</div>`;
+  } else h += picksList(x);
+  return h + `</article>`;
+}
+
+function viewVotos(anchor) {
+  if (anchor && anchor.startsWith("comer-")) foodCity = anchor.slice(6);
+  if (!foodCity) { const t = hotelCityFor(localISO(new Date())); foodCity = t || "roma"; }
+  const f = FOOD.find((x) => x.city === foodCity) || FOOD[0];
+  let h = `<div class="wrap">${pageHead("Pontos em aberto", "Decidir em família", "Um voto por pessoa em cada pergunta, e dá para mudar quando quiser. Nos restaurantes, marque quantos quiser.")}`;
+  DECISIONS.forEach((x) => (h += decisionBlock(x)));
+  h += `<section class="sec" id="onde-jantar" style="padding-top:36px"><div class="sec-h"><h2 style="font-family:var(--f-display);font-size:28px">Onde jantar</h2></div>
+    <div class="tabs-city" role="group" aria-label="Cidade">${FOOD.map((x) => `<button type="button" data-action="foodcity" data-city="${x.city}" aria-pressed="${x.city === f.city}">${esc(cityOf(x.city).name)}</button>`).join("")}</div>
+    <div class="row" style="justify-content:space-between;margin-bottom:12px"><span class="small muted">${f.list.length} sugestões em ${esc(cityOf(f.city).name)}</span>${allOnMap(f)}</div>
+    <div class="card" id="comer-${f.city}">${restRows(f)}</div><p class="small muted">Sugestões para inspirar. Confirmem horário e reserva no Maps antes de ir.</p></section>`;
+  const custom = allPolls().filter((p) => p.custom);
+  h += `<section class="sec"><div class="sec-h"><h2 style="font-family:var(--f-display);font-size:28px">Outras votações</h2></div>
+    ${custom.length ? custom.map((p) => `<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><b>${esc(p.q)}</b><button class="btn sm" data-action="delpoll" data-poll="${esc(p.id)}">Apagar</button></div>${picksList(p)}</div>`).join("") : `<p class="muted" style="margin:0 0 12px">Nenhuma ainda. Crie uma para qualquer dúvida da família.</p>`}
+    <form class="card" data-form="addpoll" style="margin-top:12px"><b>Nova votação</b><div class="form">
+    <div class="field full"><label for="pq">Pergunta</label><input id="pq" name="q" maxlength="140" placeholder="Ex.: Jantar de despedida em Paris: onde?" ${dis()}></div>
+    <div class="field"><label for="po1">Opção 1</label><input id="po1" name="o1" maxlength="80" ${dis()}></div>
+    <div class="field"><label for="po2">Opção 2</label><input id="po2" name="o2" maxlength="80" ${dis()}></div>
+    <div class="field"><label for="po3">Opção 3 (opcional)</label><input id="po3" name="o3" maxlength="80" ${dis()}></div>
+    <div class="field"><label for="po4">Opção 4 (opcional)</label><input id="po4" name="o4" maxlength="80" ${dis()}></div>
+    <div class="full row" style="justify-content:flex-end"><button class="btn dark" ${dis()}>Criar votação</button></div></div></form></section></div>`;
+  return h;
+}
+
+/* ================== ROTEAMENTO E RENDER ================== */
+function route() {
+  const h = (location.hash || "#hoje").slice(1);
+  if (/^dia-\d{1,2}$/.test(h)) return { v: "dia", n: Number(h.slice(4)) };
+  if (/^cidade-/.test(h)) return { v: "roteiro", anchor: h };
+  if (h === "guia" || h === "emergencia") return { v: "logistica", anchor: h };
+  if (/^(dec-|comer-|onde-jantar)/.test(h)) return { v: "votos", anchor: h.startsWith("comer-") ? "onde-jantar" : h, raw: h };
+  if (h === "decidir") return { v: "votos" };
+  return { v: ["hoje", "roteiro", "logistica", "reservas", "votos"].includes(h) ? h : "hoje" };
+}
+let lastRouteKey = "", pendingRender = false;
+function render(force) {
+  const r = route(), app = $("#app"), ae = document.activeElement;
+  if (!force && ae && ae.closest && ae.closest("#app") && /^(TEXTAREA|INPUT|SELECT)$/.test(ae.tagName) && ae.type !== "checkbox" && lastRouteKey === location.hash) { pendingRender = true; return; }
+  const same = lastRouteKey === location.hash;
+  const openIds = same ? [...app.querySelectorAll("details[open][id]")].map((d) => d.id) : [];
+  const scrolls = same ? [...app.querySelectorAll(".car")].map((c) => c.scrollLeft) : [];
+  REG = [];
+  app.innerHTML = r.v === "dia" ? viewDia(r.n) : r.v === "roteiro" ? viewRoteiro() : r.v === "logistica" ? viewLogistica() : r.v === "reservas" ? viewReservas() : r.v === "votos" ? viewVotos(r.raw) : viewHoje();
+  openIds.forEach((id) => { const el = document.getElementById(id); if (el) el.open = true; });
+  if (same) app.querySelectorAll(".car").forEach((c, i) => { if (scrolls[i]) c.scrollLeft = scrolls[i]; });
+  const tab = r.v === "dia" ? "roteiro" : r.v;
+  document.querySelectorAll("nav.tabbar a").forEach((a) => { if (a.dataset.tab === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  if (!same) {
+    lastRouteKey = location.hash;
+    const el = r.anchor && document.getElementById(r.anchor);
+    if (el) el.scrollIntoView({ block: "start" }); else window.scrollTo(0, 0);
+  }
+  pendingRender = false;
+}
+function renderWho() { render(); }
+document.addEventListener("focusout", () => setTimeout(() => { if (pendingRender) render(); }, 150));
+window.addEventListener("hashchange", () => { if (route().v !== "hoje") previewDay = null; render(true); });
+
+/* ================== EVENTOS ================== */
+document.addEventListener("click", async (e) => {
+  const el = e.target.closest("[data-action]"); if (!el || el.tagName === "SELECT") return;
+  const a = el.dataset.action;
+  if (a === "who") { askName(); return; }
+  if (a === "unlock") { askPin(); return; }
+  if (a === "place") {
+    const p = REG[Number(el.dataset.reg)]; if (!p) return;
+    sheet(`${PH[p.n] ? `<div class="im">${imgTag(PH[p.n], p.n, true)}</div>` : '<div class="grab"></div>'}<div class="bd"><h2>${esc(p.n)}</h2>${p.tip ? `<p style="margin:0">${esc(p.tip)}</p>` : ""}${PRICES[p.n] ? `<div class="callout"><b>Valor aproximado:</b> ${esc(PRICES[p.n])}<div class="small muted">Por pessoa e para a família de 4, pesquisado em dez/2026. Confirmem antes de comprar.</div></div>` : ""}
+      <div class="row" style="margin-top:6px"><a class="btn dark" target="_blank" rel="noopener" href="${mapsQ(p.q)}">${IC.pin} Abrir no Google Maps</a><button class="btn" data-close>Fechar</button></div></div>`);
+    return;
+  }
+  if (a === "edit") { e.preventDefault(); needName(() => { editing.add(el.dataset.key); render(true); }); return; }
+  if (a === "cancel") { editing.delete(el.dataset.key); render(true); return; }
+  if (a === "clearprev") { previewDay = null; lastRouteKey = ""; render(true); return; }
+  if (a === "foodcity") { foodCity = el.dataset.city; render(true); return; }
+  if (a === "fold") { const k = el.dataset.key; folded.has(k) ? folded.delete(k) : folded.add(k); store.set("fold", JSON.stringify([...folded])); store.set("fold-v2", "1"); render(true); return; }
+  if (a === "vote") {
+    needName(async () => {
+      const key = voterKey(); if (!key) return;
+      const pid = el.dataset.poll, opt = Number(el.dataset.opt);
+      if (el.dataset.multi) {
+        const cur = picks(S.votes[pid + "__" + key]);
+        const next = cur.includes(opt) ? cur.filter((x) => x !== opt) : [...cur, opt].sort((a, b) => a - b);
+        if (next.length) await save("votes", pid + "__" + key, { poll: pid, opts: next, name: me }); else await remove("votes", pid + "__" + key);
+      } else await save("votes", pid + "__" + key, { poll: pid, opt, name: me });
+    });
+    return;
+  }
+  if (a === "delpoll") { await remove("polls", el.dataset.poll); return; }
+  if (a === "delcheck") { await remove("checks", el.dataset.id); return; }
+  if (a === "savenote") {
+    needName(async () => { const d = el.dataset.day, ta = document.getElementById("note-" + d); if (await save("notes", d, { text: ta.value.slice(0, 4000) })) { ta.blur(); toast("Nota salva."); } });
+  }
+});
+document.addEventListener("change", (e) => {
+  const el = e.target;
+  if (el.dataset.action === "check") {
+    const id = el.dataset.id, cur = S.checks[id] || {};
+    const doIt = () => save("checks", id, { ...cur, done: el.checked });
+    if (!me) { el.checked = !el.checked; needName(() => { el.checked = !el.checked; doIt(); }); } else doIt();
+  }
+  if (el.dataset.fx) { store.set(el.dataset.fx, el.value.trim()); render(true); return; }
+  if (el.dataset.price) { const id = el.dataset.price, cur = S.checks[id] || {}; needName(() => save("checks", id, { ...cur, price: el.value.slice(0, 40) })); }
+  if (el.dataset.action === "preview") { previewDay = el.value || null; el.blur(); if (location.hash && location.hash !== "#hoje") location.hash = "hoje"; else { lastRouteKey = ""; render(true); } }
+});
+document.addEventListener("submit", (e) => {
+  const f = e.target; if (!f.dataset.form) return; e.preventDefault();
+  const fd = Object.fromEntries(new FormData(f).entries());
+  for (const k in fd) fd[k] = String(fd[k]).trim().slice(0, 500);
+  const kind = f.dataset.form, id = f.dataset.id;
+  needName(async () => {
+    if (kind === "leg" && (await save("legs", id, fd))) { editing.delete("leg:" + id); toast("Salvo para toda a família."); render(true); }
+    if (kind === "hotel" && (await save("hotels", id, fd))) { editing.delete("hotel:" + id); toast("Salvo para toda a família."); render(true); }
+    if (kind === "transfer" && (await save("legs", id, fd))) { editing.delete("tr:" + id); toast("Salvo para toda a família."); render(true); }
+    if (kind === "emerg" && (await save("legs", "emerg", fd))) { editing.delete("emerg"); toast("Salvo para toda a família."); render(true); }
+    if (kind === "addcheck") { if (!fd.title) return; if (await save("checks", "c-" + Date.now().toString(36), { title: fd.title, custom: true, done: false, created: Date.now() })) { f.reset(); } }
+    if (kind === "addpoll") {
+      const opts = [fd.o1, fd.o2, fd.o3, fd.o4].filter(Boolean);
+      if (!fd.q || opts.length < 2) { toast("Escreva a pergunta e pelo menos duas opções."); return; }
+      if (await save("polls", "p-" + Date.now().toString(36), { q: fd.q, opts })) { f.reset(); toast("Votação criada."); }
+    }
+  });
+});
+
+/* ================== BANCO (planilha Google via Apps Script) ================== */
+const API = "https://script.google.com/macros/s/AKfycbxxz2FBJzicz_EtAeYNqB-ibgY4wqA-pVmcB1XiaAv0ZA9ZylFgdE6PrTtm6-Mo6R3Nfg/exec";
+const COLS = ["legs", "hotels", "checks", "notes", "votes", "polls"];
+async function api(body) {
+  try {
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 20000);
+    const res = await fetch(API, { method: "POST", body: JSON.stringify(body), signal: ctl.signal, redirect: "follow" });
+    clearTimeout(t);
+    if (!res.ok) return null;
+    return await res.json();
+  } catch { return null; }
+}
+function applyData(r) {
+  if (!r || !r.data) return;
+  COLS.forEach((c) => (S[c] = r.data[c] || {}));
+  if (store.get("fam-pin") && r.unlocked === false && !r.locked) store.set("fam-pin", "");
+  S.ready = true; S.status = "ok"; S.canWrite = true;
+  store.set("cache-db", JSON.stringify({ data: r.data, t: Date.now() }));
+  render();
+}
+async function refresh() {
+  const r = await api({ action: "all", pin: store.get("fam-pin") || "" });
+  if (r && r.data) applyData(r); else if (!S.ready) { S.status = "off"; render(); }
+}
+try { const c = JSON.parse(store.get("cache-db") || "null"); if (c && c.data) COLS.forEach((k) => (S[k] = c.data[k] || {})); } catch {}
+render(true);
+refresh();
+setInterval(() => { if (document.visibilityState === "visible" && !document.querySelector(".sheet-bg") && !editing.size) refresh(); }, 30000);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") refresh(); });
+if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+</script>
+
+</body>
+</html>
