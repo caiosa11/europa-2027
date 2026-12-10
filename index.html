@@ -300,6 +300,15 @@ nav.tabbar a[aria-current="page"] { color: #fff; background: #34312d; }
 .gate-pick:hover, .gate-pick:focus-visible { background: rgba(255,255,255,.24); outline: none; }
 .gate-pick .av { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: #1a1a1a; font-size: 15px; font-weight: 700; }
 .gate-foot { margin-top: 16px; font-size: 12.5px; opacity: .65; }
+.sheet.sheet-map { width: min(760px, 100%); }
+.citymap { height: min(68vh, 620px); background: var(--soft); position: relative; }
+.citymap-msg { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--muted); }
+.mk-dot { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font: 700 13px/1 var(--f-body); font-style: normal; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+.mk-dot.mk-hotel { width: 30px; height: 30px; background: #1a1a1a; }
+.mk-leg { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; }
+.mk-leg .mk-dot { width: 18px; height: 18px; font-size: 10px; border-width: 1px; box-shadow: none; display: inline-grid; }
+.leaflet-popup-content { font-family: var(--f-body); font-size: 13.5px; line-height: 1.4; color: #1a1a1a; }
+.leaflet-popup-content .btn { color: #fff; }
 .sheet-bg { position: fixed; inset: 0; z-index: 70; background: rgba(10,8,6,.5); display: flex; align-items: flex-end; justify-content: center; }
 .sheet { background: var(--card); color: var(--ink); border-radius: 26px 26px 0 0; width: min(560px, 100%); max-height: 88vh; overflow-y: auto; padding: 0 0 calc(20px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; }
 .sheet .im { aspect-ratio: 16 / 10; max-width: 100%; }
@@ -826,8 +835,45 @@ function hotelCard(cid) {
 
 const MYMAP = "https://www.google.com/maps/d/viewer?mid=1fOI0bS5G38g_Ov6e3aUHY8A1WlVdrgA";
 function allOnMap(f) {
-  const c = cityOf(f.city);
-  return `<a class="btn sm dark" target="_blank" rel="noopener" href="${MYMAP}&ll=${c.lat},${c.lng}&z=14">${IC.pin} Ver todos no mapa</a>`;
+  return `<button type="button" class="btn sm dark" data-action="map" data-city="${f.city}">${IC.pin} Ver todos no mapa</button>`;
+}
+const PLACE_LL = {"Da Enzo al 29": [41.888086, 12.477807], "Armando al Pantheon": [41.89906, 12.476199], "Roscioli Salumeria": [41.89422, 12.47426], "Pizzeria da Baffetto": [41.898305, 12.470351], "Giolitti (sorvete)": [41.901057, 12.477248], "Trattoria Mario": [43.776567, 11.254545], "Mercato Centrale (1º andar)": [43.776585, 11.253209], "All'Antico Vinaio": [43.768407, 11.257396], "Trattoria Za Za": [43.776527, 11.254514], "Luini": [45.465785, 9.191548], "Trattoria Milanese": [45.46293, 9.183676], "Ratanà": [45.485353, 9.192909], "Spontini": [45.465694, 9.191145], "Zeughauskeller": [47.370373, 8.539923], "Hiltl": [47.373211, 8.536573], "Swiss Chuchi": [47.373152, 8.543642], "Confiserie Sprüngli": [47.369481, 8.53914], "Restaurant Taverne": [46.688507, 7.863353], "Restaurant Laterne": [46.683655, 7.87048], "Restaurant Stadthaus": [46.686883, 7.849626], "Restaurante do Harder Kulm": [46.697534, 7.851876], "Zum Braunen Mutz": [47.554345, 7.588727], "Schlüsselzunft": [47.557171, 7.58926], "Gifthüttli": [47.558158, 7.586852], "Läckerli Huus": [47.555648, 7.58883], "Bouillon Chartier": [48.871936, 2.343014], "Le Relais de l'Entrecôte": [48.854643, 2.332772], "Bouillon Pigalle": [48.882619, 2.337414], "Angelina": [48.865078, 2.32841]};
+const HOTEL_LL = {"basel": [47.559684, 7.584712], "florenca": [43.777097, 11.245715], "interlaken": [46.68501, 7.855488], "milao": [45.463078, 9.1866], "paris": [48.850448, 2.292695], "roma": [41.897208, 12.486819], "zurique": [47.379622, 8.54343]};
+let leafletP = null;
+function loadLeaflet() {
+  if (window.L) return Promise.resolve(window.L);
+  if (leafletP) return leafletP;
+  leafletP = new Promise((ok, bad) => {
+    const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"; document.head.appendChild(css);
+    const s = document.createElement("script"); s.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+    s.onload = () => ok(window.L); s.onerror = () => { leafletP = null; bad(); }; document.head.appendChild(s);
+  });
+  return leafletP;
+}
+async function openMap(cid) {
+  const f = FOOD.find((x) => x.city === cid), c = cityOf(cid), hv = S.hotels[cid] || {};
+  const { bg, close } = sheet(`<div class="grab"></div><div class="bd" style="padding-bottom:8px"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Onde comer em ${esc(c.name)}</h2><button type="button" class="btn sm" data-close>Fechar</button></div>
+    <div class="small muted">Toque num ponto para ver o nome e abrir a rota. <span class="mk-leg"><i class="mk-dot">1</i> restaurante</span> <span class="mk-leg"><i class="mk-dot mk-hotel">H</i> hotel</span></div></div>
+    <div id="cityMap" class="citymap"><div class="citymap-msg">Carregando o mapa…</div></div>`);
+  bg.querySelector(".sheet").classList.add("sheet-map");
+  let L;
+  try { L = await loadLeaflet(); } catch { const m = $("#cityMap", bg); if (m) m.innerHTML = `<div class="citymap-msg">O mapa precisa de internet. Sem sinal, use a lista de restaurantes.</div>`; return; }
+  const el = $("#cityMap", bg); if (!el) return; el.innerHTML = "";
+  const map = L.map(el, { zoomControl: true, attributionControl: true });
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
+  const pts = [];
+  (f ? f.list : []).forEach(([name, desc, price, q], i) => {
+    const ll = PLACE_LL[name]; if (!ll) return; pts.push(ll);
+    L.marker(ll, { icon: L.divIcon({ className: "", html: `<i class="mk-dot">${i + 1}</i>`, iconSize: [28, 28], iconAnchor: [14, 14] }) }).addTo(map)
+      .bindPopup(`<b>${esc(name)}</b> <span class="muted">${"€".repeat(price || 1)}</span><div style="margin:4px 0 8px">${esc(desc)}</div><a class="btn sm dark" target="_blank" rel="noopener" href="${mapsQ(q)}">Abrir no Google Maps</a>`, { maxWidth: 260 });
+  });
+  if (HOTEL_LL[cid]) {
+    const ll = HOTEL_LL[cid]; pts.push(ll);
+    L.marker(ll, { zIndexOffset: 500, icon: L.divIcon({ className: "", html: `<i class="mk-dot mk-hotel">H</i>`, iconSize: [30, 30], iconAnchor: [15, 15] }) }).addTo(map)
+      .bindPopup(`<b>${esc(hv.name || "Hotel")}</b><div style="margin:4px 0 8px">${esc(hv.addr || "")}</div><a class="btn sm dark" target="_blank" rel="noopener" href="${mapsQ((hv.name || "") + " " + (hv.addr || ""))}">Abrir no Google Maps</a>`, { maxWidth: 260 });
+  }
+  const fit = () => { map.invalidateSize(); if (pts.length) map.fitBounds(pts, { padding: [36, 36], maxZoom: 16 }); else map.setView([c.lat, c.lng], 14); };
+  fit(); setTimeout(fit, 250);
 }
 function restRows(f) {
   const pid = "r-" + f.city;
@@ -1272,6 +1318,7 @@ document.addEventListener("click", async (e) => {
   const a = el.dataset.action;
   if (a === "who") { askName(); return; }
   if (a === "unlock") { askPin(); return; }
+  if (a === "map") { openMap(el.dataset.city); return; }
   if (a === "place") {
     const p = REG[Number(el.dataset.reg)]; if (!p) return;
     sheet(`${PH[p.n] ? `<div class="im">${imgTag(PH[p.n], p.n, true)}</div>` : '<div class="grab"></div>'}<div class="bd"><h2>${esc(p.n)}</h2>${p.tip ? `<p style="margin:0">${esc(p.tip)}</p>` : ""}${PRICES[p.n] ? `<div class="callout"><b>Valor aproximado:</b> ${esc(PRICES[p.n])}<div class="small muted">Por pessoa e para a família de 4, pesquisado em dez/2026. Confirmem antes de comprar.</div></div>` : ""}
